@@ -941,6 +941,18 @@ Se sumó [[MOC - Pre-explotación]] entre Reconocimiento y Explotación, a parti
 
 `higiene` exit 0.
 
+### 2026-12-07 — Notas de fuente de PortSwigger como walkthrough por módulo
+
+Se fijó la forma de las notas de `200-fuentes/` de la Web Security Academy: **una nota por módulo** (`@portswigger-<módulo>-labs`), no una por lab ni una monolítica de "respuestas". Cada lab es una sección con `^block-id` y un callout `[!example]-` plegable (pasos + payload + línea `Aísla:` que enlaza al tradecraft/matriz del eje). Así la nota se lee de corrido sin spoilear y cada lab se cita individual (`[[@portswigger-xxe-labs#^dtd-local]]`).
+
+Por qué acá y no en tradecraft/matriz: un walkthrough es literatura (`200-fuentes/`), donde los pasos concretos están permitidos; el criterio de *cuándo elijo esto* sigue en el MOC. El payload de un lab no caduca (el lab es fijo), así que copiarlo no viola la regla de perecibilidad del rojo.
+
+29 notas cubriendo los ~25 módulos con labs. Los módulos expert (request smuggling, web cache poisoning, deserialización con gadget chains, prototype pollution servidor, OAuth OpenID, JWT algorithm confusion) llevan los pasos inexactos marcados con `[!warning] verificar`: son de memoria, byte-sensibles, y se confirman resolviendo el lab. Los `Aísla:` apuntan a muchas notas de tradecraft aún no escritas (enlaces naranjas), que es el backlog de destilación. `web-llm` queda sin MOC: dominio nuevo, modelar ejes antes de escribir (`brainstorming`).
+
+El cierre del ciclo es poner `probado:` a fecha real y `contexto: portswigger-academy` en la variante correspondiente cuando el lab se resuelve de verdad — [[Validación de tradecraft en laboratorio]]. PortSwigger es el laboratorio más barato para las variantes web, como AD/Windows lo son para las suyas.
+
+`higiene` exit 0.
+
 ## Pendientes
 
 > La estructura roja objetivo, como checklist para tildar de a poco, en [[Roadmap de la estructura por fases]]. Prioridad actual: privesc local Linux/Windows.
