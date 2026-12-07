@@ -37,4 +37,4 @@ Cuando el archivo subido **no se ejecuta** donde cae (fuera del webroot, o con e
 
 - [CWE-434](https://cwe.mitre.org/data/definitions/434.html)
 - WSTG-BUSL-09 (Test Upload of Malicious Files)
-- [[@portswigger-path-traversal-labs]]
+- [[@portswigger-file-upload-labs]]
