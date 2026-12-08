@@ -11,8 +11,20 @@ tags:
 # File upload - archivos maliciosos - matriz de referencia
 
 > [!info] Referencia pura, no un zettel
-> Contenido de los archivos que se suben para XSS almacenado (SVG servido) o XXE (XML parseado). Criterio en [[File upload - SVG y XSS almacenado]] y [[File upload - XXE por archivo]]. `yi``  ` copia.
-> El criterio y la decisión, en [[MOC - File upload]].
+> Contenido de los archivos que se suben para XSS almacenado (SVG servido) o XXE (XML parseado). Criterio en [[File upload - SVG y XSS almacenado]] y [[File upload - XXE por archivo]]; decisión en [[MOC - File upload]]. Labs resueltos en [[@portswigger-file-upload-labs]] y [[@portswigger-xxe-labs]]. Los payloads son XML multilínea: van en bloque, no en tabla. `yi``  ` copia.
+
+## Cuál elijo
+
+| Objetivo | Archivo | Cuándo lo subo |
+|---|---|---|
+| XSS almacenado | SVG con `onload`/`<script>` | El SVG se **sirve inline** al visitante (avatar, preview) |
+| Leer archivo local | SVG con XXE | El server **rasteriza** el SVG (lo convierte a PNG/JPG) |
+| Leer archivo local | XML con XXE | La app **importa un XML** directo (no imagen) |
+| Leer archivo (sin reflejo) | XML + DTD externa (OOB) | No hay salida visible: exfil por tu recolector |
+| SSRF / metadata cloud | XML con entidad a URL | Hay parser XML pero no te interesa leer disco |
+| Leer archivo | DOCX/XLSX/ODT con XXE | El server procesa ofimática (son ZIP de XML) |
+
+Orden de sospecha: si la imagen **se muestra** → SVG XSS; si **se procesa/convierte** → XXE; si acepta documentos → XXE ofimático.
 
 ## SVG con XSS
 
