@@ -12,7 +12,7 @@ tags:
 > [!info] Referencia pura, no un zettel
 > El criterio de cuándo usar este canal está en [[SQLi - canal basado en errores]]. Acá la sintaxis. Confirmación de inyección y descubrimiento del cierre: comunes a todo SQLi, ver [[SQLi UNION - matriz de referencia]] pasos 0-2.
 >
-> `yi``  ` copia el payload de la línea. Ejemplos MySQL salvo donde se indica.
+> Ejemplos MySQL salvo donde se indica.
 > El criterio y la decisión, en [[MOC - SQL injection]]. Ver también: [[Dialectos SQL - matriz de referencia]].
 
 ## 1. La primitiva por motor

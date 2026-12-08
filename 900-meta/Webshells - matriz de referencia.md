@@ -11,7 +11,7 @@ tags:
 # Webshells - matriz de referencia
 
 > [!info] Referencia pura, no un zettel
-> El payload server-side que subís o incluís — el valor "sin socket" del eje de dirección. Criterio webshell vs reverse shell en [[Webshell]] y [[MOC - Shells]]; cómo llega el archivo al server, en [[MOC - File upload]] y [[File upload bypass - matriz de referencia]]. `yi``  ` copia el contenido entre backticks.
+> El payload server-side que subís o incluís — el valor "sin socket" del eje de dirección. Criterio webshell vs reverse shell en [[Webshell]] y [[MOC - Shells]]; cómo llega el archivo al server, en [[MOC - File upload]] y [[File upload bypass - matriz de referencia]].
 
 `c` es el parámetro; `ATACANTE`/`PUERTO` tu IP y puerto. Sin datos de objetivo real — regla del vault.
 

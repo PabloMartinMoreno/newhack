@@ -12,7 +12,7 @@ tags:
 > [!info] Referencia pura, no un zettel
 > El criterio está en [[SQLi - canal fuera de banda]]. Acá la sintaxis por motor. Reemplazá `atacante.com` por tu dominio de Collaborator/interactsh.
 >
-> `yi``  ` copia el payload.
+>
 > El criterio y la decisión, en [[MOC - SQL injection]]. Ver también: [[Consulta DNS saliente]] · [[Dialectos SQL - matriz de referencia]].
 
 ## 1. La primitiva de red por motor

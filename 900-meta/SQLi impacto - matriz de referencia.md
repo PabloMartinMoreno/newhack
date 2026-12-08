@@ -11,7 +11,7 @@ tags:
 # SQLi impacto - matriz de referencia
 
 > [!info] Referencia pura, no un zettel
-> El impacto es un eje aparte del canal: primero se extrae, después se escala. El criterio de cada vía está en [[SQLi - lectura de archivos en MySQL]] y [[SQLi - stacked queries en MSSQL]]. `yi``  ` copia el payload.
+> El impacto es un eje aparte del canal: primero se extrae, después se escala. El criterio de cada vía está en [[SQLi - lectura de archivos en MySQL]] y [[SQLi - stacked queries en MSSQL]].
 > El criterio y la decisión, en [[MOC - SQL injection]]. Ver también: [[Dialectos SQL - matriz de referencia]].
 
 ## Lectura de archivos — MySQL

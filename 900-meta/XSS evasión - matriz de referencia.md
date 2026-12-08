@@ -11,7 +11,7 @@ tags:
 # XSS evasión - matriz de referencia
 
 > [!info] Referencia pura, no un zettel
-> Cuando un filtro bloquea el payload básico. Las primitivas se combinan. `yi``  ` copia. Para CSP, que es su propio mundo, ver [[XSS bypass de CSP - matriz de referencia]].
+> Cuando un filtro bloquea el payload básico. Las primitivas se combinan. Para CSP, que es su propio mundo, ver [[XSS bypass de CSP - matriz de referencia]].
 > El criterio y la decisión, en [[MOC - Cross-site scripting]]. Ver también: [[XSS contextos - matriz de referencia]].
 
 ## Palabras/tags bloqueados

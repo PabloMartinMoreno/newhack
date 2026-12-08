@@ -11,7 +11,7 @@ tags:
 # LFI wrappers - matriz de referencia
 
 > [!info] Referencia pura, no un zettel
-> Los wrappers de PHP convierten una LFI de lectura en lectura de fuente y en RCE. Solo aplican cuando la ruta va a `include`/`require`/`file_get_contents` de PHP. Criterio en [[LFI - inclusión local]]. `yi``  ` copia.
+> Los wrappers de PHP convierten una LFI de lectura en lectura de fuente y en RCE. Solo aplican cuando la ruta va a `include`/`require`/`file_get_contents` de PHP. Criterio en [[LFI - inclusión local]].
 > El criterio y la decisión, en [[MOC - File inclusion]]. Ver también: [[LFI - de lectura a RCE]].
 
 ## Leer código fuente — `php://filter`

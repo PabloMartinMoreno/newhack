@@ -11,7 +11,7 @@ tags:
 # XSS contextos - matriz de referencia
 
 > [!info] Referencia pura, no un zettel
-> **Dónde cae tu input** decide cómo romper. Es el eje central de XSS: el mismo payload no sirve en todos los contextos. `yi``  ` copia el payload.
+> **Dónde cae tu input** decide cómo romper. Es el eje central de XSS: el mismo payload no sirve en todos los contextos.
 >
 > Para saber en qué contexto estás: inyectá un marcador único (`zzq123`), buscalo en el HTML de la respuesta y mirá qué lo rodea.
 > El criterio y la decisión, en [[MOC - Cross-site scripting]]. Ver también: [[XSS evasión - matriz de referencia]] · [[XSS impacto - matriz de referencia]].

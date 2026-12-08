@@ -13,7 +13,7 @@ tags:
 > [!info] Referencia pura, no un zettel
 > Cubre los dos canales inferenciales: [[SQLi - canal booleano ciego]] y [[SQLi - canal temporal ciego]]. Comparten toda la lógica de extracción; **solo cambia el oráculo** —diferencia en la respuesta vs. retardo—, así que va una sola matriz.
 >
-> Confirmación de inyección y cierre: comunes, ver [[SQLi UNION - matriz de referencia]] pasos 0-2. `yi``  ` copia el payload.
+> Confirmación de inyección y cierre: comunes, ver [[SQLi UNION - matriz de referencia]] pasos 0-2.
 > El criterio y la decisión, en [[MOC - SQL injection]]. Ver también: [[Dialectos SQL - matriz de referencia]].
 
 ## El oráculo — lo único que cambia entre los dos canales
