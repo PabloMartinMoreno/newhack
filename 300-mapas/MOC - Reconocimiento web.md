@@ -48,7 +48,7 @@ Recon de red y recon de superficie no son lo mismo: el de red ubica el servidor;
 
 - **Después:** [[MOC - Explotación web]] — con la app mapeada, elegir la familia por *dónde falla*.
 - **Antes / al lado:** [[MOC - Reconocimiento de red]] encuentra el servidor; esto mapea la app. Ambas se llegan desde la fase [[MOC - Reconocimiento]].
-- **Habilita:** enumerar métodos HTTP con `OPTIONS` (`Allow:`) descubre `PUT`/`WebDAV`, que es un vector directo de subida → [[MOC - File upload]] y [[File upload bypass - matriz de referencia]] § método HTTP escribible.
+- **Habilita:** enumerar métodos HTTP con `OPTIONS` (`Allow:`) descubre `PUT`/`WebDAV`, que es un vector directo de subida → [[Métodos HTTP escribibles - matriz de referencia]] y [[MOC - File upload]].
 
 ## Huecos conocidos
 

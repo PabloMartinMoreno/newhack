@@ -21,7 +21,7 @@ Lo primero ante un `403`. La inconsistencia entre verbos es real y frecuente.
 GET  POST  PUT  PATCH  DELETE  HEAD  OPTIONS  TRACE
 ```
 
-`OPTIONS` suele revelar qué verbos acepta la ruta, incluidos los que la interfaz nunca usa. `HEAD` a veces pasa filtros escritos solo para `GET` y confirma la existencia del recurso. Si `PUT`/`MOVE`/`PROPFIND` aparecen y el objetivo es **escribir un archivo** (no saltar un control sobre un endpoint que ya existe), es otro ataque: [[File upload bypass - matriz de referencia]] § método HTTP escribible.
+`OPTIONS` suele revelar qué verbos acepta la ruta, incluidos los que la interfaz nunca usa. `HEAD` a veces pasa filtros escritos solo para `GET` y confirma la existencia del recurso. Si `PUT`/`MOVE`/`PROPFIND` aparecen y el objetivo es **escribir un archivo** (no saltar un control sobre un endpoint que ya existe), es otro ataque: [[Métodos HTTP escribibles - matriz de referencia]].
 
 ```http
 X-HTTP-Method-Override: PUT

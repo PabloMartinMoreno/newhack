@@ -30,11 +30,11 @@ Antes de pelear con la validación: ¿cómo llega el archivo al server?
 ```
 ¿Cómo subo el archivo?
 ├─ Hay un formulario de subida           → bajar al árbol "qué valida"
-├─ OPTIONS lista PUT en Allow:           → escribir el archivo directo, sin formulario → matriz § método HTTP escribible
-└─ WebDAV habilitado (PROPFIND/MOVE)     → davtest/cadaver para escribir y mover → matriz § método HTTP escribible
+├─ OPTIONS lista PUT en Allow:           → escribir el archivo directo, sin formulario → [[Métodos HTTP escribibles - matriz de referencia]]
+└─ WebDAV habilitado (PROPFIND/MOVE)     → davtest/cadaver para escribir y mover → [[Métodos HTTP escribibles - matriz de referencia]]
 ```
 
-La sintaxis (OPTIONS, PUT, WebDAV) y la distinción con el abuso de verbo para control de acceso viven en [[File upload bypass - matriz de referencia]] § método HTTP escribible. El payload es [[Webshell]].
+La sintaxis (OPTIONS, PUT, WebDAV) vive en [[Métodos HTTP escribibles - matriz de referencia]]. El payload es [[Webshell]].
 
 ## Árbol de decisión — qué valida el server
 
@@ -60,6 +60,7 @@ Subí una webshell .php simple. ¿Qué la rechaza?
 ## Cheatsheets — entrada directa a los payloads
 
 - [[File upload bypass - matriz de referencia]] — Evasión de extensión, MIME, magic bytes, doble extensión, `.htaccess`
+- [[Métodos HTTP escribibles - matriz de referencia]] — Vector sin formulario: `OPTIONS` + `PUT`/WebDAV para escribir el archivo directo
 - [[Webshells - matriz de referencia]] — Webshells mínimas por lenguaje, polyglots, one-liners de reverse shell
 
 ## Orden de aprendizaje
