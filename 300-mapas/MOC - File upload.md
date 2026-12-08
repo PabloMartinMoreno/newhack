@@ -34,7 +34,7 @@ Antes de pelear con la validación: ¿cómo llega el archivo al server?
 └─ WebDAV habilitado (PROPFIND/MOVE)     → davtest/cadaver para escribir y mover → matriz § método HTTP escribible
 ```
 
-Enumerar métodos con `OPTIONS` es parte de [[MOC - Reconocimiento web]]. El mismo abuso del verbo, con otro objetivo, está en [[Control de acceso bypass - matriz de referencia]]: allá se **salta un control** sobre un endpoint que existe; acá se **escribe un archivo nuevo** y se ejecuta. El payload es el mismo [[Webshell]].
+La sintaxis (OPTIONS, PUT, WebDAV) y la distinción con el abuso de verbo para control de acceso viven en [[File upload bypass - matriz de referencia]] § método HTTP escribible. El payload es [[Webshell]].
 
 ## Árbol de decisión — qué valida el server
 
