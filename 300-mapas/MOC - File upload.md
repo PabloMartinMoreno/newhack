@@ -17,10 +17,24 @@ Intersección de ejes ortogonales.
 
 | Eje | Valores |
 |---|---|
+| Vector | formulario de subida · método HTTP escribible (PUT/WebDAV) · encadenado desde otra vuln |
 | Validación evadida | extensión · MIME/`Content-Type` · magic bytes · doble extensión · contenido |
 | Ejecución | ¿cae en webroot y corre? · ruta controlable · sobrescritura de archivo |
 | Payload | webshell (php/jsp/aspx) · polyglot · SVG-XSS · XXE vía SVG/DOCX |
 | Impacto | RCE · XSS almacenado · path traversal en el nombre · sobrescritura · DoS |
+
+## Árbol de decisión — qué vector tengo
+
+Antes de pelear con la validación: ¿cómo llega el archivo al server?
+
+```
+¿Cómo subo el archivo?
+├─ Hay un formulario de subida           → bajar al árbol "qué valida"
+├─ OPTIONS lista PUT en Allow:           → escribir el archivo directo, sin formulario → matriz § método HTTP escribible
+└─ WebDAV habilitado (PROPFIND/MOVE)     → davtest/cadaver para escribir y mover → matriz § método HTTP escribible
+```
+
+Enumerar métodos con `OPTIONS` es parte de [[MOC - Reconocimiento web]]. El mismo abuso del verbo, con otro objetivo, está en [[Control de acceso bypass - matriz de referencia]]: allá se **salta un control** sobre un endpoint que existe; acá se **escribe un archivo nuevo** y se ejecuta. El payload es el mismo [[Webshell]].
 
 ## Árbol de decisión — qué valida el server
 
