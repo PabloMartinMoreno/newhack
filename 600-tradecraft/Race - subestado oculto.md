@@ -33,6 +33,7 @@ Una operación "atómica" desde afuera suele ser varios pasos adentro, y algunos
 - **Registro que valida-luego-crea.** Dos registros del mismo usuario a la vez pasan la validación de "no existe" antes de que ninguno cree, y crean dos cuentas con el mismo identificador — o una cuenta en un estado a medio construir, sin el paso de seguridad que debía seguir.
 - **Aplicar un token de un solo uso** que se marca usado después de actuar: varias peticiones actúan antes del marcado.
 - **Un proceso de varios pasos** —crear objeto, asignar dueño, aplicar permisos por defecto— donde colisionar deja el objeto sin el paso de permisos, accesible.
+- **Una subida escaneada-luego-borrada.** El archivo se sube, se escanea y se borra/cuarentena si es malicioso: existe ejecutable en la ventana entre subida y borrado, y pedirlo en ese instante lo ejecuta. Es el subestado sobre un **recurso transitorio**, no sobre una máquina de estados. La subida es solo el vector → [[MOC - File upload]].
 
 Es la variante conceptualmente más difícil porque el subestado no se ve: hay que **inferir** que existe por cómo se comporta la operación bajo carga concurrente. La "construcción parcial" —un objeto que queda a medio crear y es usable en ese estado— es el caso emblemático y el que más sorprende, porque el estado no aparece en ningún flujo normal.
 

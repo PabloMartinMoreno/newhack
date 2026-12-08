@@ -58,8 +58,9 @@ Ver [[Race - subestado oculto]]. Una operación que parece atómica pero tiene p
 | Crear objeto + asignar permisos por defecto | Objeto sin permisos, accesible |
 | Aplicar token + marcarlo usado | Token de un solo uso con varios efectos |
 | Reservar + confirmar | Recurso reservado y confirmado dos veces |
+| Subir + escanear + borrar/cuarentenar | Archivo ejecutable en la ventana antes del borrado → [[MOC - File upload]] |
 
-Pista: "construcción parcial" — un objeto o cuenta que queda a medio crear y es usable en ese estado.
+Pista: "construcción parcial" — un objeto o cuenta que queda a medio crear y es usable en ese estado. El archivo subido-escaneado-borrado es el mismo patrón sobre un **recurso transitorio**: la subida es solo el vector, la vuln es race (`CWE-362`).
 
 ## 4. Ataques sensibles al tiempo — el vecino que no es carrera
 

@@ -38,6 +38,7 @@ Subí una webshell .php simple. ¿Qué la rechaza?
 ```
 ¿El archivo subido ejecuta?
 ├─ Sí, cae en el webroot y corre        → RCE directo → [[Webshell]]
+├─ Ejecuta pero un escaneo lo borra      → correr la ventana transitoria → [[MOC - Race conditions]]
 ├─ Cae en el webroot pero no ejecuta    → .htaccess para mapear la extensión / otra ext
 └─ Cae fuera del webroot                → incluirlo con [[LFI - inclusión local]]  ← el combo
 ```
@@ -69,6 +70,7 @@ Cuando la subida no da ejecución de código, sigue habiendo impacto según qué
 - [[File upload - SVG y XSS almacenado]] — SVG con script servido inline = XSS almacenado.
 - [[File upload - XXE por archivo]] — SVG/DOCX/XML parseado en el server = lectura de archivos, SSRF. La subida es el vector; la vulnerabilidad es de [[MOC - XXE]], y ahí cuelga su `clase:`.
 - [[File upload - sobrescritura por nombre]] — `../` en el nombre para elegir dónde cae o qué pisa.
+- [[MOC - Race conditions]] — si el server **sube-escanea-borra**, el archivo es ejecutable en la ventana transitoria entre subida y borrado. La subida es el vector; la vulnerabilidad es una race (`CWE-362`, subestado oculto / recurso transitorio) y su decisión vive en ese MOC, igual que XXE cuelga de [[MOC - XXE]].
 
 Payloads de SVG/XXE en [[File upload - archivos maliciosos - matriz de referencia]]; el dominio completo, en [[XXE formatos - matriz de referencia]].
 
