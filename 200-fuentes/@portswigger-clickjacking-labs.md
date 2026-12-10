@@ -26,23 +26,44 @@ Overlay básico (aun con token CSRF) → prefill de formulario por parámetro GE
 
 > [!example]- Solución
 > **Aísla:** overlay básico → [[MOC - Clickjacking]]
-> El token CSRF no protege del clickjacking. En el exploit server: iframe de la página de borrado de cuenta con `opacity:0.1`, posicionado con CSS para que el botón "Delete account" quede bajo un señuelo "Click me". Ajustar `top`/`left` con el iframe visible, luego bajar opacidad.
+>
+> 1. La página de borrado de cuenta no manda `X-Frame-Options` ni `frame-ancestors`: se puede enmarcar. El token CSRF no ayuda, porque la víctima usa su propia sesión y el token va solo.
+> 2. En el exploit server embebo la página víctima en un iframe y la superpongo a un señuelo.
+> 3. **PoC:**
+>    ```html
+>    <style>
+>      iframe { position:relative; width:700px; height:600px; opacity:0.0001; z-index:2; }
+>      div { position:absolute; top:490px; left:60px; z-index:1; }
+>    </style>
+>    <div>Click me</div>
+>    <iframe src="https://TARGET/my-account"></iframe>
+>    ```
+> 4. Ajusto `top`/`left` con el iframe visible hasta que "Delete account" quede bajo "Click me", después bajo la opacidad.
+> 5. **Confirma:** el clic de la víctima borra su cuenta.
 
 ^basico
 
 ### Clickjacking with form input data prefilled from a URL parameter
 
 > [!example]- Solución
-> **Aísla:** prefill por URL
-> El formulario (p. ej. cambio de email) acepta prellenado por GET. Cargar el iframe con `?email=hacker@evil.net` para que el campo venga lleno; overlay del botón bajo el señuelo.
+> **Aísla:** prefill por URL → [[MOC - Clickjacking]]
+>
+> 1. El cambio de email acepta **prellenar** el campo por GET (`/my-account?email=...`).
+> 2. Cargo el iframe ya con el email del atacante, así el único acto de la víctima es el clic.
+> 3. **PoC:** igual que el básico pero `src="https://TARGET/my-account?email=hacker@evil.net"`, con el señuelo sobre "Update email".
+> 4. **Confirma:** el email de la víctima queda cambiado al del atacante.
 
 ^prefill-url
 
 ### Clickjacking with a frame buster script
 
 > [!example]- Solución
-> **Aísla:** neutralizar frame buster
-> La página tiene script anti-framing. En el iframe usar `sandbox="allow-forms"` (sin `allow-top-navigation` ni `allow-scripts`): el frame buster no puede ejecutar la navegación top, pero el form sigue enviándose.
+> **Aísla:** neutralizar frame buster → [[MOC - Clickjacking]]
+>
+> 1. La página trae un **frame buster** (JS que detecta el framing y rompe la navegación top).
+> 2. El atributo `sandbox` del iframe puede quitarle al frame los permisos que el buster necesita: sin `allow-top-navigation` no puede redirigir la top, sin `allow-scripts` no corre; pero con `allow-forms` el formulario **sí** se envía.
+> 3. **PoC:** iframe con `sandbox="allow-forms"` + prefill por URL + overlay del botón.
+> 4. **Confirma:** el buster queda neutralizado y el clic ejecuta la acción.
 
 ^frame-buster
 
@@ -50,15 +71,23 @@ Overlay básico (aun con token CSRF) → prefill de formulario por parámetro GE
 
 > [!example]- Solución
 > **Aísla:** clickjacking → XSS DOM → [[XSS - DOM-based]]
-> El formulario de feedback tiene un XSS DOM activable por clic. Prellenar los campos con el payload por GET y superponer el botón "Submit feedback" bajo el señuelo; el clic dispara el `print()`/alert.
+>
+> 1. El formulario de feedback tiene un XSS DOM que se **dispara al enviar** (clic en "Submit feedback").
+> 2. Prellenco los campos con el payload XSS por GET y superpongo el botón de envío bajo el señuelo.
+> 3. **PoC:** iframe a `https://TARGET/feedback?...=<payload print()>` con overlay sobre "Submit feedback".
+> 4. **Confirma:** el clic de la víctima ejecuta `print()`/`alert`.
 
 ^xss-dom
 
 ### Multistep clickjacking
 
 > [!example]- Solución
-> **Aísla:** dos overlays
-> La acción tiene confirmación (dos clics). Dos señuelos superpuestos en secuencia, cada uno sobre su botón ("Delete account" y luego "Yes"), reposicionando tras el primer clic.
+> **Aísla:** dos overlays → [[MOC - Clickjacking]]
+>
+> 1. La acción destructiva pide **confirmación** (dos clics: "Delete account" y luego "Yes").
+> 2. Preparo dos señuelos superpuestos, cada uno sobre su botón, y reposiciono tras el primer clic.
+> 3. **PoC:** dos `<div>` señuelo en posiciones distintas sobre el iframe; el segundo cae sobre el botón de confirmación.
+> 4. **Confirma:** los dos clics completan el borrado.
 
 ^multistep
 
