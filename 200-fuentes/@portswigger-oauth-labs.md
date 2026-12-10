@@ -26,7 +26,11 @@ Implicit flow (confianza en datos del cliente) → CSRF de vinculación (sin `st
 
 > [!example]- Solución
 > **Aísla:** confianza en el cliente → [[OAuth - implicit flow inseguro]]
-> Tras el implicit flow, el cliente postea `email`/`token` para crear sesión. Cambiar el `email` al de la víctima en ese POST → sesión como víctima.
+>
+> 1. En el implicit flow el token vuelve al cliente y éste crea la sesión con un `POST /authenticate` que incluye `email` + `token`. El dev confía en que ese `email` es el del dueño del token.
+> 2. Logueo con mi cuenta social y capturo ese POST final.
+> 3. Cambio el `email` al de la víctima (carlos), dejando mi `token`.
+> 4. **Confirma:** el cliente me crea sesión como carlos.
 
 ^implicit-flow
 
@@ -34,7 +38,12 @@ Implicit flow (confianza en datos del cliente) → CSRF de vinculación (sin `st
 
 > [!example]- Solución
 > **Aísla:** CSRF de vinculación → [[OAuth - falta de state]]
-> El flujo de "link social account" no usa `state`. CSRF que vincula la cuenta social del atacante a la sesión de la víctima; luego loguear con la social.
+>
+> 1. El flujo "link your social account" no usa el parámetro `state` → es CSRF-able.
+> 2. Inicio la vinculación con **mi** cuenta social y capturo la request que lleva mi `code` de linkeo (antes de que se consuma).
+> 3. Armo un CSRF (en el exploit server) que dispara esa request de vinculación en el navegador de la víctima logueada.
+> 4. Al hacerlo, **mi** cuenta social queda ligada a la sesión de la víctima; luego logueo con mi social.
+> 5. **Confirma:** entro a la cuenta de la víctima vía mi cuenta social vinculada.
 
 ^profile-linking
 
@@ -42,7 +51,12 @@ Implicit flow (confianza en datos del cliente) → CSRF de vinculación (sin `st
 
 > [!example]- Solución
 > **Aísla:** redirect_uri débil → [[OAuth - redirect_uri abierto]]
-> El `redirect_uri` no se valida estricto. Enviar a la víctima un link de autorización con `redirect_uri=EXPLOIT-SERVER` → el `code` llega al atacante; canjearlo.
+>
+> 1. El `redirect_uri` no se valida estricto: el servidor de autorización manda el `code` a donde yo diga.
+> 2. Armo un link de autorización con `redirect_uri=https://EXPLOIT-SERVER` y se lo mando a la víctima logueada en el proveedor.
+> 3. Al abrirlo, su `code` llega a mi access log en vez de al cliente.
+> 4. Canjeo ese `code` completando el flujo en mi sesión.
+> 5. **Confirma:** entro a la cuenta de la víctima.
 
 ^redirect-uri
 
@@ -50,7 +64,11 @@ Implicit flow (confianza en datos del cliente) → CSRF de vinculación (sin `st
 
 > [!example]- Solución
 > **Aísla:** [[OAuth - redirect_uri abierto]] + [[Open redirect]]
-> `redirect_uri` solo acepta rutas del cliente, pero una tiene open redirect. Encadenar para que el token (en el fragmento) termine en el exploit server.
+>
+> 1. Ahora `redirect_uri` solo acepta rutas del cliente, pero una de esas rutas tiene un **open redirect**.
+> 2. Encadeno: `redirect_uri=<ruta-del-cliente-con-open-redirect>` que a su vez redirige al exploit server, arrastrando el token (va en el fragmento `#`).
+> 3. En el exploit server, un script lee `location.hash` y lo exfiltra a Collaborator.
+> 4. **Confirma:** el access token de la víctima llega a mi server; lo uso contra la API.
 
 ^open-redirect
 
@@ -58,7 +76,10 @@ Implicit flow (confianza en datos del cliente) → CSRF de vinculación (sin `st
 
 > [!warning] Pasos de memoria — verificar contra el lab
 > **Aísla:** [[OAuth - redirect_uri abierto]]
-> Sin open redirect directo, abusar de una página del cliente que incluye recursos/postMessage para reenviar el fragmento con el token al atacante.
+>
+> 1. Sin open redirect directo: hay que abusar de una **página del cliente** que reenvíe datos (recursos de terceros, `postMessage`, o un iframe anidado) para sacar el fragmento con el token.
+> 2. Apunto `redirect_uri` a esa página y monto el exploit que capta el `postMessage`/recurso y exfiltra el token.
+> 3. **Confirma:** el token llega al atacante. Verificar el mecanismo exacto de la proxy page contra el lab vivo.
 
 ^proxy-page
 
@@ -66,7 +87,11 @@ Implicit flow (confianza en datos del cliente) → CSRF de vinculación (sin `st
 
 > [!warning] Pasos de memoria — verificar contra el lab (expert)
 > **Aísla:** registro dinámico → [[OAuth - SSRF por registro dinámico]]
-> El endpoint de registro OpenID acepta `logo_uri`. Registrar un cliente con `logo_uri` apuntando a la metadata interna (169.254.169.254); el server la busca y refleja.
+>
+> 1. El proveedor permite **registro dinámico** de clientes (`POST /reg`) y acepta un `logo_uri` que luego el server busca/renderiza.
+> 2. Registro un cliente con `logo_uri` apuntando a la metadata interna de la nube.
+> 3. **Payload:** `{"logo_uri":"http://169.254.169.254/latest/meta-data/iam/security-credentials/admin", ...}`, luego fuerzo que el server cargue el logo (p. ej. abriendo la pantalla que lo muestra con el `client_id` registrado).
+> 4. **Confirma:** la respuesta refleja la metadata interna. Verificar el flujo de disparo del fetch contra el lab vivo.
 
 ^openid-ssrf
 
