@@ -26,7 +26,11 @@ Firma no verificada → `alg:none` → clave simétrica débil (crackeo) → iny
 
 > [!example]- Solución
 > **Aísla:** firma no verificada → [[JWT - firma no verificada]]
-> El server no verifica la firma. Cambiar el payload `"sub":"administrator"` (dejar la firma como esté) y acceder a `/admin`.
+>
+> 1. Logueo como `wiener` y miro la cookie de sesión: es un JWT (`header.payload.firma`) con `"sub":"wiener"`.
+> 2. Sospecho que el server **no verifica la firma**. Con el JWT Editor de Burp cambio el payload a `"sub":"administrator"` y dejo la firma como está.
+> 3. Navego a `/admin`.
+> 4. **Confirma:** panel accesible; borro a carlos.
 
 ^unverified
 
@@ -34,7 +38,11 @@ Firma no verificada → `alg:none` → clave simétrica débil (crackeo) → iny
 
 > [!example]- Solución
 > **Aísla:** `alg:none` → [[JWT - alg none]]
-> Acepta `"alg":"none"`. Poner el header a `none`, payload `sub:administrator`, y quitar la firma (dejar el punto final).
+>
+> 1. El server verifica la firma, pero acepta `"alg":"none"` (JWT "sin firma", pensado para tokens ya confiables).
+> 2. Cambio el header a `{"alg":"none"}`, el payload a `"sub":"administrator"`.
+> 3. Dejo la firma **vacía** pero conservo el punto final (`header.payload.`).
+> 4. **Confirma:** `/admin` accesible; borro a carlos.
 
 ^alg-none
 
@@ -42,7 +50,11 @@ Firma no verificada → `alg:none` → clave simétrica débil (crackeo) → iny
 
 > [!example]- Solución
 > **Aísla:** clave simétrica débil → [[JWT - clave débil crackeada]]
-> HS256 con secreto débil. `hashcat -m 16500 token jwt.secrets.list` → obtener el secreto, re-firmar el token con `sub:administrator`.
+>
+> 1. El token es HS256 (simétrico). Si el secreto es débil, lo crackeo offline.
+> 2. `hashcat -a 0 -m 16500 <jwt> jwt.secrets.list` → obtengo el secreto (p. ej. `secret1`).
+> 3. Cargo el secreto en JWT Editor, cambio `"sub":"administrator"` y **re-firmo** con él.
+> 4. **Confirma:** `/admin` accesible; borro a carlos.
 
 ^weak-key
 
@@ -50,7 +62,10 @@ Firma no verificada → `alg:none` → clave simétrica débil (crackeo) → iny
 
 > [!example]- Solución
 > **Aísla:** inyección jwk → [[JWT - inyección de clave en header]]
-> Generar par RSA, embeber la pública en el header `jwk` y firmar con la privada. El server confía en la clave embebida. (Burp JWT Editor: "Embedded JWK".)
+>
+> 1. El server lee la clave pública del propio header `jwk` del token en vez de una lista fija: confía en lo que yo le mando.
+> 2. En JWT Editor genero un par RSA, cambio `"sub":"administrator"` y uso "Attack → Embedded JWK": embebe mi pública en el header y firma con mi privada.
+> 3. **Confirma:** el server valida con mi clave; `/admin` accesible, borro a carlos.
 
 ^jwk
 
@@ -58,7 +73,11 @@ Firma no verificada → `alg:none` → clave simétrica débil (crackeo) → iny
 
 > [!example]- Solución
 > **Aísla:** [[JWT - inyección de clave en header]]
-> Alojar un JWK Set en el exploit server, apuntar `jku` ahí y firmar con esa privada.
+>
+> 1. Igual que `jwk` pero la clave no va embebida: el header `jku` apunta a una **URL** con un JWK Set, y el server la descarga.
+> 2. Genero un par RSA, alojo mi JWK Set público en el exploit server, y pongo `jku` apuntando ahí.
+> 3. Firmo el token (con `"sub":"administrator"`) con mi privada, poniendo el `kid` que matchee mi JWK.
+> 4. **Confirma:** el server baja mi clave y valida; `/admin` accesible, borro a carlos.
 
 ^jku
 
@@ -66,7 +85,11 @@ Firma no verificada → `alg:none` → clave simétrica débil (crackeo) → iny
 
 > [!example]- Solución
 > **Aísla:** [[JWT - inyección de clave en header]]
-> `kid` se usa como ruta de archivo de clave. `kid=../../../../dev/null` → clave = vacío; firmar HS256 con clave vacía (base64 de "").
+>
+> 1. El header `kid` se usa como **ruta de archivo** de la clave de verificación. Con path traversal puedo apuntar a un archivo cuyo contenido yo conozca.
+> 2. Apunto a un archivo de contenido predecible y vacío efectivo: `kid=../../../../../../dev/null` → la clave leída es vacía.
+> 3. Firmo HS256 usando como secreto la clave vacía (base64 de la cadena vacía) y pongo `"sub":"administrator"`.
+> 4. **Confirma:** el server valida con "clave vacía"; `/admin` accesible, borro a carlos.
 
 ^kid
 
@@ -74,7 +97,12 @@ Firma no verificada → `alg:none` → clave simétrica débil (crackeo) → iny
 
 > [!warning] Pasos de memoria — verificar contra el lab (expert)
 > **Aísla:** confusión de algoritmo → [[JWT - confusión de algoritmo]]
-> El server verifica RS256 con una pública expuesta (`/jwks.json`). Usar esa pública (formato PEM exacto) como secreto HMAC y firmar el token con HS256: el server la usa como clave simétrica.
+>
+> 1. El server firma con RS256 (asimétrico) y verifica con su **clave pública**, que está expuesta en `/jwks.json`.
+> 2. Confusión: si fuerzo `alg:HS256`, el server puede usar esa **pública como secreto HMAC**. Yo también la tengo → puedo firmar.
+> 3. Extraigo la pública, la paso a PEM **exactamente** como la usa el server (incluidos saltos de línea), la cargo como clave HMAC en JWT Editor.
+> 4. Cambio `"sub":"administrator"`, `alg` a HS256, y firmo con esa PEM.
+> 5. **Confirma:** `/admin` accesible. El formato PEM exacto es delicado: verificar contra el lab vivo.
 
 ^algoritmo
 
@@ -82,7 +110,11 @@ Firma no verificada → `alg:none` → clave simétrica débil (crackeo) → iny
 
 > [!warning] Pasos de memoria — verificar contra el lab (expert)
 > **Aísla:** [[JWT - confusión de algoritmo]]
-> Sin pública expuesta: derivarla de dos tokens firmados con `rsa_sign2n` (jwt_forgery), luego igual que arriba (HS256 con la PEM derivada).
+>
+> 1. Misma confusión RS256→HS256 pero **sin** `/jwks.json`: hay que **derivar** la pública de dos tokens RS256 firmados.
+> 2. Con `rsa_sign2n` (del toolkit `jwt_forgery`) y dos JWT capturados, calculo candidatos de la clave pública en PEM.
+> 3. Pruebo cada PEM como secreto HMAC (HS256) firmando `"sub":"administrator"`.
+> 4. **Confirma:** el PEM correcto da acceso a `/admin`. Derivación y formato delicados: verificar contra el lab vivo.
 
 ^algoritmo-sin-clave
 
