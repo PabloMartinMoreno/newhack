@@ -26,7 +26,12 @@ Path mapping → delimitadores de path → normalización del origen → normali
 
 > [!example]- Solución
 > **Aísla:** path mapping → [[Web cache deception - path confusion]]
-> El cache guarda por extensión estática. `GET /my-account/wcd.js` → el origen sirve la cuenta (ignora el sufijo), el cache la guarda como `.js`. Entregar el link a la víctima y luego leer la respuesta cacheada.
+>
+> 1. El cache guarda respuestas cuya URL "parece" un estático (por extensión). El origen, en cambio, enruta por el **prefijo** e ignora el sufijo sobrante.
+> 2. Pruebo `GET /my-account/wcd.js`: el origen sirve mi cuenta (ignora `/wcd.js`), pero el cache ve `.js` y la guarda.
+> 3. Entrego ese link a la víctima (vía exploit server). Cuando lo abre **logueada**, el cache guarda SU respuesta de cuenta.
+> 4. Pido yo la misma URL (sin sesión) y leo la respuesta cacheada.
+> 5. **Confirma:** obtengo la API key de la víctima.
 
 ^path-mapping
 
@@ -34,23 +39,36 @@ Path mapping → delimitadores de path → normalización del origen → normali
 
 > [!example]- Solución
 > **Aísla:** delimitadores → [[Web cache deception - path confusion]]
-> El cache usa un delimitador que el origen no (`;`, `?`, `#` codificado). `GET /my-account;foo.js` → origen devuelve la cuenta, cache guarda.
+>
+> 1. El origen y el cache no coinciden en qué carácter **termina** el path. El origen trata `;` (o `?`, `#` codificado) como delimitador; el cache no.
+> 2. `GET /my-account;wcd.js`: el origen lee `/my-account` (corta en `;`) y devuelve la cuenta; el cache ve la URL entera terminada en `.js` y la guarda.
+> 3. Entrego el link a la víctima, luego leo la respuesta cacheada.
+> 4. **Confirma:** obtengo sus datos privados.
 
 ^delimitadores
 
-### Exploiting origin server normalization
+### Exploiting origin server normalization for web cache deception
 
 > [!warning] Pasos de memoria — verificar contra el lab
 > **Aísla:** normalización del origen → [[Web cache deception - normalización]]
-> El origen normaliza `%2f`/`..` pero el cache no. `GET /resources/..%2fmy-account` → el cache ve `/resources/...` (cacheable) y el origen resuelve a la cuenta.
+>
+> 1. El **origen** normaliza secuencias codificadas (`%2f` → `/`, resuelve `..`), el cache no.
+> 2. Construyo una URL que el cache clasifique como estática pero que el origen, al normalizar, resuelva a la cuenta: `GET /resources/..%2fmy-account`.
+> 3. El cache ve algo bajo `/resources/` (cacheable); el origen sirve `/my-account`.
+> 4. Entrego a la víctima, leo lo cacheado.
+> 5. **Confirma:** datos privados. Verificar la combinación de normalización contra el lab vivo.
 
 ^norm-origen
 
-### Exploiting cache server normalization
+### Exploiting cache server normalization for web cache deception
 
 > [!warning] Pasos de memoria — verificar contra el lab
 > **Aísla:** normalización del cache → [[Web cache deception - normalización]]
-> Al revés: el cache normaliza y el origen no. Construir la URL para que el cache la clasifique como estática y el origen la trate como dinámica.
+>
+> 1. Caso inverso: el **cache** normaliza (`%2f`→`/`) y el origen no.
+> 2. Armo la URL para que, tras la normalización del cache, caiga en una regla de estático, mientras el origen la trata como dinámica y sirve la cuenta.
+> 3. Entrego a la víctima, leo lo cacheado.
+> 4. **Confirma:** datos privados. Verificar qué normaliza cada capa contra el lab vivo.
 
 ^norm-cache
 
@@ -58,7 +76,12 @@ Path mapping → delimitadores de path → normalización del origen → normali
 
 > [!warning] Pasos de memoria — verificar contra el lab
 > **Aísla:** match exacto → [[Web cache deception - path confusion]]
-> El cache tiene reglas de match exacto para archivos conocidos (`/robots.txt`, `/favicon.ico`). Usar esas rutas combinadas con delimitadores para que la respuesta privada caiga en una regla cacheada.
+>
+> 1. El cache cachea por **reglas de match exacto** de archivos conocidos (`/robots.txt`, `/favicon.ico`, `/index.html`).
+> 2. Combino esas rutas con un delimitador para que la respuesta privada de la víctima quede servida bajo una URL que matchea la regla cacheada.
+> 3. **Payload** (idea): `GET /my-account;%2f..%2frobots.txt` u otra que el origen resuelva a la cuenta y el cache clasifique como `robots.txt`.
+> 4. Entrego a la víctima, leo lo cacheado.
+> 5. **Confirma:** datos privados. Verificar la regla exacta contra el lab vivo.
 
 ^match-exacto
 
