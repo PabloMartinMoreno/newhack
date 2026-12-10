@@ -26,7 +26,11 @@ Error verboso → página de debug → backups con fuente → bypass de auth por
 
 > [!example]- Solución
 > **Aísla:** error verboso → [[Information disclosure - mensajes de error]]
-> Mandar un `productId` no numérico → stack trace que revela la versión del framework. Usarla para el siguiente paso.
+>
+> 1. El `productId` de la URL se usa sin validar el tipo. Le mando un valor no numérico para romper el parseo.
+> 2. **Payload:** `GET /product?productId=example`.
+> 3. El stack trace revela el framework y su **versión** (p. ej. Apache Struts 2 2.3.31).
+> 4. **Confirma:** envío esa versión como respuesta del lab.
 
 ^error-messages
 
@@ -34,7 +38,11 @@ Error verboso → página de debug → backups con fuente → bypass de auth por
 
 > [!example]- Solución
 > **Aísla:** [[Information disclosure - mensajes de error]]
-> Hallar una página de debug (phpinfo / env) enlazada en un comentario del fuente o en `/cgi-bin/`. Leer la variable de entorno con el secreto.
+>
+> 1. Reviso el fuente HTML: un **comentario** menciona una página de debug (o un script la referencia).
+> 2. Encuentro la página (tipo `phpinfo`/entorno), que vuelca variables de entorno.
+> 3. Leo la variable con el secreto (`SECRET_KEY`).
+> 4. **Confirma:** envío el valor del secreto.
 
 ^debug-page
 
@@ -42,7 +50,11 @@ Error verboso → página de debug → backups con fuente → bypass de auth por
 
 > [!example]- Solución
 > **Aísla:** backups → [[Information disclosure - archivos expuestos]]
-> `/robots.txt` apunta a `/backup`; ahí `ProductTemplate.java.bak` expone el fuente con las credenciales de la DB.
+>
+> 1. `GET /robots.txt` lista un directorio `/backup`.
+> 2. En `/backup` hay `ProductTemplate.java.bak`: el servidor lo sirve como **texto** (no lo compila), exponiendo el fuente.
+> 3. En el fuente están las credenciales de conexión a la base.
+> 4. **Confirma:** envío la contraseña de la DB que aparece en el código.
 
 ^backup-files
 
@@ -50,7 +62,11 @@ Error verboso → página de debug → backups con fuente → bypass de auth por
 
 > [!example]- Solución
 > **Aísla:** header filtrado → [[Broken access control - bypass de control]]
-> `TRACE /admin` (o método que refleja headers) revela que el front agrega `X-Custom-IP-Authorization` con la IP. Setear esa cabecera a `127.0.0.1` para pasar por admin.
+>
+> 1. `/admin` dice que solo se accede desde IP interna. Quiero ver **cómo** decide eso.
+> 2. Uso `TRACE /admin` (método que refleja los headers que el server recibe): la respuesta muestra que el front agrega `X-Custom-IP-Authorization: <mi IP>`.
+> 3. Replico ese header con la IP esperada: `X-Custom-IP-Authorization: 127.0.0.1`.
+> 4. **Confirma:** `/admin` accesible; borro a carlos.
 
 ^auth-bypass
 
@@ -58,7 +74,11 @@ Error verboso → página de debug → backups con fuente → bypass de auth por
 
 > [!example]- Solución
 > **Aísla:** `.git` expuesto → [[Information disclosure - archivos expuestos]]
-> Descargar `/.git`, reconstruir el repo (`git log`/`git show`) y recuperar el password del admin de un commit que lo quitó.
+>
+> 1. El directorio `/.git` está servido. Lo descargo completo (git-dumper o wget recursivo).
+> 2. Reconstruyo el repo y reviso la historia: `git log`, `git show <commit>`.
+> 3. Un commit "removed admin password" lo había dejado antes en claro: lo recupero del diff.
+> 4. **Confirma:** me logueo como administrator y borro a carlos.
 
 ^git-history
 
