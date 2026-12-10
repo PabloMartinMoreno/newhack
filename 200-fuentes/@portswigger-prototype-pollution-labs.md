@@ -26,7 +26,12 @@ Cliente: XSS DOM por contaminación → vector alternativo → vía browser APIs
 
 > [!example]- Solución
 > **Aísla:** contaminación de cliente → [[Prototype pollution - cliente a XSS DOM]]
-> Hallar la fuente (`location.search` parseado a objeto) y el gadget (`config.transport_url` sin valor propio). `?__proto__[transport_url]=data:,alert(1);` contamina y dispara XSS.
+>
+> 1. Patrón de 3 piezas: una **fuente** (input que llega al prototipo), un **gadget** (propiedad que el código lee sin tener valor propio) y un **sink** (donde ese valor ejecuta).
+> 2. Fuente: el JS parsea `location.search` a un objeto mergeando claves. Gadget: `config.transport_url` se usa sin valor por defecto y termina en un `<script src>`.
+> 3. Contamino el prototipo vía query para inyectar ese gadget.
+> 4. **Payload:** `?__proto__[transport_url]=data:,alert(1);`.
+> 5. **Confirma:** el `transport_url` heredado se usa como src de script → salta el `alert`.
 
 ^cliente-xss
 
@@ -34,7 +39,11 @@ Cliente: XSS DOM por contaminación → vector alternativo → vía browser APIs
 
 > [!example]- Solución
 > **Aísla:** [[Prototype pollution - cliente a XSS DOM]]
-> Mismo patrón con `constructor.prototype` en vez de `__proto__`: `?__proto__.hitCallback=alert(document.cookie)` o vía `constructor[prototype][...]`.
+>
+> 1. Mismo patrón, pero `__proto__` no sirve (filtrado o no funciona): uso el vector alternativo `constructor.prototype`.
+> 2. Encuentro el gadget (p. ej. `hitCallback` que se invoca como función).
+> 3. **Payload:** `?__proto__.hitCallback=alert(document.cookie)` o la forma `?constructor[prototype][hitCallback]=alert(1)`.
+> 4. **Confirma:** el callback contaminado se ejecuta.
 
 ^cliente-alternativo
 
@@ -42,7 +51,10 @@ Cliente: XSS DOM por contaminación → vector alternativo → vía browser APIs
 
 > [!warning] Pasos de memoria — verificar contra el lab
 > **Aísla:** [[Prototype pollution - cliente a XSS DOM]]
-> La contaminación viaja por una browser API (p. ej. que parsea la URL). Identificar fuente/gadget con DOM Invader y construir la cadena.
+>
+> 1. La contaminación llega por una **browser API** que parsea la URL (no un parser propio obvio). Uso **DOM Invader** (Burp) para que me señale fuente y gadget.
+> 2. Confirmo el gadget candidato y armo la cadena fuente→gadget→sink que DOM Invader sugiere.
+> 3. **Confirma:** XSS disparado. Verificar fuente/gadget exactos contra el lab vivo.
 
 ^cliente-browser-api
 
@@ -50,7 +62,11 @@ Cliente: XSS DOM por contaminación → vector alternativo → vía browser APIs
 
 > [!warning] Pasos de memoria — verificar contra el lab
 > **Aísla:** [[Prototype pollution - cliente a XSS DOM]]
-> El gadget vive en una librería externa. DOM Invader para hallar la fuente; contaminar la propiedad que la librería lee como sink.
+>
+> 1. El gadget vive en una **librería externa** cargada por la página.
+> 2. DOM Invader para hallar la fuente de contaminación; identifico qué propiedad lee la librería como sink.
+> 3. Contamino esa propiedad.
+> 4. **Confirma:** la librería ejecuta el payload. Verificar la propiedad concreta contra el lab vivo.
 
 ^cliente-libreria
 
@@ -60,7 +76,12 @@ Cliente: XSS DOM por contaminación → vector alternativo → vía browser APIs
 
 > [!warning] Pasos de memoria — verificar contra el lab
 > **Aísla:** contaminación de servidor → [[Prototype pollution - servidor a escalada]]
-> El update de perfil hace merge recursivo. Enviar `"__proto__":{"isAdmin":true}` en el JSON → la propiedad se hereda y la cuenta queda admin.
+>
+> 1. El update de perfil hace un **merge recursivo** del JSON recibido sobre un objeto server-side (Node).
+> 2. Inyecto `__proto__` en el JSON para contaminar `Object.prototype` con una propiedad que la app lea como permiso.
+> 3. **Payload:** `{"...campos normales...","__proto__":{"isAdmin":true}}`.
+> 4. Recargo la cuenta: `isAdmin` se hereda del prototipo.
+> 5. **Confirma:** aparece funcionalidad admin; borro a carlos. Verificar el nombre del campo contra el lab.
 
 ^servidor-privesc
 
@@ -68,7 +89,11 @@ Cliente: XSS DOM por contaminación → vector alternativo → vía browser APIs
 
 > [!warning] Pasos de memoria — verificar contra el lab
 > **Aísla:** [[Prototype pollution - servidor a escalada]]
-> Sin reflejo: contaminar una propiedad que cambie el comportamiento observable (`"__proto__":{"status":555}` o afectar el content-type/opciones de parseo) y detectar por el efecto lateral.
+>
+> 1. No hay reflejo de la propiedad contaminada: hay que detectar por **efecto lateral**.
+> 2. Contamino una propiedad que cambie el comportamiento observable del server (código de estado, parsing, headers).
+> 3. **Payload:** `{"__proto__":{"status":555}}` (o similar) y observo si la respuesta cambia a 555.
+> 4. **Confirma:** el efecto lateral demuestra la contaminación. Verificar qué propiedad mueve la aguja en el lab.
 
 ^servidor-deteccion
 
@@ -76,7 +101,11 @@ Cliente: XSS DOM por contaminación → vector alternativo → vía browser APIs
 
 > [!warning] Pasos de memoria — verificar contra el lab
 > **Aísla:** [[Prototype pollution - servidor a escalada]]
-> El filtro quita `__proto__`. Usar `constructor.prototype` o claves con codificación/duplicado que el filtro no cubra.
+>
+> 1. El server sanea quitando `__proto__`. Uso un vector que el filtro no cubre.
+> 2. Alternativas: `constructor.prototype`, o claves con codificación/duplicado que el filtro remueve mal (deja una).
+> 3. **Payload:** `{"constructor":{"prototype":{"isAdmin":true}}}`.
+> 4. **Confirma:** escalada lograda pese al filtro. Verificar qué forma pasa el filtro del lab.
 
 ^servidor-bypass-filtro
 
@@ -84,7 +113,11 @@ Cliente: XSS DOM por contaminación → vector alternativo → vía browser APIs
 
 > [!warning] Pasos de memoria — verificar contra el lab (expert)
 > **Aísla:** [[Prototype pollution - servidor a RCE]]
-> Contaminar una opción que Node pasa a `child_process` (p. ej. `NODE_OPTIONS`, `shell`, `env.evil` con `--eval`) → ejecución al spawnear un proceso.
+>
+> 1. Contamino una opción que Node termina pasando a `child_process` al spawnear un proceso (p. ej. el build de algo que corre periódicamente).
+> 2. Gadgets típicos: `NODE_OPTIONS` con `--require`/`--eval`, o `shell`/`env` en las opciones de spawn.
+> 3. **Payload (idea):** `{"__proto__":{"execArgv":["--eval=require('child_process').execSync('...')"]}}` apuntando la salida/efecto a Collaborator.
+> 4. **Confirma:** RCE al dispararse el proceso. El gadget exacto depende de versión de Node: verificar contra el lab.
 
 ^servidor-rce
 
@@ -92,7 +125,10 @@ Cliente: XSS DOM por contaminación → vector alternativo → vía browser APIs
 
 > [!warning] Pasos de memoria — verificar contra el lab (expert)
 > **Aísla:** [[Prototype pollution - servidor a RCE]]
-> Contaminar `argv0`/opciones de spawn o un parámetro de red para desviar/exfiltrar la salida de un proceso a Collaborator.
+>
+> 1. Igual que RCE pero orientado a **exfiltrar** la salida de un proceso.
+> 2. Contamino `argv0`/opciones de spawn o un parámetro de red para desviar stdout del proceso a mi Collaborator.
+> 3. **Confirma:** los datos sensibles llegan a Collaborator. Gadget y disparo dependen del lab: verificar.
 
 ^servidor-exfil
 
