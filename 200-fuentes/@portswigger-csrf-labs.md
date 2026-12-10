@@ -26,95 +26,149 @@ Sin defensa → fallos de validación del token (método, presencia, no atado a 
 
 > [!example]- Solución
 > **Aísla:** sin token → [[CSRF - formulario auto-enviado]]
-> Form en el exploit server que postea a `/my-account/change-email` con auto-submit (`<form action=… method=POST>…<script>document.forms[0].submit()</script>`).
+>
+> 1. `POST /my-account/change-email` cambia el email y **no** lleva token CSRF ni ninguna otra defensa. La sesión va por cookie que el navegador adjunta sola.
+> 2. Armo en el exploit server un formulario que postea a ese endpoint con el email del atacante, y lo auto-envío con JS.
+> 3. **PoC:**
+>    ```html
+>    <form action="https://TARGET/my-account/change-email" method="POST">
+>      <input type="hidden" name="email" value="hacker@evil.net">
+>    </form>
+>    <script>document.forms[0].submit()</script>
+>    ```
+> 4. **Confirma:** entregado a la víctima logueada, su email cambia.
 
 ^sin-defensa
 
-### Token validation depends on request method
+### CSRF where token validation depends on request method
 
 > [!example]- Solución
-> **Aísla:** validación por método
-> Valida el token solo en POST. Reenviar como GET sin el parámetro `csrf`.
+> **Aísla:** validación por método → [[CSRF - formulario auto-enviado]]
+>
+> 1. El cambio de email valida el token **solo en POST**. En GET no lo mira.
+> 2. Reescribo la acción como `GET` y suelto el parámetro `csrf`.
+> 3. **PoC:** form con `method="GET"` a `/my-account/change-email?email=hacker@evil.net`, auto-enviado.
+> 4. **Confirma:** el email cambia sin token.
 
 ^token-metodo
 
-### Token validation depends on token being present
+### CSRF where token validation depends on token being present
 
 > [!example]- Solución
-> **Aísla:** validación por presencia
-> Si no hay parámetro `csrf`, no valida. Omitirlo por completo.
+> **Aísla:** validación por presencia → [[CSRF - formulario auto-enviado]]
+>
+> 1. El server valida el token **solo si el parámetro existe**: si falta `csrf`, no valida nada.
+> 2. Armo el POST sin el campo `csrf`.
+> 3. **PoC:** form POST con solo `email`, sin `csrf`.
+> 4. **Confirma:** el email cambia.
 
 ^token-presencia
 
-### Token is not tied to user session
+### CSRF where token is not tied to user session
 
 > [!example]- Solución
-> **Aísla:** token no atado a sesión
-> Los tokens son de un pool global. Capturar un token válido propio y usarlo en el form servido a la víctima.
+> **Aísla:** token no atado a sesión → [[CSRF - formulario auto-enviado]]
+>
+> 1. Los tokens son válidos para cualquier usuario (pool global), no atados a la sesión de quien los pide.
+> 2. Capturo un token válido **desde mi propia cuenta** y lo pego en el form que sirvo a la víctima.
+> 3. **PoC:** form POST con `email` + mi `csrf` capturado.
+> 4. **Confirma:** el email de la víctima cambia usando mi token.
 
 ^token-no-sesion
 
-### Token is tied to a non-session cookie
+### CSRF where token is tied to a non-session cookie
 
 > [!example]- Solución
-> **Aísla:** token atado a cookie no-sesión
-> El token se valida contra una cookie `csrfKey` distinta de la de sesión. Fijar esa cookie en el navegador de la víctima (vía inyección de cookie en otro endpoint) y usar el token que le corresponde.
+> **Aísla:** token atado a cookie no-sesión → [[CSRF - formulario auto-enviado]]
+>
+> 1. El token se valida contra una cookie `csrfKey` que **no** es la de sesión. Si controlo esa cookie en el navegador de la víctima, puedo usar mi par (token + csrfKey).
+> 2. Encuentro un punto para **fijar cookies** (p. ej. un parámetro reflejado en `Set-Cookie`, como la búsqueda que setea `lastSearchTerm`).
+> 3. Desde el exploit server: primero inyecto mi `csrfKey` en la víctima, luego envío el form con mi `csrf` correspondiente.
+> 4. **Confirma:** el email cambia (mi token valida contra la csrfKey que yo fijé).
 
 ^token-cookie-no-sesion
 
-### Token is duplicated in a cookie
+### CSRF where token is duplicated in a cookie
 
 > [!example]- Solución
-> **Aísla:** double-submit
-> Valida que el token del form == cookie `csrf`. Sin secreto server-side: fijar la cookie `csrf=fake` por inyección y poner `csrf=fake` en el form.
+> **Aísla:** double-submit → [[CSRF - formulario auto-enviado]]
+>
+> 1. Defensa "double submit": el server solo chequea que el token del form **sea igual** a la cookie `csrf`, sin secreto server-side.
+> 2. Si fijo la cookie `csrf=fake` y mando `csrf=fake` en el form, coinciden y pasa.
+> 3. **PoC:** fijar `csrf=fake` (vía inyección de cookie) y form POST con `csrf=fake` + email.
+> 4. **Confirma:** el email cambia.
 
 ^token-double-submit
 
 ### SameSite Lax bypass via method override
 
 > [!example]- Solución
-> **Aísla:** bypass SameSite Lax
-> Cookie Lax permite GET top-level. El endpoint acepta `_method=POST`. Navegación top-level GET con `_method=POST` ejecuta la acción.
+> **Aísla:** bypass SameSite Lax → [[MOC - CSRF]]
+>
+> 1. La cookie de sesión es `SameSite=Lax` (default): se envía en navegaciones **GET top-level**, no en POST cross-site.
+> 2. El endpoint acepta override de método (`_method=POST`), así que puedo ejecutar la acción con un GET top-level.
+> 3. **PoC:** navegación top-level a `https://TARGET/my-account/change-email?email=hacker@evil.net&_method=POST` (p. ej. `window.location` desde el exploit server).
+> 4. **Confirma:** el email cambia; la cookie Lax viajó por ser GET top-level.
 
 ^samesite-lax-metodo
 
 ### SameSite Strict bypass via client-side redirect
 
 > [!example]- Solución
-> **Aísla:** bypass SameSite Strict
-> Encadenar un redirect del propio sitio (client-side, con parámetro controlable) para que la petición final sea same-site y lleve la cookie Strict.
+> **Aísla:** bypass SameSite Strict → [[MOC - CSRF]]
+>
+> 1. Cookie `SameSite=Strict`: nunca se envía cross-site. Pero una petición que **se origina en el propio sitio** sí la lleva.
+> 2. Encuentro un redirect **client-side** del propio sitio controlable por parámetro (p. ej. tras postear un comentario redirige a una URL que yo influyo).
+> 3. Encadeno: el exploit navega al endpoint on-site del redirect, y el redirect final dispara la acción como same-site, con la cookie Strict.
+> 4. **Confirma:** la acción (p. ej. cambio de email) se ejecuta.
 
 ^samesite-strict-redirect
 
 ### SameSite Strict bypass via sibling domain
 
 > [!warning] Pasos de memoria — verificar contra el lab
-> **Aísla:** bypass SameSite Strict por dominio hermano
-> Abusar de un subdominio hermano confiado (p. ej. un XSS en un endpoint WebSocket/chat del mismo site registrable) para originar la petición como same-site.
+> **Aísla:** bypass SameSite Strict por dominio hermano → [[MOC - CSRF]]
+>
+> 1. Cookie `Strict`. Hay un subdominio hermano (mismo site registrable) con un XSS — típicamente en un endpoint de chat/WebSocket.
+> 2. Desde ese subdominio confiado, la petición cuenta como same-site y lleva la cookie.
+> 3. Uso el XSS del hermano para originar la petición de cambio (o montar un WebSocket que ejecute la acción).
+> 4. **Confirma:** acción ejecutada. Verificar el endpoint exacto del hermano contra el lab vivo.
 
 ^samesite-strict-hermano
 
 ### SameSite Lax bypass via cookie refresh
 
 > [!warning] Pasos de memoria — verificar contra el lab
-> **Aísla:** bypass SameSite Lax por refresco
-> Forzar que el navegador refresque la cookie de sesión por un flujo OAuth/SSO en navegación top-level, dentro de la ventana de 2 minutos en que Lax trata la cookie como enviable.
+> **Aísla:** bypass SameSite Lax por refresco → [[MOC - CSRF]]
+>
+> 1. Lax tiene una ventana: durante ~2 minutos tras setearse, algunos navegadores envían la cookie incluso en POST top-level.
+> 2. Fuerzo un **refresco** de la cookie de sesión disparando un flujo OAuth/SSO en navegación top-level, y dentro de esa ventana lanzo el CSRF.
+> 3. **PoC:** abrir en secuencia el login social que re-setea la cookie, luego el form CSRF.
+> 4. **Confirma:** acción ejecutada. Verificar los pasos del flujo OAuth contra el lab vivo.
 
 ^samesite-lax-refresco
 
-### Referer validation depends on header being present
+### CSRF where Referer validation depends on header being present
 
 > [!example]- Solución
-> **Aísla:** bypass de Referer ausente
-> Si falta `Referer`, no valida. Suprimirlo desde la página atacante con `<meta name="referrer" content="no-referrer">`.
+> **Aísla:** bypass de Referer ausente → [[CSRF - formulario auto-enviado]]
+>
+> 1. La defensa valida el `Referer` **solo si está presente**: si falta, pasa.
+> 2. Suprimo el `Referer` desde la página atacante.
+> 3. **PoC:** en el exploit server, `<meta name="referrer" content="no-referrer">` + el form CSRF auto-enviado.
+> 4. **Confirma:** acción ejecutada sin `Referer`.
 
 ^referer-ausente
 
 ### CSRF with broken Referer validation
 
 > [!example]- Solución
-> **Aísla:** validación de Referer rota
-> Valida que el `Referer` contenga el dominio objetivo (substring). Incluirlo en el query string de la URL atacante: `https://attacker.com/csrf?TARGET-DOMAIN`, y usar `Referrer-Policy: unsafe-url` para enviar la URL completa.
+> **Aísla:** validación de Referer rota → [[CSRF - formulario auto-enviado]]
+>
+> 1. La defensa valida que el `Referer` **contenga** el dominio objetivo (comparación por substring), no que empiece por él.
+> 2. Meto el dominio objetivo en el query string de mi URL atacante, y fuerzo que el `Referer` completo se envíe.
+> 3. **PoC:** alojar el exploit en `https://attacker.com/?TARGET-DOMAIN` + `<meta name="referrer" content="unsafe-url">` para mandar la URL entera.
+> 4. **Confirma:** el `Referer` contiene el dominio objetivo como substring y la validación pasa.
 
 ^referer-roto
 
