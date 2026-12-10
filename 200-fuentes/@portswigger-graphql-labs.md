@@ -26,7 +26,12 @@ Query de post privado por ID → campos sensibles en la respuesta de mutación �
 
 > [!example]- Solución
 > **Aísla:** IDOR vía GraphQL → [[GraphQL - acceso no autorizado]]
-> Los posts se piden por ID; iterar IDs para hallar el post oculto y leer su campo con la contraseña/secreto. Usar introspección para ver el esquema.
+>
+> 1. El blog pide los posts con una query `getBlogPost(id: N)`. Los posts visibles van del 1 en adelante; sospecho de un post oculto.
+> 2. Itero el `id` (bajo y alto) en la query hasta que uno devuelva un post no listado.
+> 3. Ese post expone un campo con el secreto (la query trae todos los campos del tipo).
+> 4. **Payload:** `query { getBlogPost(id: 3) { title, postPassword } }`.
+> 5. **Confirma:** envío el `postPassword` recuperado.
 
 ^posts-privados
 
@@ -34,7 +39,12 @@ Query de post privado por ID → campos sensibles en la respuesta de mutación �
 
 > [!example]- Solución
 > **Aísla:** [[GraphQL - acceso no autorizado]]
-> La mutación de login o la query de usuario devuelve más campos de los que usa la UI. Pedir explícitamente `password` (u otros) en el set de campos.
+>
+> 1. La UI de login usa una query/mutación que pide pocos campos. Pero el **tipo** del usuario puede tener más.
+> 2. Uso introspección para listar los campos del tipo `User`: aparece `password`.
+> 3. Pido explícitamente ese campo en la query de usuario.
+> 4. **Payload:** `query { getUser(id: 1) { username, password } }`.
+> 5. **Confirma:** me logueo como administrator con el password leído.
 
 ^campos-expuestos
 
@@ -42,7 +52,12 @@ Query de post privado por ID → campos sensibles en la respuesta de mutación �
 
 > [!example]- Solución
 > **Aísla:** descubrimiento → [[GraphQL - reconocimiento e introspección]]
-> Probar `/api`, `/graphql`, `/graphql/api`… El endpoint filtra introspección; evadir con `query{__schema{types{name}}}` sobre GET o rompiendo el filtro con un salto de línea tras `__schema`.
+>
+> 1. Pruebo rutas comunes: `/graphql`, `/api`, `/graphql/api`, `/graphql/v1`. Una responde a GraphQL.
+> 2. La introspección está "desactivada": pruebo evadir el filtro. El filtro suele matchear `__schema{` con espacio/newline específico; meto un salto de línea tras `__schema` o lo mando por GET.
+> 3. **Payload:** `GET /api?query={__schema{types{name}}}` (o con `\n` tras `__schema`).
+> 4. Con el esquema en mano, encuentro la mutación `deleteOrganizationUser` (o similar) y borro a carlos.
+> 5. **Confirma:** usuario eliminado.
 
 ^endpoint-oculto
 
@@ -50,7 +65,18 @@ Query de post privado por ID → campos sensibles en la respuesta de mutación �
 
 > [!example]- Solución
 > **Aísla:** aliases → [[GraphQL - abuso por batching]]
-> El login tiene rate limit. Enviar muchos intentos en una sola request con aliases: `a:login(input:{...pass:"1"}){token} b:login(input:{...pass:"2"}){token} …`.
+>
+> 1. El login tiene rate limit por request. Pero GraphQL deja mandar **muchas operaciones del mismo tipo** en una sola request usando **aliases** → un solo request HTTP, cien intentos.
+> 2. Armo la query con un alias por password del diccionario.
+> 3. **Payload:**
+>    ```graphql
+>    mutation {
+>      a: login(input:{username:"carlos", password:"123456"}) { token success }
+>      b: login(input:{username:"carlos", password:"password"}) { token success }
+>      ...
+>    }
+>    ```
+> 4. **Confirma:** el alias con `success: true` revela el password; me logueo como carlos.
 
 ^bypass-bruteforce
 
@@ -58,7 +84,11 @@ Query de post privado por ID → campos sensibles en la respuesta de mutación �
 
 > [!example]- Solución
 > **Aísla:** CSRF → [[MOC - CSRF]]
-> El endpoint acepta mutaciones con `Content-Type: application/x-www-form-urlencoded` y no exige token. PoC de form que postea la mutación de cambio de email.
+>
+> 1. La mutación de cambio de email no exige token CSRF y, además, el endpoint acepta `Content-Type: application/x-www-form-urlencoded` (no solo JSON) → puedo mandarla desde un form cross-site.
+> 2. Codifico la mutación en el cuerpo `query=...` de un form.
+> 3. **PoC:** form POST al endpoint GraphQL con `query` = la mutación `changeEmail(input:{email:"hacker@evil.net"})`, auto-enviado.
+> 4. **Confirma:** entregado a la víctima, su email cambia.
 
 ^csrf
 
