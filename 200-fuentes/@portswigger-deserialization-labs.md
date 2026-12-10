@@ -26,7 +26,11 @@ Modificar objeto/tipo serializado (PHP) → abusar de funcionalidad (gadget simp
 
 > [!example]- Solución
 > **Aísla:** objeto serializado PHP → [[Deserialización - manipulación de objeto]]
-> Cookie de sesión = objeto PHP serializado base64. Decodificar, cambiar `admin` de `b:0` a `b:1`, recodificar.
+>
+> 1. La cookie de sesión es un objeto PHP serializado, en base64. La decodifico: `O:4:"User":2:{s:8:"username";s:6:"wiener";s:5:"admin";b:0;}`.
+> 2. El campo `admin` es un booleano `b:0`. Lo cambio a `b:1`.
+> 3. Recodifico en base64 y reemplazo la cookie.
+> 4. **Confirma:** aparece el panel admin; borro a carlos.
 
 ^modificar-objeto
 
@@ -34,7 +38,11 @@ Modificar objeto/tipo serializado (PHP) → abusar de funcionalidad (gadget simp
 
 > [!example]- Solución
 > **Aísla:** [[Deserialización - manipulación de objeto]]
-> Comparación débil de PHP (`==`). Cambiar el tipo: `access_token` a entero `0` y `username` a `s:0:""`/tipo que iguale con `0` → bypass.
+>
+> 1. PHP compara con `==` (loose). Cambiando el **tipo** de un campo puedo forzar una comparación verdadera que no debería.
+> 2. En el objeto serializado pongo `access_token` como entero `0` (`i:0`) y `username` a `s:0:""` o un valor que, al compararse con el token esperado por `==`, iguale.
+> 3. Recodifico y reemplazo.
+> 4. **Confirma:** el server valida la sesión como administrator por la comparación débil.
 
 ^modificar-tipo
 
@@ -42,7 +50,11 @@ Modificar objeto/tipo serializado (PHP) → abusar de funcionalidad (gadget simp
 
 > [!example]- Solución
 > **Aísla:** gadget de la app → [[Deserialización - gadget de la aplicación]]
-> La clase deserializada tiene un campo `avatar` (ruta) que se borra al eliminar cuenta. Setearlo a `/home/carlos/morale.txt` → al borrar cuenta, borra el archivo.
+>
+> 1. El objeto serializado de sesión tiene un campo `avatar` (ruta de archivo) que la app **borra** al eliminar la cuenta.
+> 2. Edito el objeto poniendo `avatar` = `/home/carlos/morale.txt`.
+> 3. Disparo "Delete account".
+> 4. **Confirma:** la app borra el archivo objetivo (lab resuelto). No hace falta RCE: la propia funcionalidad es el gadget.
 
 ^funcionalidad-app
 
@@ -50,7 +62,11 @@ Modificar objeto/tipo serializado (PHP) → abusar de funcionalidad (gadget simp
 
 > [!warning] Pasos de memoria — verificar contra el lab
 > **Aísla:** inyección de objeto → [[Deserialización - inyección de objeto PHP]]
-> Hallar una clase con `__destruct` que borra un archivo (`CustomTemplate`). Fabricar el objeto serializado con la ruta objetivo (leer el fuente vía info disclosure para los nombres de campo).
+>
+> 1. Busco en el fuente (vía info disclosure, p. ej. un `.php~`/comentario) una clase con método mágico peligroso: `CustomTemplate` con un `__destruct` que hace `unlink($this->lock_file_path)`.
+> 2. Fabrico a mano un objeto serializado de esa clase con el campo apuntando al archivo objetivo.
+> 3. **Payload:** `O:14:"CustomTemplate":1:{s:14:"lock_file_path";s:23:"/home/carlos/morale.txt";}` (base64 en la cookie).
+> 4. **Confirma:** al deserializar, `__destruct` borra el archivo. Verificar nombres de clase/campo contra el fuente del lab.
 
 ^inyeccion-php
 
@@ -58,7 +74,11 @@ Modificar objeto/tipo serializado (PHP) → abusar de funcionalidad (gadget simp
 
 > [!warning] Pasos de memoria — verificar contra el lab (expert)
 > **Aísla:** gadget pre-hecho Java → [[Deserialización - gadget pre-hecho]]
-> `java -jar ysoserial.jar CommonsCollections4 'rm /home/carlos/morale.txt' | base64` → poner en la cookie de sesión serializada Java.
+>
+> 1. La cookie es un objeto Java serializado (empieza por `rO0AB...` en base64). La app incluye Apache Commons Collections → gadget conocido.
+> 2. Genero la cadena con ysoserial: `java -jar ysoserial.jar CommonsCollections4 'rm /home/carlos/morale.txt' | base64`.
+> 3. Pego el resultado en la cookie de sesión.
+> 4. **Confirma:** el comando se ejecuta (archivo borrado). La versión del gadget (CC3/CC4) depende del lab: verificar.
 
 ^java-commons
 
@@ -66,7 +86,11 @@ Modificar objeto/tipo serializado (PHP) → abusar de funcionalidad (gadget simp
 
 > [!warning] Pasos de memoria — verificar contra el lab (expert)
 > **Aísla:** [[Deserialización - gadget pre-hecho]]
-> Identificar el framework (Symfony) por el fuente; `phpggc Symfony/RCE4 exec 'rm ...'` y firmar el token con el secreto filtrado.
+>
+> 1. Identifico el framework por el fuente/errores (Symfony) y encuentro el **secreto** (`SECRET_KEY`) por info disclosure, porque el token va firmado.
+> 2. Genero la cadena: `phpggc Symfony/RCE4 exec 'rm /home/carlos/morale.txt'`.
+> 3. Firmo el payload con el secreto (HMAC que la app espera) y lo pongo en la cookie.
+> 4. **Confirma:** RCE, archivo borrado. Versión de gadget y cómputo de la firma dependen del lab: verificar.
 
 ^php-phpggc
 
@@ -74,7 +98,11 @@ Modificar objeto/tipo serializado (PHP) → abusar de funcionalidad (gadget simp
 
 > [!warning] Pasos de memoria — verificar contra el lab (expert)
 > **Aísla:** [[Deserialización - gadget pre-hecho]]
-> Usar la cadena universal de Ruby documentada para RCE, adaptando el comando, en la cookie serializada (Marshal/base64).
+>
+> 1. La cookie es un objeto Ruby (Marshal) en base64. Uso la **cadena universal documentada** de Ruby para RCE.
+> 2. Adapto el comando (`rm /home/carlos/morale.txt`) dentro de la cadena pública y la serializo con Marshal → base64.
+> 3. Reemplazo la cookie.
+> 4. **Confirma:** RCE, archivo borrado. Verificar la cadena para la versión de Ruby del lab.
 
 ^ruby
 
@@ -82,7 +110,10 @@ Modificar objeto/tipo serializado (PHP) → abusar de funcionalidad (gadget simp
 
 > [!warning] Pasos de memoria — verificar contra el lab (expert)
 > **Aísla:** gadget a medida → [[Deserialización - gadget a medida]]
-> Leer el fuente de la app, hallar una clase con método peligroso invocable desde `readObject`, y construir la cadena a mano.
+>
+> 1. Sin librería con gadget conocido: leo el **fuente de la app** y busco una clase cuyo `readObject`/getter dispare un método peligroso (ejecución, acceso a archivo).
+> 2. Construyo a mano el objeto serializado que, al deserializarse, recorra esa cadena propia de la app.
+> 3. **Confirma:** RCE. La cadena depende por completo del código del lab: verificar.
 
 ^java-custom
 
@@ -90,7 +121,10 @@ Modificar objeto/tipo serializado (PHP) → abusar de funcionalidad (gadget simp
 
 > [!warning] Pasos de memoria — verificar contra el lab (expert)
 > **Aísla:** [[Deserialización - gadget a medida]]
-> Igual en PHP: encadenar `__wakeup`/`__destruct` de clases propias de la app hacia una llamada peligrosa.
+>
+> 1. Igual que el anterior, en PHP: encadeno métodos mágicos de clases propias (`__wakeup`, `__destruct`, `__toString`) hacia una llamada peligrosa, leyendo el fuente.
+> 2. Fabrico el objeto serializado que dispara la cadena.
+> 3. **Confirma:** RCE/borrado del archivo. Cadena específica del lab: verificar.
 
 ^php-custom
 
@@ -98,7 +132,11 @@ Modificar objeto/tipo serializado (PHP) → abusar de funcionalidad (gadget simp
 
 > [!warning] Pasos de memoria — verificar contra el lab (expert)
 > **Aísla:** PHAR → [[Deserialización - PHAR]]
-> Sin `unserialize()` directo: subir un PHAR con metadata serializada y disparar deserialización por una operación de archivo con wrapper `phar://`.
+>
+> 1. No hay `unserialize()` directo, pero una operación de archivo acepta el wrapper `phar://` → PHP deserializa la **metadata** del PHAR automáticamente.
+> 2. Construyo un PHAR cuya metadata serializada dispare un gadget de la app; lo disfrazo de imagen para subirlo.
+> 3. Disparo la operación de archivo con `phar://ruta/al/archivo`.
+> 4. **Confirma:** la deserialización de la metadata ejecuta la cadena. Gadget y disparo dependen del lab: verificar.
 
 ^phar
 
