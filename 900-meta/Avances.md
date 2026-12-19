@@ -953,6 +953,14 @@ El cierre del ciclo es poner `probado:` a fecha real y `contexto: portswigger-ac
 
 `higiene` exit 0.
 
+### 2026-12-19 — Writeups de máquinas (HTB) como nota índice en 200-fuentes
+
+Se fijó dónde van las **resoluciones de máquinas**: nota índice del writeup en `200-fuentes/`, prefijo `@htb-<nombre>`, `formato: máquina`. No es decisión nueva — la formaliza el anti-patrón "una nota por máquina de HTB" de [[Estructura del vault]]: un box da 3-6 zettels atómicos **+ una nota índice**, nunca un monolito. El writeup enlaza las técnicas a su nota (`Técnica:`) en vez de recopiarlas (regla 6), igual que los `Aísla:` de PortSwigger. Cada fase lleva `^block-id` para que un zettel futuro pueda citarla.
+
+Primera: [[@htb-twomillion]] (web → root). Enlaza a [[Control de acceso - mass assignment]], [[MOC - Command injection]], [[Búsqueda de credenciales en Linux - matriz de referencia]]. Deja dos candidatos marcados: zettel de `CVE-2023-0386` (OverlayFS, enlace naranja) y una matriz de descubrimiento de API por capas de codificación. El CVE de kernel va con `[!warning] verificar`.
+
+`higiene` exit 0.
+
 ## Pendientes
 
 > La estructura roja objetivo, como checklist para tildar de a poco, en [[Roadmap de la estructura por fases]]. Prioridad actual: privesc local Linux/Windows.
