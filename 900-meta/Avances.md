@@ -961,6 +961,16 @@ Primera: [[@htb-twomillion]] (web → root). Enlaza a [[Control de acceso - mass
 
 `higiene` exit 0.
 
+### 2026-12-24 — Checklists de pentest como procedimiento, no como MOC
+
+Se fijó dónde van los **checklists de "no olvidarme nada"**: `700-procedimientos/`, no `300-mapas/`. La distinción es de función, no de tema: el MOC es un **árbol de decisión** ("dado este síntoma, andá a esta familia") y sirve para navegar y enseñar; el checklist es un **rastreador de cobertura** ("¿revisé esta superficie?") y sirve para no olvidarse en engagement. Son ejes distintos de la misma materia, así que coexisten sin duplicar: el checklist **enlaza** al MOC/matriz donde vive el cómo (regla 6), no recopia payloads ni criterio. Esto cubre el hueco "metodología de engagement de punta a punta" que [[MOC - Procedimientos]] listaba abierto.
+
+Forma fijada para checklists: arco del engagement como backbone, anotado contra un corpus externo de cobertura (para web, los 12 ejes de **OWASP WSTG** — IDs en inglés, regla 7) para que la completitud sea verificable contra el estándar y no contra la memoria. Ítems como casillas `- [ ]`, cada una con un enlace al MOC del eje. La nota maestra es **read-only**: se copia al vault de engagements cifrado para tildarla por target (marcar acá mezclaría estados y arrastraría contexto de cliente, regla 5).
+
+Primero: [[Checklist de pentest web]]. Quedan como extensión natural el runbook general de engagement (alcance, evidencia, informe) y los checklists de otras superficies (red/AD, cloud, móvil).
+
+`higiene` exit 0.
+
 ## Pendientes
 
 > La estructura roja objetivo, como checklist para tildar de a poco, en [[Roadmap de la estructura por fases]]. Prioridad actual: privesc local Linux/Windows.
