@@ -15,8 +15,6 @@ tags:
 ## De qué va
 Academy de PortSwigger, módulo **File upload vulnerabilities**. Siete laboratorios en progresión: cada uno agrega una capa de validación sobre el anterior, así que el módulo entero enseña **cómo escala el filtro de subida y por dónde cede cada capa**.
 
-El criterio de *cuándo elijo cada bypass* vive en [[MOC - File upload]]; acá quedan los pasos concretos de cada lab y el payload tal como funcionó. Un lab no cambia con el tiempo, así que el payload copiado no caduca; las variantes generales viven en las matrices enlazadas.
-
 ## Progresión del módulo
 1. Sin validación — se sube `.php` y corre.
 2. Valida `Content-Type` — se falsifica la cabecera.
@@ -117,6 +115,3 @@ El criterio de *cuándo elijo cada bypass* vive en [[MOC - File upload]]; acá q
 - [ ] Payloads de extensión/ofuscación nuevos → [[File upload bypass - matriz de referencia]]
 - [ ] Payloads de archivo malicioso (`.htaccess`, web.config, polyglot) → [[File upload - archivos maliciosos - matriz de referencia]]
 - [ ] Encadenado traversal/LFI ya cubierto en [[File upload + LFI]] y [[Path traversal]]
-
-## Notas
-Los labs enseñan el bypass aislado; el criterio de en qué orden probarlos y qué impacto perseguir es [[MOC - File upload]]. La colección entera de técnicas de bypass de PortSwigger alimenta las matrices, no se copia lab por lab.

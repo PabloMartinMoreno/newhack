@@ -16,8 +16,6 @@ tags:
 
 Academy de PortSwigger, módulo **OS command injection**. Cinco labs que recorren el eje de retroalimentación de [[MOC - Command injection]]: de salida directa a ciego por tiempo, por redirección a archivo y fuera de banda.
 
-Criterio en el MOC; separadores y comandos por SO en [[Command injection - matriz de referencia]].
-
 ## Progresión del módulo
 
 Salida visible → ciego por retardo → ciego con salida redirigida a archivo servido → ciego fuera de banda (DNS) → exfil fuera de banda.

@@ -16,8 +16,6 @@ tags:
 
 Academy de PortSwigger, módulo **Cross-site scripting**. ~30 labs por tipo (reflejado/almacenado/DOM), por contexto de salida (HTML, atributo, string JS, template literal) y por bypass (tags/atributos bloqueados, escape de comillas, CSP). Ejes en [[MOC - Cross-site scripting]].
 
-El criterio de cuándo cada tipo y qué impacto perseguir se escribe uno; acá quedan contexto y vector de cada lab. La colección de payloads (XSS cheat sheet) alimenta las matrices, no se copia entera.
-
 ## Progresión del módulo
 
 Contexto sin codificar (reflejado, almacenado) → DOM por sink (document.write, innerHTML, jQuery, AngularJS) → contextos que exigen romper (atributo, string JS, template literal) → filtros (tags/atributos bloqueados, SVG, canonical link) → escape de comillas/backslash → CSP (dangling markup, bypass) → explotación (robo de cookie/credenciales, CSRF).
@@ -354,4 +352,4 @@ Contexto sin codificar (reflejado, almacenado) → DOM por sink (document.write,
 
 ## Notas
 
-Los labs enseñan contexto y bypass; el criterio de cuándo cada tipo es del MOC. [[XSS - mutation XSS]] sale de otras fuentes (no hay lab mXSS estándar). Los labs con enumeración por Intruder (tags/atributos bloqueados, SVG) pueden cambiar de solución exacta según lo que PortSwigger permita hoy.
+[[XSS - mutation XSS]] sale de otras fuentes (no hay lab mXSS estándar). Los labs con enumeración por Intruder (tags/atributos bloqueados, SVG) pueden cambiar de solución exacta según lo que PortSwigger permita hoy.

@@ -16,15 +16,9 @@ tags:
 
 Academy de PortSwigger, módulo **SQL injection**. Los labs recorren los ejes de [[MOC - SQL injection]] uno por uno: canal de extracción (UNION → errores → ciego booleano → ciego temporal → fuera de banda), motor (MySQL/MSSQL/Oracle/Postgres) y obstáculo (WAF, filtro XML). Es el banco de pruebas de la descomposición del dominio.
 
-El criterio de *cuándo cada canal* vive en el MOC; acá quedan los pasos y el payload que funcionó. Payload de lab no caduca; las variantes por motor viven en [[Dialectos SQL - matriz de referencia]] y la evasión en [[SQLi evasión - matriz de referencia]].
-
 ## Progresión del módulo
 
 Datos ocultos y login bypass (inyección básica) → UNION (columnas, tipo, otras tablas, varios valores) → enumerar esquema por motor → ciego (booleano, errores, visible, temporal) → fuera de banda (DNS, exfil) → bypass de WAF por codificación XML.
-
-## Cómo leer estos walkthroughs
-
-Cada lab sigue el mismo arco: **dónde inyecto** (endpoint y la query que infiero detrás) → **confirmo** que es inyectable → **construyo** el payload paso a paso → **payload final** → **qué confirma** que el lab está resuelto. Los pasos son la ejecución concreta del lab; la decisión de *qué canal usar* es del [[MOC - SQL injection]].
 
 ## Labs
 
@@ -270,4 +264,4 @@ Cada lab sigue el mismo arco: **dónde inyecto** (endpoint y la query que infier
 
 ## Notas
 
-Los labs enseñan el canal, no la decisión de cuándo usarlo — esa parte se escribe uno. Es la diferencia entre material de origen y zettel. No hay lab de inyección de segundo orden en este módulo; [[SQLi - inyección de segundo orden]] sale de otras fuentes.
+No hay lab de inyección de segundo orden en este módulo; [[SQLi - inyección de segundo orden]] sale de otras fuentes.

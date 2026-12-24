@@ -103,4 +103,4 @@ Sin filtro → se bloquean secuencias (ruta absoluta) → se quitan secuencias n
 
 ## Notas
 
-PortSwigger cubre traversal a fondo; wrappers PHP y LFI→RCE son más de HackTricks / labs propios. Las matrices combinan ambas fuentes; los payloads no se copian enteros.
+PortSwigger cubre traversal a fondo; wrappers PHP y LFI→RCE son más de HackTricks / labs propios.

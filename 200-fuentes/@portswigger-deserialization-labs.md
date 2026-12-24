@@ -148,4 +148,4 @@ Modificar objeto/tipo serializado (PHP) → abusar de funcionalidad (gadget simp
 
 ## Notas
 
-Solo los tres primeros (PHP serializado) son alta confianza; todo lo de gadget chains queda marcado — dependen de versión de framework y de leer el fuente. Formato serializado (PHP/Java/Ruby/.NET) es sintaxis → matriz, no eje.
+Solo los tres primeros (PHP serializado) son alta confianza; todo lo de gadget chains queda marcado — dependen de versión de framework y de leer el fuente.
