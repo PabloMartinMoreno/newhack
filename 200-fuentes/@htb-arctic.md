@@ -18,8 +18,6 @@ tags:
 
 Máquina **Arctic** de HackTheBox (Windows, dificultad Fácil, retirada). Box viejo de app vulnerable: **Adobe ColdFusion 8** con RCE conocido da el foothold, y el privesc es un **exploit de kernel** sobre un Windows Server 2008 sin parches (MS10-059).
 
-Esto es la **nota índice del writeup** (literatura). El criterio de cada técnica vive en su nota; acá queda la cadena concreta. Datos de un box retirado = públicos, no caducan. Objetivo = `10.10.10.X`; atacante = `10.10.14.x`.
-
 ## Cadena en una línea
 
 `nmap` → puerto **8500** lento = **ColdFusion 8** (`/CFIDE/administrator/`) → PoC de RCE (sube `.jsp` con msfvenom, lo ejecuta) → shell `tolis` → `systeminfo`: 2008 R2 **sin hotfix** → exploit-suggester → **MS10-059 (Chimichurri)** → SYSTEM.
@@ -64,4 +62,4 @@ Esto es la **nota índice del writeup** (literatura). El criterio de cada técni
 
 ## Notas
 
-Writeup índice, no monolito (anti-patrón en [[Estructura del vault]]). Arctic es un box de época: **app EOL con RCE público** + **kernel sin parchar**. Poco transferible a entornos modernos (de ahí los `[!warning]`), pero útil como caso de la rama "versión vieja sin hotfix" del privesc Windows. Datos del box son de un retirado público: no es dato de cliente.
+Arctic es un box de época: **app EOL con RCE público** + **kernel sin parchar**. Poco transferible a entornos modernos (de ahí los `[!warning]`), pero útil como caso de la rama "versión vieja sin hotfix" del privesc Windows.

@@ -18,8 +18,6 @@ tags:
 
 Máquina **Active** de HackTheBox (Windows, Controlador de Dominio, dificultad Fácil, retirada). AD de manual en dos golpes: una **contraseña GPP** (`cpassword`) leída de un share SMB anónimo da el primer usuario, y un **Kerberoasting** contra una cuenta con SPN da el Administrator del dominio.
 
-Esto es la **nota índice del writeup** (literatura). El criterio de cada técnica vive en su nota; acá queda la cadena concreta. Datos de un box retirado = públicos, no caducan. Dominio = `active.htb` (`10.10.10.X`); atacante = `10.10.14.x`.
-
 ## Cadena en una línea
 
 `nmap` (DC `active.htb`) → **SMB anónimo**, share `Replication` legible → `Groups.xml` con **GPP `cpassword`** → `gpp-decrypt` → `SVC_TGS` → enum autenticada: `Administrator` tiene SPN → **Kerberoasting** (`GetUserSPNs -request`) → `hashcat -m 13100` → `Ticketmaster1968` → `wmiexec` como Administrator.
@@ -61,4 +59,4 @@ Esto es la **nota índice del writeup** (literatura). El criterio de cada técni
 
 ## Notas
 
-Writeup índice, no monolito (anti-patrón en [[Estructura del vault]]). Active es el par mínimo del AD roto: **secreto legible por anónimo** (GPP) + **cuenta de servicio kerberoasteable**. Datos del box son de un retirado público: no es dato de cliente.
+Active es el par mínimo del AD roto: **secreto legible por anónimo** (GPP) + **cuenta de servicio kerberoasteable**.

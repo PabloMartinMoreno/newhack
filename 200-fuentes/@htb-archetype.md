@@ -18,8 +18,6 @@ tags:
 
 Máquina **Archetype** de HackTheBox (Windows, Starting Point, dificultad Fácil, retirada). Cadena de servicio: un share SMB anónimo filtra la contraseña de una cuenta de servicio **MSSQL**, que es sysadmin → `xp_cmdshell` → RCE; el privesc es una credencial de Administrator olvidada en el **historial de PowerShell**.
 
-Esto es la **nota índice del writeup** (literatura). El criterio de cada técnica vive en su nota; acá queda la cadena concreta. Datos de un box retirado = públicos, no caducan. Objetivo = `10.129.X.X`; atacante = `10.10.14.x`.
-
 ## Cadena en una línea
 
 `nmap` (SMB + MSSQL + WinRM) → **SMB anónimo** share `backups` → `prod.dtsConfig` con `sql_svc:M3g4c0rp123` → **MSSQL** (sysadmin) → `xp_cmdshell` → reverse shell (`nc64.exe`) → **historial de PowerShell** (`ConsoleHost_history.txt`) con `administrator:MEGACORP_4dm1n!!` → `psexec` → SYSTEM.
@@ -62,4 +60,4 @@ Esto es la **nota índice del writeup** (literatura). El criterio de cada técni
 
 ## Notas
 
-Writeup índice, no monolito (anti-patrón en [[Estructura del vault]]). Archetype es el combo de servicio clásico: **config filtrada → MSSQL sysadmin → `xp_cmdshell`**, con un privesc de puro loot (el historial de la shell del admin anterior). Datos del box son de un retirado público: no es dato de cliente.
+Archetype es el combo de servicio clásico: **config filtrada → MSSQL sysadmin → `xp_cmdshell`**, con un privesc de puro loot (el historial de la shell del admin anterior).

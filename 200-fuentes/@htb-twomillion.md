@@ -18,8 +18,6 @@ tags:
 
 Máquina **TwoMillion** de HackTheBox (Linux, dificultad Easy, retirada). Clon del sitio viejo de HTB: la cadena es **web → root** pura. Enseña una API mal controlada de punta a punta — descubrimiento de endpoints, control de acceso roto (mass assignment), e inyección de comando — rematada con un reuso de credencial y un CVE de kernel.
 
-Esto es la **nota índice del writeup** (literatura). El criterio de cada técnica vive en su nota; acá queda la cadena concreta y los comandos que funcionaron. Datos de un box retirado = públicos, no caducan (igual que los labs de PortSwigger). Objetivo = `2million.htb`; atacante = `10.10.14.x`.
-
 ## Cadena en una línea
 
 `nmap` → deobfuscar JS del invite → API encadenada (ROT13 → base64) para el código → registro → `GET /api/v1` lista rutas admin → **mass assignment** `is_admin=1` → **command injection** en `vpn/generate` (RCE www-data) → `.env` con creds de DB → **reuso** → SSH como `admin` → **CVE-2023-0386** (OverlayFS) → root.
@@ -146,4 +144,4 @@ Esto es la **nota índice del writeup** (literatura). El criterio de cada técni
 
 ## Notas
 
-Writeup índice, no monolito (ver anti-patrón en [[Estructura del vault]]): las ideas atómicas se enlazan a su nota, no se recopian. El box es un buen caso de **API sin control de acceso consistente**: la misma API filtra sus propias rutas admin, confía el `is_admin` del cliente, y pasa input a shell — tres fallos encadenados antes de tocar el sistema. Datos del box (código de invitación, `SuperDuperPass123`) son de un retirado público: no es dato de cliente.
+Writeup índice, no monolito (ver anti-patrón en [[Estructura del vault]]): las ideas atómicas se enlazan a su nota, no se recopian. El box es un buen caso de **API sin control de acceso consistente**: la misma API filtra sus propias rutas admin, confía el `is_admin` del cliente, y pasa input a shell — tres fallos encadenados antes de tocar el sistema.

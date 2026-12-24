@@ -18,8 +18,6 @@ tags:
 
 Máquina **Administrator** de HackTheBox (Windows, Controlador de Dominio, dificultad Media, retirada). Box de **assumed breach** (arranca con una credencial dada): toda la cadena es **abuso de ACL** mapeado en BloodHound, saltando de usuario en usuario (`GenericAll` → `ForceChangePassword` → `GenericWrite`) hasta un **DCSync**.
 
-Esto es la **nota índice del writeup** (literatura). El criterio de cada técnica vive en su nota; acá queda la cadena concreta. Datos de un box retirado = públicos, no caducan. Dominio = `administrator.htb` (`10.10.11.X`); atacante = `10.10.14.x`.
-
 ## Cadena en una línea
 
 Cred inicial `olivia:ichliebedich` → BloodHound → `olivia` **GenericAll** sobre `michael` (reset pw) → `michael` **ForceChangePassword** sobre `benjamin` → `benjamin ∈ Share Moderators` → **FTP** `Backup.psafe3` → `hashcat -m 5200` → Password Safe con creds → **password spraying** (`netexec`) → `emily` → **GenericWrite** sobre `ethan` → **targeted Kerberoasting** → crack → `ethan` tiene **DCSync** → `secretsdump` → hash de Administrator → **PtH**.
@@ -62,4 +60,4 @@ Cred inicial `olivia:ichliebedich` → BloodHound → `olivia` **GenericAll** so
 
 ## Notas
 
-Writeup índice, no monolito (anti-patrón en [[Estructura del vault]]). Administrator es el caso puro de **AD como grafo de ACLs**: ninguna vuln de software, solo permisos mal puestos encadenados en BloodHound. Es el mejor argumento del vault para escribir el zettel de abuso de ACL de objeto. Datos del box son de un retirado público: no es dato de cliente.
+Administrator es el caso puro de **AD como grafo de ACLs**: ninguna vuln de software, solo permisos mal puestos encadenados en BloodHound. Es el mejor argumento del vault para escribir el zettel de abuso de ACL de objeto.

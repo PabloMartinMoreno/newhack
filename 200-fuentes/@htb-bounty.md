@@ -18,8 +18,6 @@ tags:
 
 Máquina **Bounty** de HackTheBox (Windows, dificultad Fácil, retirada). IIS clásico: **enumeración de nombres cortos (tilde)** revela un endpoint de subida, un **bypass de file upload** sube un `web.config` que IIS ejecuta como ASP (RCE), y el privesc es el abuso de **`SeImpersonatePrivilege`** con JuicyPotato.
 
-Esto es la **nota índice del writeup** (literatura). El criterio de cada técnica vive en su nota; acá queda la cadena concreta. Datos de un box retirado = públicos, no caducan. Objetivo = `10.10.10.X`; atacante = `10.10.14.x`.
-
 ## Cadena en una línea
 
 `nmap` (IIS 80) → **IIS shortname scanner** (`~` tilde) revela `upload*` + `transf*` → `/transfer.aspx` + `/uploadedfiles/` → **bypass de upload** (blacklist, pasa `.config`) → **web.config con ASP** (RCE) → apppool user con **SeImpersonatePrivilege** → **JuicyPotato** → SYSTEM.
@@ -65,4 +63,4 @@ Esto es la **nota índice del writeup** (literatura). El criterio de cada técni
 
 ## Notas
 
-Writeup índice, no monolito (anti-patrón en [[Estructura del vault]]). Bounty concentra tres clásicos de IIS: **tilde enum**, **web.config como webshell**, y **SeImpersonate → Potato**. Los dos últimos son muy reutilizables en Windows moderno. Datos del box son de un retirado público: no es dato de cliente.
+Bounty concentra tres clásicos de IIS: **tilde enum**, **web.config como webshell**, y **SeImpersonate → Potato**. Los dos últimos son muy reutilizables en Windows moderno.

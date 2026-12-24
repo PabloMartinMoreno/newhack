@@ -18,8 +18,6 @@ tags:
 
 Máquina **BountyHunter** de HackTheBox (Linux, dificultad Fácil, retirada). Cadena **web → root** de dos piezas limpias: una **XXE** en un endpoint que parsea XML codificado lee archivos del server (incluido `db.php` vía `php://filter`), y el privesc es una **inyección en `eval()`** de un script Python corrible por sudo.
 
-Esto es la **nota índice del writeup** (literatura). El criterio de cada técnica vive en su nota; acá queda la cadena concreta. Datos de un box retirado = públicos, no caducan. Objetivo = `10.129.X.X`; atacante = `10.10.14.x`.
-
 ## Cadena en una línea
 
 `nmap` (22/80) → `dirsearch` → `db.php` + `/resources/README.txt` (menciona cuenta `test` sin pass) → login `test` → `portal.php` → endpoint `tracker_*.php` recibe XML en base64+url-encode → **XXE** (`file:///etc/passwd`; `php://filter` para leer `db.php`) → creds → **reuso** SSH como `development` → `sudo -l`: Python `ticketValidator.py` con **`eval()`** → inyección de código → root.
@@ -80,4 +78,4 @@ Esto es la **nota índice del writeup** (literatura). El criterio de cada técni
 
 ## Notas
 
-Writeup índice, no monolito (anti-patrón en [[Estructura del vault]]). BountyHunter es un buen par **XXE (con `php://filter`) + eval injection**: dos primitivas atemporales, bien aisladas. El writeup original estaba en primera persona plural / presente; acá quedó normalizado a primera persona pretérito. Datos del box son de un retirado público: no es dato de cliente.
+BountyHunter es un buen par **XXE (con `php://filter`) + eval injection**: dos primitivas atemporales, bien aisladas. El writeup original estaba en primera persona plural / presente; acá quedó normalizado a primera persona pretérito.

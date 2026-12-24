@@ -18,8 +18,6 @@ tags:
 
 Máquina **Editorial** de HackTheBox (Linux, dificultad Fácil, retirada). Cadena **web → root**: un **SSRF** en un campo "cover URL" abre la red interna, una API interna filtra credenciales, y el privesc es un **sudo** sobre un script Python que importa GitPython vulnerable a **CVE-2022-24439**. Entre medio, un secreto en el **historial de git**.
 
-Esto es la **nota índice del writeup** (literatura). El criterio de cada técnica vive en su nota; acá queda la cadena concreta y los comandos que funcionaron. Datos de un box retirado = públicos, no caducan. Objetivo = `editorial.htb` (`10.10.11.X`); atacante = `10.10.14.x`.
-
 ## Cadena en una línea
 
 `nmap` → vhost `editorial.htb` → **SSRF** en el campo *cover URL* de "Publish with us" → escaneo de puertos internos vía SSRF → servicio en `:5000` → API interna filtra creds de `dev` → **SSH** → secreto en **historial de git** (`git show` de un commit "downgrading prod to dev") con pass de `prod` → `su prod` → `sudo -l`: Python con **GitPython** → **CVE-2022-24439** (`ext::sh -c`) → root.
@@ -93,4 +91,4 @@ Esto es la **nota índice del writeup** (literatura). El criterio de cada técni
 
 ## Notas
 
-Writeup índice, no monolito (anti-patrón en [[Estructura del vault]]). Editorial encadena tres patrones muy transferibles: **SSRF como pivote de escaneo interno** (el campo de URL que pide por vos), **el historial de git como loot** (lo borrado sigue ahí), y **un wrapper de sudo que confía en una librería vulnerable**. Las credenciales del box son de un retirado público: no es dato de cliente.
+Editorial encadena tres patrones muy transferibles: **SSRF como pivote de escaneo interno** (el campo de URL que pide por vos), **el historial de git como loot** (lo borrado sigue ahí), y **un wrapper de sudo que confía en una librería vulnerable**.

@@ -18,8 +18,6 @@ tags:
 
 Máquina **Forest** de HackTheBox (Windows, Controlador de Dominio, dificultad Media, retirada). Kill-chain de **AD sin credencial → Domain Admin**, el recorrido canónico: enumeración anónima → **AS-REP Roasting** de una cuenta de servicio → foothold → abuso de **ACL (WriteDacl vía Account Operators)** para concederse **DCSync** → volcado del hash de Administrator → **Pass-the-Hash**.
 
-Esto es la **nota índice del writeup** (literatura). El criterio de cada técnica vive en su nota; acá queda la cadena concreta y los comandos que funcionaron. Datos de un box retirado = públicos, no caducan. Dominio = `htb.local` (DC en `10.10.10.X`); atacante = `10.10.14.x`.
-
 ## Cadena en una línea
 
 `nmap` (DC `htb.local`) → **LDAP anónimo** / `rpcclient enumdomusers` → `svc-alfresco` con pre-auth Kerberos desactivada → **AS-REP Roasting** → crack `s3rvice` → **evil-winrm** → BloodHound: `svc-alfresco ∈ Account Operators`, y `Exchange Windows Permissions` con **WriteDacl** sobre el dominio → creo usuario, lo meto en EWP → me concedo **DCSync** → `secretsdump` → hash NTLM de Administrator → **Pass-the-Hash** (`psexec`) → SYSTEM.
@@ -101,4 +99,4 @@ Esto es la **nota índice del writeup** (literatura). El criterio de cada técni
 
 ## Notas
 
-Writeup índice, no monolito (anti-patrón en [[Estructura del vault]]). Forest es el AD "de libro": cada eslabón es una pieza reutilizable de la cadena roja —enumeración anónima, roasting, abuso de ACL, DCSync, PtH— y por eso es el mejor caso de validación para las notas de AD del vault. El dato jugoso (`s3rvice`, hashes) es de un retirado público: no es dato de cliente.
+Forest es el AD "de libro": cada eslabón es una pieza reutilizable de la cadena roja —enumeración anónima, roasting, abuso de ACL, DCSync, PtH— y por eso es el mejor caso de validación para las notas de AD del vault.

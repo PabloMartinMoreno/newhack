@@ -18,8 +18,6 @@ tags:
 
 Máquina **Access** de HackTheBox (Windows, dificultad Media, retirada). Cadena de **credential hunting** clásica: ningún exploit de memoria, solo credenciales que se van encadenando. Archivos filtrados por FTP anónimo → reuso de contraseña para abrir un ZIP cifrado → un `.pst` con otra credencial → foothold por Telnet → abuso del **Credential Manager** de Windows (`runas /savecred`) para saltar a `Administrator`.
 
-Esto es la **nota índice del writeup** (literatura). El criterio de cada técnica vive en su nota; acá queda la cadena concreta y los comandos que funcionaron. Datos de un box retirado = públicos, no caducan. Objetivo = `10.10.10.X`; atacante = `10.10.14.x`.
-
 ## Cadena en una línea
 
 `nmap` → **FTP anónimo** (`backup.mdb` + `Access Control.zip`) → creds en claro en tabla `auth_user` → **reuso** de `access4u@security` para abrir el ZIP AES → `.pst` de Outlook con la pass de `security` → **Telnet** foothold → `cmdkey /list` muestra cred guardada de `ACCESS\Administrator` → **`runas /savecred`** (o DPAPI) → SYSTEM.
@@ -80,4 +78,4 @@ Esto es la **nota índice del writeup** (literatura). El criterio de cada técni
 
 ## Notas
 
-Writeup índice, no monolito (anti-patrón en [[Estructura del vault]]). Access es el caso canónico de **credential hunting puro**: cada paso es una credencial que abre la siguiente capa, sin un solo exploit de código. La bisagra del box es el **Credential Manager** de Windows — el mismo store que en AD se saquea con DPAPI, acá se reusa con `runas /savecred`. Las credenciales del box (`access4u@security`, `4Cc3ssC0ntr0ller`) son de un retirado público: no es dato de cliente.
+Access es el caso canónico de **credential hunting puro**: cada paso es una credencial que abre la siguiente capa, sin un solo exploit de código. La bisagra del box es el **Credential Manager** de Windows — el mismo store que en AD se saquea con DPAPI, acá se reusa con `runas /savecred`.

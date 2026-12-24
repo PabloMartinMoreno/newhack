@@ -18,8 +18,6 @@ tags:
 
 Máquina **BoardLight** de HackTheBox (Linux, dificultad Fácil, retirada). Cadena **web → root** por CVEs encadenados: un **vhost** oculta un Dolibarr con **credenciales por defecto**, RCE por **CVE-2023-30253**, credenciales reusadas para SSH, y un **SUID** de Enlightenment (**CVE-2022-37706**) para root.
 
-Esto es la **nota índice del writeup** (literatura). El criterio de cada técnica vive en su nota; acá queda la cadena concreta. Datos de un box retirado = públicos, no caducan. Objetivo = `board.htb` (`10.10.11.X`); atacante = `10.10.14.x`.
-
 ## Cadena en una línea
 
 `nmap` (22/80) → vhost `crm.board.htb` (ffuf) → **Dolibarr 17.0.0** con `admin:admin` → **CVE-2023-30253** (RCE por `<?PHP` en una página Website) → www-data → `conf.php` con `serverfun2$2023!!` → **reuso** SSH como `larissa` → SUID **enlightenment_sys** (CVE-2022-37706) → root.
@@ -74,4 +72,4 @@ Esto es la **nota índice del writeup** (literatura). El criterio de cada técni
 
 ## Notas
 
-Writeup índice, no monolito (anti-patrón en [[Estructura del vault]]). BoardLight es "cadena de CVEs de versión": default creds → CVE de app → reuso → CVE de SUID. El único paso transferible y atemporal es el **reuso de credencial** del `conf.php`; el resto caduca con los parches (de ahí los `[!warning]`). Datos del box son de un retirado público: no es dato de cliente.
+BoardLight es "cadena de CVEs de versión": default creds → CVE de app → reuso → CVE de SUID. El único paso transferible y atemporal es el **reuso de credencial** del `conf.php`; el resto caduca con los parches (de ahí los `[!warning]`).

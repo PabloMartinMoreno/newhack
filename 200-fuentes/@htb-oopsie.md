@@ -18,8 +18,6 @@ tags:
 
 Máquina **Oopsie** de HackTheBox (Linux, Starting Point, dificultad Fácil, retirada). Control de acceso roto encadenado: **IDOR** + **manipulación de cookie de rol** llegan al panel admin, de ahí **file upload** a webshell, y el privesc es un binario **SUID** con **PATH hijacking**.
 
-Esto es la **nota índice del writeup** (literatura). El criterio de cada técnica vive en su nota; acá queda la cadena concreta. Datos de un box retirado = públicos, no caducan. Objetivo = `10.129.X.X`; atacante = `10.10.14.x`.
-
 ## Cadena en una línea
 
 `nmap` (22/80) → comentario HTML revela `/cdn-cgi/login/` → login como guest → **IDOR** (`id=1` = admin) + **cookie `role=admin`** → sección de upload → **webshell PHP** (ubicación por `gobuster` → `/uploads/`) → shell `www-data` → cred en `db.php` → `su robert` → binario **SUID** `bugtracker` llama `cat` sin ruta → **PATH hijacking** → root.
@@ -73,4 +71,4 @@ Esto es la **nota índice del writeup** (literatura). El criterio de cada técni
 
 ## Notas
 
-Writeup índice, no monolito (anti-patrón en [[Estructura del vault]]). Oopsie encadena **dos fallos de autorización** (IDOR + cookie de rol) antes de tocar el upload, y cierra con el PATH hijacking más canónico del privesc Linux. Datos del box son de un retirado público: no es dato de cliente.
+Oopsie encadena **dos fallos de autorización** (IDOR + cookie de rol) antes de tocar el upload, y cierra con el PATH hijacking más canónico del privesc Linux.
