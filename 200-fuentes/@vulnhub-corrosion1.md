@@ -47,7 +47,7 @@ Máquina **Corrosion 1** de VulnHub (Linux, Fácil). Cadena **web → root**: un
 
 ## Root — binario de sudo reemplazable
 
-> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (sudo) · [[Binario de sudo reemplazable]]
+> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (sudo)
 >
 > 1. `sudo -l` → `/home/randy/tools/easysysinfo` como root. No puedo editarlo, pero sí **reemplazarlo** (permiso en el directorio).
 > 2. Escribo `infosec.c` con mi payload, `gcc infosec.c -o easysysinfo`, lo pongo en lugar del original, `sudo /home/randy/tools/easysysinfo`.
@@ -57,7 +57,7 @@ Máquina **Corrosion 1** de VulnHub (Linux, Fácil). Cadena **web → root**: un
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[LFI - de lectura a RCE]] · [[Binario de sudo reemplazable]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-corrosion1`)
+- [ ] Técnicas que alimenta este box → [[LFI - de lectura a RCE]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-corrosion1`)
 - [ ] Candidato a fila de matriz (`[[MOC - File inclusion]]`): **log poisoning vía `nc` al puerto SSH** cuando el cliente ssh sanea el username (comparte idea con [[@htb-trick]] y [[@htb-sniper]]).
 - [ ] Candidato a fila de matriz (`[[Enumeración de privesc Linux - matriz de referencia]]`): **binario de sudo reemplazable** (no editable pero sí sustituible por permiso en el dir) — comparte con [[@vulnyx-swamp]] método 2.
 

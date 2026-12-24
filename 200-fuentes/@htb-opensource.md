@@ -24,7 +24,7 @@ upcloud (Flask/Werkzeug) → descarga de código con **`.git`** → `git log` ra
 
 ## Foothold — .git, path traversal y RCE
 
-> **Técnica:** [[Repositorio .git expuesto]] · [[Path traversal - matriz de referencia]] · [[Análisis de código fuente]]
+> **Técnica:** [[Rutas web sensibles - matriz de referencia]] · [[Path traversal - matriz de referencia]] · [[Análisis de código fuente]]
 >
 > 1. El código trae `.git` con ramas `dev` y `public`. `git diff` entre commits de `dev` filtra `settings.json` con `http.proxy=http://dev01:Soulless_Developer#2022@...`.
 > 2. **Path traversal** en `views.py`: `os.path.join(os.getcwd(),"public","uploads",file_name)` — si `file_name` es **ruta absoluta**, `os.path.join` descarta lo anterior. Subo con ruta `/app/views.py` y lo sobrescribo agregando `@app.route('/cmd/<cmd>')` con `os.popen`.
@@ -44,7 +44,7 @@ upcloud (Flask/Werkzeug) → descarga de código con **`.git`** → `git log` ra
 
 ## Root — git hook por cron de root
 
-> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (cron) · [[Git hooks - ejecución de código]] · [[Abuso de cron]]
+> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (cron) · [[Git hooks - ejecución de código]]
 >
 > 1. `pspy` muestra `UID=0 ... /usr/local/bin/git-sync`: cron root que hace `git add/commit/push` en `/home/dev01` (mío).
 > 2. El hook `.git/hooks/pre-commit` se ejecuta **con el usuario del commit** = root:
@@ -59,7 +59,7 @@ upcloud (Flask/Werkzeug) → descarga de código con **`.git`** → `git log` ra
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Repositorio .git expuesto]] · [[Path traversal - matriz de referencia]] · [[chisel]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-opensource`)
+- [ ] Técnicas que alimenta este box → [[Rutas web sensibles - matriz de referencia]] · [[Path traversal - matriz de referencia]] · [[chisel]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-opensource`)
 - [ ] Candidato a zettel: **`os.path.join` con ruta absoluta** — path traversal/sobrescritura en Python (el join descarta prefijos). Candidato a fila de matriz de path traversal.
 - [ ] Candidato a zettel: **git hooks como vector de RCE** cuando un cron/CI de root hace commit en un repo que controlás. Enlace naranja arriba.
 

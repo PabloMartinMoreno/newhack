@@ -24,7 +24,7 @@ Máquina **DarkHole 2** de VulnHub (Linux, Fácil). Cadena **web → root**: un 
 
 ## Foothold — .git + SQLi
 
-> **Técnica:** [[Repositorio .git expuesto]] · [[MOC - SQL injection]] · [[sqlmap]]
+> **Técnica:** [[Rutas web sensibles - matriz de referencia]] · [[MOC - SQL injection]] · [[sqlmap]]
 >
 > 1. `wget --recursive .../.git/` → `git log` → commit con `login.php` que hardcodea `lush@admin.com:321`. Entro al panel.
 > 2. `dashboard.php?id=1` es **SQLi**. `sqlmap --dump -D darkhole_2` → tabla `ssh` con `jehad:fool`.
@@ -45,7 +45,7 @@ Máquina **DarkHole 2** de VulnHub (Linux, Fácil). Cadena **web → root**: un 
 
 ## Root — sudo python
 
-> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (sudo) · [[Sudo - abuso de binario permitido (GTFOBins)]]
+> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (sudo)
 >
 > 1. `sudo -l` → `losy` corre `/usr/bin/python3` como root sin restricción.
 > 2. `sudo python3 -c 'import os; os.system("bash")'`.
@@ -55,8 +55,8 @@ Máquina **DarkHole 2** de VulnHub (Linux, Fácil). Cadena **web → root**: un 
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Repositorio .git expuesto]] · [[sqlmap]] · [[Sudo - abuso de binario permitido (GTFOBins)]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-darkhole2`)
-- [ ] Candidato a fila de matriz (`[[Repositorio .git expuesto]]`): **creds hardcodeadas en el historial de commits** (`git log`/`git show`, no solo en HEAD).
+- [ ] Técnicas que alimenta este box → [[Rutas web sensibles - matriz de referencia]] · [[sqlmap]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-darkhole2`)
+- [ ] Candidato a fila de matriz (`[[Rutas web sensibles - matriz de referencia]]`): **creds hardcodeadas en el historial de commits** (`git log`/`git show`, no solo en HEAD).
 - [ ] Candidato a fila de matriz (`[[Búsqueda de credenciales en Linux - matriz de referencia]]`): **`.bash_history`** como fuente de comandos y passwords.
 
 ## Notas

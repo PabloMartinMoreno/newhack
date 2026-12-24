@@ -36,7 +36,7 @@ Máquina **Symfonos 3** de VulnHub (Linux, Fácil). Cadena **web → root**: **S
 
 ## Lateral — sudo tcpdump sniff
 
-> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (sudo) · [[Sniffing de credenciales en loopback con tcpdump]]
+> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (sudo)
 >
 > 1. `cerberus` puede `tcpdump` como cualquier usuario. FTP viaja en claro → capturo `lo`:
 >    ```bash
@@ -49,7 +49,7 @@ Máquina **Symfonos 3** de VulnHub (Linux, Fácil). Cadena **web → root**: **S
 
 ## Root — hijacking de módulo Python
 
-> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (cron, permisos de grupo) · [[Python - hijacking de módulo importado]] · [[pspy]]
+> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (cron, permisos de grupo) · [[pspy]]
 >
 > 1. `/opt/ftpclient/ftpclient.py` (cron root) hace `import ftplib`. `/usr/lib/python2.7/ftplib.py` es `rw-rw-r-- root hades` → **escribible por mi grupo**.
 > 2. `echo 'import os; os.system("chmod u+s /bin/bash")' >> /usr/lib/python2.7/ftplib.py`; espero el cron.
@@ -59,7 +59,7 @@ Máquina **Symfonos 3** de VulnHub (Linux, Fácil). Cadena **web → root**: **S
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Shellshock - CVE-2014-6271]] · [[Python - hijacking de módulo importado]] · [[Sniffing de credenciales en loopback con tcpdump]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-symfonos3`)
+- [ ] Técnicas que alimenta este box → [[Shellshock - CVE-2014-6271]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-symfonos3`)
 - [ ] Candidato a zettel: **sniff con sudo tcpdump** — protocolos en claro (FTP, HTTP) en loopback → capturás creds de servicios internos. Enlace naranja arriba.
 - [ ] Segundo box con **module hijacking de Python** (cruza con [[@vulnhub-corrosion2]]): acá el vector es **permiso de grupo** sobre el `.py` del stdlib, no sudo directo.
 

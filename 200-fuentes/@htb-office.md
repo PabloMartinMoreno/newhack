@@ -25,7 +25,7 @@ Joomla → **CVE-2023-23752** (info disclosure, pass de BD `H0lOgrams...`) → `
 
 ## Foothold — Joomla, spray y crack de PCAP
 
-> **Técnica:** [[MOC - AD enumeración]] · [[Autenticación - password spraying]] · [[Reutilización de contraseñas]] · [[Kerberoasting]] (AS-REQ pre-auth, etype 18)
+> **Técnica:** [[MOC - AD enumeración]] · [[Autenticación - password spraying]] · [[MOC - Ataques de contraseña]] · [[Kerberoasting]] (AS-REQ pre-auth, etype 18)
 >
 > 1. **CVE-2023-23752:** `GET /api/index.php/v1/config/application?public=true` filtra la config → pass de BD `H0lOgrams4reTakIng0Ver754!`. No entra a Joomla (es de MySQL).
 > 2. `kerbrute userenum` saca users válidos; **spray** con esa pass → `dwolfe`. `smbclient` → share `SOC Analysis` con `Latest-System-Dump.pcap`.
@@ -57,7 +57,7 @@ Joomla → **CVE-2023-23752** (info disclosure, pass de BD `H0lOgrams...`) → `
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Autenticación - password spraying]] · [[Reutilización de contraseñas]] · [[DPAPI - descifrado de credenciales]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-office`)
+- [ ] Técnicas que alimenta este box → [[Autenticación - password spraying]] · [[MOC - Ataques de contraseña]] · [[DPAPI - descifrado de credenciales]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-office`)
 - [ ] Candidato a zettel: **hash Kerberos pre-auth desde un PCAP** (AS-REQ etype 18 → hashcat 19900); vector de credenciales poco usado.
 - [ ] Candidato a zettel: **DPAPI master key vía MS-BKRP** (`dpapi::masterkey /rpc` fuerza al DC a descifrar). Enlace naranja arriba.
 - [ ] Candidato a zettel: **abuso de Registry Editors** para bajar políticas en HKLM (acá, macro security de LibreOffice).

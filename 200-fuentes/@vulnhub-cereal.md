@@ -39,7 +39,7 @@ enum de vhost en `:44441` → `secure.cereal.ctf` con un "ping" que recibe un ob
 
 ## Root — symlink sobre cron chown
 
-> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (cron) · [[Abuso de cron - symlink a /etc/passwd]] · [[pspy]]
+> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (cron) · [[pspy]]
 >
 > 1. `pspy` → cron root `chown -R rocky:apache /home/rocky/public_html` (escribible por `apache` vía grupo).
 > 2. `ln -s /etc/passwd /home/rocky/public_html/passwd` → el cron hace `/etc/passwd` propiedad del grupo `apache` (escribible).
@@ -50,7 +50,7 @@ enum de vhost en `:44441` → `secure.cereal.ctf` con un "ping" que recibe un ob
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Deserialización - cadena de gadgets]] · [[Abuso de cron - symlink a /etc/passwd]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-cereal`)
+- [ ] Técnicas que alimenta este box → [[Deserialización - cadena de gadgets]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-cereal`)
 - [ ] Candidato a zettel: **cron `chown -R` + symlink** — apuntar un symlink a `/etc/passwd` desde el dir que el cron chownea → te vuelve dueño/escribible el archivo sensible. Enlace naranja arriba.
 - [ ] Candidato a fila de matriz: **`.bak` de PHP** como fuga de código fuente que habilita el gadget de deserialización.
 

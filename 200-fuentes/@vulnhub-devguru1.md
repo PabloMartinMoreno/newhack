@@ -24,7 +24,7 @@ Máquina **Dev Guru 1** de VulnHub (Linux, Media). Cadena **web → root**: un *
 
 ## Foothold — .git → October CMS RCE
 
-> **Técnica:** [[Repositorio .git expuesto]] · [[GitHack - dump de .git sin listing]] · [[October CMS - RCE autenticado]]
+> **Técnica:** [[Rutas web sensibles - matriz de referencia]] · [[GitHack - dump de .git sin listing]] · [[October CMS - RCE autenticado]]
 >
 > 1. `.git` expuesto sin listing → `GitHack` lo descarga. `config/database.php` → `october:SQ66EBYx4GT3byXH`.
 > 2. `adminer.php` con esas creds → reescribo el hash bcrypt de `frank` en `backend_users` por uno conocido (`aaaa`).
@@ -60,7 +60,7 @@ Máquina **Dev Guru 1** de VulnHub (Linux, Media). Cadena **web → root**: un *
 - [ ] Técnicas que alimenta este box → [[October CMS - RCE autenticado]] · [[Gitea - RCE por git hooks]] · [[CVE-2019-14287 - sudo runas bypass]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-devguru1`)
 - [ ] Candidato a zettel: **CVE-2019-14287** — `sudo -u#-1` evade `(ALL, !root)` porque `-1`/`4294967295` se resuelve a uid 0. Enlace naranja arriba.
 - [ ] Candidato a zettel: **Gitea RCE por git hooks** (pre-receive) — comparte familia con [[@htb-opensource]] (hooks de git como RCE). Enlace naranja arriba.
-- [ ] Candidato a fila de matriz (`[[Repositorio .git expuesto]]`): **GitHack** cuando el `.git` no tiene listing.
+- [ ] Candidato a fila de matriz (`[[Rutas web sensibles - matriz de referencia]]`): **GitHack** cuando el `.git` no tiene listing.
 
 ## Notas
 

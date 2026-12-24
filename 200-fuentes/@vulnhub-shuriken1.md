@@ -34,7 +34,7 @@ Máquina **Shuriken 1** de VulnHub (Linux, Media). Cadena **web → root** con c
 
 ## Lateral — sudo npm
 
-> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (sudo) · [[Sudo - abuso de binario permitido (GTFOBins)]]
+> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (sudo)
 >
 > 1. `sudo -l` → `(server-management) NOPASSWD: /usr/bin/npm`.
 > 2. `package.json` con `"build": "bash /tmp/check.sh"` + `sudo -u server-management npm run-script build`.
@@ -44,7 +44,7 @@ Máquina **Shuriken 1** de VulnHub (Linux, Media). Cadena **web → root** con c
 
 ## Root — wildcard injection en tar
 
-> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (cron) · [[Wildcard injection en tar]] · [[pspy]]
+> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (cron) · [[pspy]]
 >
 > 1. `/etc/crontab` → root corre `backupsrv.sh`: `cd /home/server-management/Documents; tar czf ... *`.
 > 2. El `*` pasa mis archivos como flags de `tar`:
@@ -59,9 +59,9 @@ Máquina **Shuriken 1** de VulnHub (Linux, Media). Cadena **web → root** con c
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Wildcard injection en tar]] · [[Sudo - abuso de binario permitido (GTFOBins)]] · [[ClipBucket - upload autenticado a RCE]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-shuriken1`)
+- [ ] Técnicas que alimenta este box → [[Enumeración de privesc Linux - matriz de referencia]] · [[ClipBucket - upload autenticado a RCE]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-shuriken1`)
 - [ ] Candidato a zettel: **wildcard injection en `tar`** — `tar ... *` sobre un dir que controlás → `--checkpoint-action=exec=` ejecuta tu script. Enlace naranja arriba. Hermano de `chown`/`rsync` wildcard.
-- [ ] Candidato a fila de matriz (`[[Sudo - abuso de binario permitido (GTFOBins)]]`): **`npm run-script`** como vector de sudo.
+- [ ] Candidato a fila de matriz (`[[Enumeración de privesc Linux - matriz de referencia]]`): **`npm run-script`** como vector de sudo.
 
 ## Notas
 

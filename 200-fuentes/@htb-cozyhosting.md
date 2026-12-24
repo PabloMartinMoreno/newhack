@@ -46,7 +46,7 @@ Máquina **CozyHosting** de HackTheBox (Linux, Fácil, retirada). Cadena **web �
 
 ## Lateral — creds en el .jar y crackeo
 
-> **Técnica:** [[Búsqueda de credenciales en Linux - matriz de referencia]] · [[Cracking offline - matriz de referencia]] · [[Reutilización de contraseñas]]
+> **Técnica:** [[Búsqueda de credenciales en Linux - matriz de referencia]] · [[Cracking offline - matriz de referencia]] · [[MOC - Ataques de contraseña]]
 >
 > 1. En `/app` está `cloudhosting-0.0.1.jar`. Lo descomprimo (`unzip`) y leo `BOOT-INF/classes/application.properties` → creds de **PostgreSQL** `postgres:Vg&nvzAQ7XxR`.
 > 2. `psql -h 127.0.0.1 -U postgres` → base `cozyhosting`, tabla `users` con hashes **bcrypt**.
@@ -57,7 +57,7 @@ Máquina **CozyHosting** de HackTheBox (Linux, Fácil, retirada). Cadena **web �
 
 ## Root — sudo ssh con LocalCommand
 
-> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (sudo) · [[Sudo - abuso de binario permitido]]
+> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (sudo)
 >
 > 1. `sudo -l` como `josh` → `(root) NOPASSWD: /usr/bin/ssh`.
 > 2. `ssh` permite pasar opciones con `-o`. `PermitLocalCommand=yes` + `LocalCommand=/bin/bash` ejecuta un comando local tras conectar, con los privilegios del `sudo`:

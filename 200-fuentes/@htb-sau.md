@@ -37,7 +37,7 @@ Máquina **Sau** de HackTheBox (Linux, Fácil, retirada). Cadena **web → root*
 
 ## Root — escape de pager en sudo systemctl
 
-> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (sudo) · [[Sudo - escape de pager (GTFOBins)]]
+> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (sudo)
 >
 > 1. `sudo -l` → `NOPASSWD: /usr/bin/systemctl status trail.service`. `systemctl status` pagina la salida con `less`.
 > 2. En el pager escribo `!/bin/sh` → shell heredando el `root` del sudo. (Si no pagina, forzar con terminal angosta o sin `PAGER`.)
@@ -47,7 +47,7 @@ Máquina **Sau** de HackTheBox (Linux, Fácil, retirada). Cadena **web → root*
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[MOC - SSRF]] · [[Sudo - escape de pager (GTFOBins)]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-sau`)
+- [ ] Técnicas que alimenta este box → [[MOC - SSRF]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-sau`)
 - [ ] Candidato a zettel: **SSRF como pivot a servicio filtrado** — el SSRF no es el objetivo, es el túnel para alcanzar `localhost:80` (Maltrail). Patrón recurrente.
 - [ ] Candidato a fila de matriz (`[[Enumeración de privesc Linux - matriz de referencia]]`): **`sudo <cmd> | pager` → `!sh`** (GTFOBins: `systemctl`, `journalctl`, `git`, `man`, etc.). Enlace naranja arriba.
 

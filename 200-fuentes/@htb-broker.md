@@ -52,7 +52,7 @@ Máquina **Broker** de HackTheBox (Linux, Fácil, retirada). Cadena **servicio �
 
 ## Root — sudo nginx con config controlada
 
-> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (sudo) · [[Sudo - abuso de binario permitido]] · [[Métodos HTTP escribibles - matriz de referencia]]
+> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (sudo) · [[Métodos HTTP escribibles - matriz de referencia]]
 >
 > 1. `sudo -l` → `(ALL : ALL) NOPASSWD: /usr/sbin/nginx`. Poder arrancar nginx como root con una config propia es control total del FS.
 > 2. **Lectura arbitraria:** config que corre como `user root`, sirve `root /;` con `autoindex on;` en un puerto alto. `curl localhost:1337/root/root.txt` lee cualquier archivo.

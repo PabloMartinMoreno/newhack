@@ -45,7 +45,7 @@ Máquina **Gattaca** de VulNyx (Linux, Difícil; autor original suraxddq). Caden
 
 ## Root — binario acr con Makefile
 
-> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (sudo) · [[acr - ejecución de Makefile como root]]
+> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (sudo)
 >
 > 1. `sudo -l` → `NOPASSWD: /usr/bin/acr`. `acr -d <archivo>` ya lee archivos privilegiados (lectura de `root.txt`). Para shell: `acr` **procesa un `Makefile`**.
 > 2. ```bash

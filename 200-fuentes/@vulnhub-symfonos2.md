@@ -45,7 +45,7 @@ SMB `anonymous` → `log.txt` (user `aeolus`, backup `shadow.bak`) → **ProFTPd
 
 ## Root — sudo mysql
 
-> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (sudo) · [[Sudo - abuso de binario permitido (GTFOBins)]]
+> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (sudo)
 >
 > 1. `sudo -l` → `cronus` corre `/usr/bin/mysql` como root.
 > 2. `sudo /usr/bin/mysql -e '\! /bin/sh'`.
@@ -55,9 +55,9 @@ SMB `anonymous` → `log.txt` (user `aeolus`, backup `shadow.bak`) → **ProFTPd
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[ProFTPd mod_copy - copia sin autenticación]] · [[Command injection - canal directo]] · [[Sudo - abuso de binario permitido (GTFOBins)]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-symfonos2`)
+- [ ] Técnicas que alimenta este box → [[ProFTPd mod_copy - copia sin autenticación]] · [[Command injection - canal directo]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-symfonos2`)
 - [ ] Candidato a zettel: **ProFTPd mod_copy (CVE-2015-3306)** — `site cpfr`/`cpto` copia archivos **sin autenticación**; sirve para exfiltrar `/etc/shadow` o escribir webshells. Enlace naranja arriba.
-- [ ] Candidato a fila de matriz (`[[Sudo - abuso de binario permitido (GTFOBins)]]`): **`mysql -e '\! sh'`** como escape de sudo.
+- [ ] Candidato a fila de matriz (`[[Enumeración de privesc Linux - matriz de referencia]]`): **`mysql -e '\! sh'`** como escape de sudo.
 
 ## Notas
 

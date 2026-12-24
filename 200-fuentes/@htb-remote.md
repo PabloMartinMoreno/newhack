@@ -24,7 +24,7 @@ Máquina **Remote** de HackTheBox (Windows, Fácil, retirada). Cadena **NFS → 
 
 ## Foothold — NFS, hash de Umbraco y RCE
 
-> **Técnica:** [[MOC - Servicios de red]] · [[NFS - enumeración y abuso]] · [[Cracking offline - matriz de referencia]] · [[Umbraco - RCE autenticada]]
+> **Técnica:** [[MOC - Servicios de red]] · [[NFS - matriz de referencia]] · [[Cracking offline - matriz de referencia]] · [[Umbraco - RCE autenticada]]
 >
 > 1. `showmount -e` → `/site_backups` para `(everyone)`. `mount -t nfs ...` y entro al backup de Umbraco.
 > 2. `strings App_Data/Umbraco.sdf | grep admin` → `admin@htb.local` + hash **SHA1** `b8be16...`. `john --format=Raw-SHA1 rockyou` → `baconandcheese`.
@@ -45,7 +45,7 @@ Máquina **Remote** de HackTheBox (Windows, Fácil, retirada). Cadena **NFS → 
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[NFS - enumeración y abuso]] · [[SeImpersonate - familia Potato]] · [[TeamViewer - descifrado de contraseña (CVE-2019-18988)]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-remote`)
+- [ ] Técnicas que alimenta este box → [[NFS - matriz de referencia]] · [[SeImpersonate - familia Potato]] · [[TeamViewer - descifrado de contraseña (CVE-2019-18988)]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-remote`)
 - [ ] Candidato a fila de matriz (`[[Enumeración de privesc Windows - matriz de referencia]]`): **SeImpersonate → PrintSpoofer/Potato** (recurre con [[@htb-jerry]] y otros IIS/MSSQL).
 - [ ] Candidato a zettel: **TeamViewer 7 password decrypt** (CVE-2019-18988, K/IV estáticos en registro). Enlace naranja arriba.
 

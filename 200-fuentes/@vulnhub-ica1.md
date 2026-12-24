@@ -24,7 +24,7 @@ Máquina **ICA 1** de VulnHub (Linux, Fácil). Cadena **web → root**: **qdPM**
 
 ## Foothold — qdPM databases.yml → MySQL → SSH
 
-> **Técnica:** [[qdPM - disclosure de databases.yml]] · [[MySQL - matriz de referencia]] · [[MOC - Ataques de contraseña]] · [[hydra]] · [[Reutilización de contraseñas]]
+> **Técnica:** [[qdPM - disclosure de databases.yml]] · [[MySQL - matriz de referencia]] · [[MOC - Ataques de contraseña]] · [[hydra]] · [[MOC - Ataques de contraseña]]
 >
 > 1. **qdPM 9.2** expone `core/config/databases.yml` → creds de MySQL (`qdpmadmin:...`).
 > 2. `mysql -u qdpmadmin -h ...` → base `staff` → tablas `user`/`login` con passwords en **base64**. Las decodifico.
@@ -35,7 +35,7 @@ Máquina **ICA 1** de VulnHub (Linux, Fácil). Cadena **web → root**: **qdPM**
 
 ## Root — SUID PATH hijacking
 
-> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (SUID) · [[PATH hijacking]]
+> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (SUID)
 >
 > 1. `find / -perm -4000 -user root` → `/opt/get_access`. `strings` → llama `cat` por **ruta relativa**.
 > 2. ```bash
@@ -48,7 +48,7 @@ Máquina **ICA 1** de VulnHub (Linux, Fácil). Cadena **web → root**: **qdPM**
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[qdPM - disclosure de databases.yml]] · [[PATH hijacking]] · [[Reutilización de contraseñas]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-ica1`)
+- [ ] Técnicas que alimenta este box → [[qdPM - disclosure de databases.yml]] · [[Enumeración de privesc Linux - matriz de referencia]] · [[MOC - Ataques de contraseña]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-ica1`)
 - [ ] Candidato a fila de matriz (`[[Enumeración de privesc Linux - matriz de referencia]]`): **SUID que llama binario por ruta relativa → PATH hijack** (recurre con [[@htb-magic]], [[@htb-pandora]], [[@vulnhub-darkhole1]]).
 
 ## Notas

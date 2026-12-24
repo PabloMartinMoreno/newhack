@@ -24,7 +24,7 @@ Máquina **Dog** de HackTheBox (Linux, Fácil, retirada). Cadena **web → root*
 
 ## Reconocimiento
 
-> **Técnica:** [[MOC - Reconocimiento web]] · [[Repositorio .git expuesto]]
+> **Técnica:** [[MOC - Reconocimiento web]] · [[Rutas web sensibles - matriz de referencia]]
 >
 > 1. `nmap -sCV -p-` → 22 y 80 (Apache, **Backdrop CMS**). El script `http-git` marca **`http://dog.htb/.git/` expuesto**.
 > 2. **git-dumper** baja el repo completo; `git restore .` reconstruye los archivos.
@@ -33,7 +33,7 @@ Máquina **Dog** de HackTheBox (Linux, Fácil, retirada). Cadena **web → root*
 
 ## Foothold — creds en settings.php, enum de usuarios y RCE por módulo
 
-> **Técnica:** [[Búsqueda de credenciales en Linux - matriz de referencia]] · [[Autenticación - enumeración de usuarios]] · [[Reutilización de contraseñas]] · [[File upload - bypass de validación]] · [[Webshell]]
+> **Técnica:** [[Búsqueda de credenciales en Linux - matriz de referencia]] · [[Autenticación - enumeración de usuarios]] · [[MOC - Ataques de contraseña]] · [[File upload - bypass de validación]] · [[Webshell]]
 >
 > 1. En el código, `settings.php` trae creds de MySQL hardcodeadas: `root:BackDropJ2024DS2024` (MySQL no está expuesto, pero la pass sí sirve).
 > 2. Falta el usuario. Backdrop permite **enumerar usuarios por URL aliases**: `/?q=accounts/<user>` responde **403** si existe, **404** si no. `ffuf -mc 403` → `john` y `tiffany`.
@@ -45,7 +45,7 @@ Máquina **Dog** de HackTheBox (Linux, Fácil, retirada). Cadena **web → root*
 
 ## Lateral — reúso de contraseña por SSH
 
-> **Técnica:** [[Reutilización de contraseñas]] · [[Búsqueda de credenciales en Linux - matriz de referencia]]
+> **Técnica:** [[MOC - Ataques de contraseña]] · [[Búsqueda de credenciales en Linux - matriz de referencia]]
 >
 > 1. En `/etc/passwd` hay `johncusack` con home. Apuesto a que la pass de MySQL está **reusada**.
 > 2. **Confirma:** `sshpass -p 'BackDropJ2024DS2024' ssh johncusack@dog.htb`; `user.txt`.
@@ -54,7 +54,7 @@ Máquina **Dog** de HackTheBox (Linux, Fácil, retirada). Cadena **web → root*
 
 ## Root — sudo bee eval → SUID
 
-> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (sudo) · [[Sudo - abuso de binario permitido]]
+> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (sudo)
 >
 > 1. `sudo -l` → `(ALL : ALL) /usr/local/bin/bee`. `bee` es la CLI de Backdrop y tiene un subcomando **`eval`** que ejecuta PHP arbitrario.
 > 2. Lo uso para hacer SUID a una copia de bash:
@@ -68,7 +68,7 @@ Máquina **Dog** de HackTheBox (Linux, Fácil, retirada). Cadena **web → root*
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Repositorio .git expuesto]] · [[Autenticación - enumeración de usuarios]] · [[Reutilización de contraseñas]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-dog`)
+- [ ] Técnicas que alimenta este box → [[Rutas web sensibles - matriz de referencia]] · [[Autenticación - enumeración de usuarios]] · [[MOC - Ataques de contraseña]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-dog`)
 - [ ] Candidato a zettel: **repositorio `.git` expuesto** — `git-dumper` + `git restore` reconstruye el código; luego loot de creds en config e historial. Recurre (ver `[[@htb-busqueda]]`, `[[@htb-editorial]]`). Enlace naranja arriba.
 - [ ] Candidato a zettel: **reúso de contraseña** — patrón que aparece en casi todas las máquinas; vale zettel propio con el criterio de "probar cada pass en cada servicio y usuario".
 - [ ] Candidato a zettel: **abuso de binario permitido por sudo** — `bee eval` acá, `ssh -o LocalCommand` y `nginx` en otras.

@@ -48,7 +48,7 @@ Máquina **Magic** de HackTheBox (Linux, Media, retirada). Cadena **web → root
 
 ## Root — PATH hijacking sobre SUID
 
-> **Técnica:** [[PATH hijacking]] · [[Enumeración de privesc Linux - matriz de referencia]]
+> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]]
 >
 > 1. `find / -perm -4000 -type f` → `/bin/sysinfo` (SUID root). `strings` muestra que llama `cat`, `free`, `lshw`, `fdisk` **sin ruta absoluta**.
 > 2. Planto un `cat` malicioso primero en el `$PATH`:
@@ -64,7 +64,7 @@ Máquina **Magic** de HackTheBox (Linux, Media, retirada). Cadena **web → root
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[MOC - SQL injection]] · [[File upload - bypass de validación]] · [[PATH hijacking]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-magic`)
+- [ ] Técnicas que alimenta este box → [[MOC - SQL injection]] · [[File upload - bypass de validación]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-magic`)
 - [ ] Candidato a zettel: **PATH hijacking** sobre binario SUID que llama comandos por nombre relativo (recurre con `[[@htb-busqueda]]`, `[[@htb-oopsie]]`). Enlace naranja arriba.
 - [ ] Candidato a fila de matriz (`[[File upload bypass - matriz de referencia]]`): **doble extensión + magic bytes** como combinación cuando hay dos validaciones.
 

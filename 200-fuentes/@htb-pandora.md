@@ -35,7 +35,7 @@ escaneo **UDP** → **161 (SNMP)** community `public` filtra `daniel:HotelBabylo
 
 ## Root — escape rbash + SUID PATH hijacking
 
-> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (SUID) · [[PATH hijacking]] · [[Escape de shell restringida]]
+> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (SUID) · [[Escape de shell restringida]]
 >
 > 1. `matt` cae en **rbash**: el SUID `pandora_backup` falla por permisos. Escapo con `echo "/bin/sh <$(tty) >$(tty) 2>$(tty)" | at now` (o dejo mi clave en `authorized_keys` y reentro).
 > 2. `find / -perm -4000` → `/usr/bin/pandora_backup`. `strings` confirma que llama `tar` por **ruta relativa**.
@@ -51,7 +51,7 @@ escaneo **UDP** → **161 (SNMP)** community `public` filtra `daniel:HotelBabylo
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[SNMP - matriz de referencia]] · [[PATH hijacking]] · [[Escape de shell restringida]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-pandora`)
+- [ ] Técnicas que alimenta este box → [[SNMP - matriz de referencia]] · [[Enumeración de privesc Linux - matriz de referencia]] · [[Escape de shell restringida]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-pandora`)
 - [ ] Candidato a fila de matriz (`[[SNMP - matriz de referencia]]`): **SNMP como fuente de credenciales** (comparte con [[@htb-monitored]]).
 - [ ] Candidato a zettel: **SUID que llama binario por ruta relativa → PATH hijacking** (recurre con [[@htb-magic]]). Enlace naranja arriba.
 

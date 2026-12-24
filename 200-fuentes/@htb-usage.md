@@ -34,7 +34,7 @@ Máquina **Usage** de HackTheBox (Linux, Fácil, retirada). Cadena **web → roo
 
 ## Lateral — .monitrc y reúso
 
-> **Técnica:** [[Búsqueda de credenciales en Linux - matriz de referencia]] · [[Reutilización de contraseñas]]
+> **Técnica:** [[Búsqueda de credenciales en Linux - matriz de referencia]] · [[MOC - Ataques de contraseña]]
 >
 > 1. `/proc` con `hidepid=2` oculta procesos ajenos; en `~dash` está `.monitrc` con `admin:3nc0d3d_pa$$w0rd`.
 > 2. **Reúso:** `su xander` con esa pass. Shell estable por SSH.
@@ -60,7 +60,7 @@ Máquina **Usage** de HackTheBox (Linux, Fácil, retirada). Cadena **web → roo
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[SQLi - canal booleano ciego]] · [[Reutilización de contraseñas]] · [[7-Zip - listfile y symlink para lectura privilegiada]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-usage`)
+- [ ] Técnicas que alimenta este box → [[SQLi - canal booleano ciego]] · [[MOC - Ataques de contraseña]] · [[7-Zip - listfile y symlink para lectura privilegiada]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-usage`)
 - [ ] Candidato a zettel: **7-Zip `@listfile` + symlink** — un `7za` privilegiado sobre `*` lee un archivo sensible porque `@id_rsa` (symlink) se interpreta como listfile y su contenido sale por el error. Enlace naranja arriba.
 - [ ] Candidato a fila de matriz (`[[File upload bypass - matriz de referencia]]`): **doble extensión `.jpg.php`** en el `filename` (CVE-2023-24249 laravel-admin).
 

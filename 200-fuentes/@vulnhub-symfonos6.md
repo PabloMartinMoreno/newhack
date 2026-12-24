@@ -45,7 +45,7 @@ Máquina **Symfonos 6** de VulnHub (Linux, Media). Cadena **web → root** rica 
 
 ## Root — sudo go
 
-> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (sudo) · [[Sudo - abuso de binario permitido (GTFOBins)]] (go)
+> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (sudo)
 >
 > 1. `sudo -l` → `NOPASSWD: /usr/local/go/bin/go`.
 > 2. `pwned.go`: `exec.Command("chmod","u+s","/bin/bash").Run()` → `sudo /usr/local/go/bin/go run pwned.go`.
@@ -55,10 +55,10 @@ Máquina **Symfonos 6** de VulnHub (Linux, Media). Cadena **web → root** rica 
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[XSS - almacenado]] · [[CWE-94 - Improper Control of Generation of Code]] · [[Sudo - abuso de binario permitido (GTFOBins)]] (go) (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-symfonos6`)
+- [ ] Técnicas que alimenta este box → [[XSS - almacenado]] · [[CWE-94 - Improper Control of Generation of Code]] · [[Enumeración de privesc Linux - matriz de referencia]] (go) (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-symfonos6`)
 - [ ] Candidato a zettel: **XSS → robo de CSRF token → acción forzada** (crear admin) — cuando hay token anti-CSRF, el XSS lo lee del DOM y arma el form igual. Enlace naranja arriba. Hermano de [[@vulnhub-myexpense]] (XSS fuerza acción).
 - [ ] Candidato a zettel: **`preg_replace('/.../e', ...)`** — el modificador `/e` evalúa el reemplazo como PHP = RCE. Enlace naranja arriba.
-- [ ] Candidato a fila de matriz (`[[Sudo - abuso de binario permitido (GTFOBins)]]`): **`go run`** como vector de sudo.
+- [ ] Candidato a fila de matriz (`[[Enumeración de privesc Linux - matriz de referencia]]`): **`go run`** como vector de sudo.
 
 ## Notas
 

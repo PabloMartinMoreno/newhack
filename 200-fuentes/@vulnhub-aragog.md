@@ -43,7 +43,7 @@ Máquina **Aragog** de VulnHub (Linux, Fácil, temática Harry Potter). Cadena *
 
 ## Root — cron script escribible
 
-> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (cron) · [[Abuso de cron]]
+> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (cron)
 >
 > 1. `find / -user hagrid98` → `/opt/backup.sh` (hace `cp -r` a `/tmp/tmp_wp_uploads`, propiedad de root → corre por cron root) y es **escribible**.
 > 2. `echo 'chmod u+s /bin/bash' >> /opt/backup.sh` → espero el cron → `bash -p`.
@@ -53,7 +53,7 @@ Máquina **Aragog** de VulnHub (Linux, Fácil, temática Harry Potter). Cadena *
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[WordPress - plugin vulnerable]] · [[Abuso de cron]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-aragog`)
+- [ ] Técnicas que alimenta este box → [[WordPress - plugin vulnerable]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-aragog`)
 - [ ] Candidato a fila de matriz (`[[Enumeración de privesc Linux - matriz de referencia]]`): **cron script escribible** (indicio: un archivo que "mío" produce salida propiedad de root → corre elevado).
 
 ## Notas

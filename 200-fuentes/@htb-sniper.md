@@ -35,7 +35,7 @@ parámetro `lang` → **LFI** con ruta absoluta (`/blog?lang=/windows/win.ini`) 
 
 ## Lateral — reúso de pass en db.php
 
-> **Técnica:** [[Reutilización de contraseñas]] · [[PowerShell remoting - Invoke-Command]]
+> **Técnica:** [[MOC - Ataques de contraseña]] · [[PowerShell remoting - Invoke-Command]]
 >
 > 1. `C:\inetpub\wwwroot\user\db.php` → `sniper:36mEAhz/B8xQ~2VM`. `net users` muestra `chris`.
 > 2. **Reúso:** `Invoke-Command -ComputerName LOCALHOST -Credential (chris, esa pass) { whoami }` → funciona. Shell interactiva como `chris`.
@@ -55,7 +55,7 @@ parámetro `lang` → **LFI** con ruta absoluta (`/blog?lang=/windows/win.ini`) 
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[LFI - de lectura a RCE]] · [[Reutilización de contraseñas]] · [[Archivo CHM malicioso - coerción de NetNTLM]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-sniper`)
+- [ ] Técnicas que alimenta este box → [[LFI - de lectura a RCE]] · [[MOC - Ataques de contraseña]] · [[Archivo CHM malicioso - coerción de NetNTLM]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-sniper`)
 - [ ] Candidato a zettel: **PHP session poisoning** — payload en dato guardado en `sess_<id>`, disparado por LFI. Enlace naranja arriba.
 - [ ] Candidato a zettel: **CHM malicioso** para coaccionar NetNTLMv2 de un usuario que lo abre (comparte familia con [[@htb-querier]] `xp_dirtree`). Enlace naranja arriba.
 

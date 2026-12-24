@@ -35,7 +35,7 @@ Máquina **Presidential** de VulnHub (Linux, Fácil). Cadena **web → root**: u
 
 ## Root — capability cap_dac_read_search en tar
 
-> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (capabilities) · [[Linux capabilities - cap_dac_read_search]] · [[getcap]]
+> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (capabilities) · [[getcap]]
 >
 > 1. `getcap -r / 2>/dev/null` → `/usr/bin/tar = cap_dac_read_search+ep` (ignora permisos de **lectura** DAC).
 > 2. Leo la clave de root pese a los permisos:
@@ -50,7 +50,7 @@ Máquina **Presidential** de VulnHub (Linux, Fácil). Cadena **web → root**: u
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Linux capabilities - cap_dac_read_search]] · [[phpMyAdmin]] (CVE-2018-12613) (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-presidential`)
+- [ ] Técnicas que alimenta este box → [[Enumeración de privesc Linux - matriz de referencia]] · [[phpMyAdmin]] (CVE-2018-12613) (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-presidential`)
 - [ ] Candidato a zettel: **`cap_dac_read_search` en `tar`/`openssl`/etc** — no da root directo pero **lee cualquier archivo** (ignora permisos de lectura) → robás `/root/.ssh/id_rsa` o `/etc/shadow`. Distinto de `cap_setuid`. Enlace naranja arriba.
 - [ ] Candidato a fila de matriz: **CVE-2018-12613** (phpMyAdmin 4.8.1 LFI → RCE vía archivo de sesión).
 

@@ -34,7 +34,7 @@ Máquina **Blog** de VulnHub (Linux, Fácil). Cadena **web → root** de dos sal
 
 ## Root — sudo git → mcedit (GTFOBins)
 
-> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (sudo) · [[Sudo - abuso de binario permitido (GTFOBins)]]
+> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (sudo)
 >
 > 1. `sudo -l` → `www-data` puede `sudo -u admin git`. GTFOBins: `sudo -u admin git -p help config` → `!/bin/bash` → `admin`.
 > 2. `admin` puede `sudo mcedit`. Dentro: `ALT+F` → *Invoke Shell* → root.
@@ -44,7 +44,7 @@ Máquina **Blog** de VulnHub (Linux, Fácil). Cadena **web → root** de dos sal
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Nibbleblog - CVE-2015-6967]] · [[Sudo - abuso de binario permitido (GTFOBins)]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-blog`)
+- [ ] Técnicas que alimenta este box → [[Nibbleblog - CVE-2015-6967]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-blog`)
 - [ ] Candidato a fila de matriz (`[[Enumeración de privesc Linux - matriz de referencia]]`): **`sudo git` y `sudo mcedit`** como escapes GTFOBins (git vía pager `!sh`, mcedit vía *Invoke Shell*).
 
 ## Notas

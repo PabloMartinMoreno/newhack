@@ -51,7 +51,7 @@ Máquina **Busqueda** de HackTheBox (Linux, Fácil, retirada). Cadena **web → 
 
 ## Lateral — creds en .git y reúso de contraseña
 
-> **Técnica:** [[Repositorio .git expuesto]] · [[Búsqueda de credenciales en Linux - matriz de referencia]] · [[Reutilización de contraseñas]]
+> **Técnica:** [[Rutas web sensibles - matriz de referencia]] · [[Búsqueda de credenciales en Linux - matriz de referencia]] · [[MOC - Ataques de contraseña]]
 >
 > 1. En `/etc/apache2/sites-available/000-default.conf` descubro un segundo proxy: **Gitea** en `127.0.0.1:3000`.
 > 2. `/var/www/app/.git/config` tiene la URL del remoto **con credenciales embebidas**: `cody:jh1usoih2bkjaspwe92@gitea.searcher.htb`.
@@ -76,7 +76,7 @@ Máquina **Busqueda** de HackTheBox (Linux, Fácil, retirada). Cadena **web → 
 
 ## Root — PATH hijacking
 
-> **Técnica:** [[PATH hijacking]] · [[Enumeración de privesc Linux - matriz de referencia]]
+> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]]
 >
 > 1. El código de `system-checkup.py` (visto en Gitea) corre `full_checkup()` con `arg_list = ['./full-checkup.sh']` — **ruta relativa**, así que lo busca en el `$PATH`.
 > 2. Planto mi `full-checkup.sh` en un directorio escribible y lo pongo primero en el `PATH`:

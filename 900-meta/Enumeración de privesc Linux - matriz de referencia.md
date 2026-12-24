@@ -131,6 +131,23 @@ Corren todo lo de arriba de un saque. Entran como entidades en `400-entidades/` 
 
 Esta matriz **encuentra** el vector; [gtfobins.github.io](https://gtfobins.github.io) dice **cómo abusarlo**: buscá el binario y filtrá por `SUID`, `Sudo` o `Capabilities` según cómo lo hallaste. Es el compañero obligado de las secciones SUID, sudo y capabilities.
 
+## Patrones de abuso recurrentes (más allá de GTFOBins)
+
+GTFOBins cubre "este binario, así se abusa". Estos patrones salen de **cómo está montado el sistema**, no de un binario suelto, y aparecen una y otra vez en máquinas:
+
+| Patrón | Condición | Abuso |
+|---|---|---|
+| **PATH hijacking** | SUID/sudo/cron que llama un comando por nombre (no ruta absoluta) y controlo el PATH | poner un `cat`/`curl`/`id` malicioso en un dir escribible al frente del PATH (`export PATH=/tmp:$PATH`) |
+| **sudo sobre script editable** | `sudo` permite correr un script que yo puedo editar | escribo mi payload en el script y lo corro con sudo |
+| **binario de sudo reemplazable** | no puedo editar el binario de sudo, pero sí el dir que lo contiene | lo reemplazo por uno mío y lo corro con sudo |
+| **module hijack de Python** | `sudo python script.py` que importa un módulo cuyo `.py` es escribible | inyecto `import os; os.system(...)` en el módulo (o un `.py` homónimo en el CWD) |
+| **cron con script escribible** | `/etc/cron*` corre como root un script que puedo editar | reescribo el script |
+| **cron + symlink a archivo sensible** | cron root hace `chown -R`/`cp` sobre un dir que controlo | symlink a `/etc/passwd` → me vuelve dueño/escribible |
+| **wildcard injection en `tar`/`chown`/`rsync`** | cron root hace `tar czf dst *` (o `chown ... *`) en dir escribible | creo archivos que el comando interpreta como flags: `--checkpoint-action=exec=` en tar |
+| **servicio root con payload escribible** | root corre un servicio (p. ej. `php -S`) cuyo archivo servido es escribible | reescribo el archivo y disparo el servicio por su puerto interno |
+
+El **cómo detecta/enumera** cada condición está en las secciones de arriba (sudo, SUID, cron, PATH, escribibles). Capability de solo lectura (`cap_dac_read_search` en `tar`/`openssl`): no da ejecución pero **lee cualquier archivo** → robar `/root/.ssh/id_rsa` o `/etc/shadow`.
+
 ## Errores / notas
 
 | Síntoma | Causa | Salida |

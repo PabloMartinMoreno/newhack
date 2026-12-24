@@ -24,7 +24,7 @@ fuzz de vhost → `dev.siteisup.htb` (403) → `/dev/.git` expuesto → `git-dum
 
 ## Foothold — .git, phar:// y bypass de funciones
 
-> **Técnica:** [[Repositorio .git expuesto]] · [[Path traversal - matriz de referencia]] (wrappers PHP) · [[File upload bypass - matriz de referencia]] · [[PHP disable_functions - bypass]]
+> **Técnica:** [[Rutas web sensibles - matriz de referencia]] · [[Path traversal - matriz de referencia]] (wrappers PHP) · [[File upload bypass - matriz de referencia]] · [[PHP disable_functions - bypass]]
 >
 > 1. `dev.siteisup.htb` da 403. `/dev/.git` expuesto → `git-dumper`. El `.htaccess` filtrado pide header `Special-Dev: only4dev` (lo agrego en Burp).
 > 2. Código: `index.php` hace `include($_GET['page'].".php")` con `preg_match` que bloquea `bin|usr|home|var|etc` pero **no wrappers**; `checker.php` sube con blacklist que **omite `.phar`**.
@@ -46,7 +46,7 @@ fuzz de vhost → `dev.siteisup.htb` (403) → `/dev/.git` expuesto → `git-dum
 
 ## Root — easy_install (GTFOBins)
 
-> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (sudo) · [[Sudo - abuso de binario permitido (GTFOBins)]]
+> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (sudo)
 >
 > 1. `sudo -l` → `(ALL) NOPASSWD: /usr/bin/easy_install`. No dropea privilegios al instalar desde un `setup.py`.
 > 2. GTFOBins:
@@ -60,7 +60,7 @@ fuzz de vhost → `dev.siteisup.htb` (403) → `/dev/.git` expuesto → `git-dum
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Repositorio .git expuesto]] · [[File upload bypass - matriz de referencia]] · [[PHP disable_functions - bypass]] · [[Sudo - abuso de binario permitido (GTFOBins)]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-updown`)
+- [ ] Técnicas que alimenta este box → [[Rutas web sensibles - matriz de referencia]] · [[File upload bypass - matriz de referencia]] · [[PHP disable_functions - bypass]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-updown`)
 - [ ] Candidato a fila de matriz (`[[Path traversal - matriz de referencia]]`): **wrapper `phar://` para ejecutar un archivo subido vía LFI** (evade blacklist de extensión y filtro de rutas).
 - [ ] Candidato a zettel: **`input()` de Python 2 = eval** (SUID/script privilegiado que lo usa → RCE). Enlace naranja arriba.
 - [ ] Candidato a zettel: **bypass de `disable_functions`** (`dfunc-bypasser` → `proc_open`/`popen`). Enlace naranja arriba.

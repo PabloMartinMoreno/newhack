@@ -49,7 +49,7 @@ Máquina **Chatterbox** de HackTheBox (Windows, Media, retirada). Cadena **servi
 
 ## Root — Autologon en el registro + reúso
 
-> **Técnica:** [[Autologon - credenciales en el registro]] · [[Windows - almacenamiento de credenciales]] · [[Reutilización de contraseñas]]
+> **Técnica:** [[Autologon - credenciales en el registro]] · [[Windows - almacenamiento de credenciales]] · [[MOC - Ataques de contraseña]]
 >
 > 1. Subo y corro **PowerUp.ps1**; reporta credenciales de **Autologon** guardadas en texto plano en `HKLM\...\Winlogon` (`DefaultUserName` / `DefaultPassword`). La pass es `Welcome1!`.
 > 2. La apuesta: esa pass está **reusada** en `Administrator`. Confirmado.

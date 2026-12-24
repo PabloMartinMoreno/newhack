@@ -24,7 +24,7 @@ Máquina **Monteverde** de HackTheBox (Windows, AD, Media, retirada). Cadena **a
 
 ## Foothold — LDAP anónimo, spray y reúso
 
-> **Técnica:** [[MOC - AD enumeración]] · [[Enumeración LDAP del directorio]] · [[AD enumeración - matriz de referencia]] · [[Autenticación - password spraying]] · [[Reutilización de contraseñas]] · [[WinRM - matriz de referencia]]
+> **Técnica:** [[MOC - AD enumeración]] · [[Enumeración LDAP del directorio]] · [[AD enumeración - matriz de referencia]] · [[Autenticación - password spraying]] · [[MOC - Ataques de contraseña]] · [[WinRM - matriz de referencia]]
 >
 > 1. **LDAP anónimo** (`windapsearch -u ""`) lista 10 usuarios; aparece `AAD_987d...` → **Azure AD Connect** instalado. `mhope` está en `Remote Management Users`.
 > 2. `enum4linux` → **lockout deshabilitado** → spray sin riesgo. Con `user=password`: `SABatchJobs:SABatchJobs`.
@@ -50,7 +50,7 @@ Máquina **Monteverde** de HackTheBox (Windows, AD, Media, retirada). Cadena **a
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Enumeración LDAP del directorio]] · [[Autenticación - password spraying]] · [[Reutilización de contraseñas]] · [[AD volcado de credenciales - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-monteverde`)
+- [ ] Técnicas que alimenta este box → [[Enumeración LDAP del directorio]] · [[Autenticación - password spraying]] · [[MOC - Ataques de contraseña]] · [[AD volcado de credenciales - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-monteverde`)
 - [ ] Candidato a zettel: **Azure AD Connect — extracción de credenciales de sync** (base `ADSync` + `mcrypt.dll`); crítico porque la cuenta de sync suele tener derechos altos. Enlace naranja arriba.
 - [ ] Candidato a fila de matriz (`[[AD enumeración - matriz de referencia]]`): **lockout deshabilitado** como habilitador de spraying (verificar con `enum4linux`/`--pass-pol`).
 

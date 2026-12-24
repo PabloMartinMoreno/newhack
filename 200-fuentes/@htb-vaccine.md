@@ -34,7 +34,7 @@ FTP anónimo → `backup.zip` (`zip2john` → `741852963`) → `index.php` con h
 
 ## Root — sudo vi (GTFOBins)
 
-> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (sudo) · [[Reutilización de contraseñas]] · [[Sudo - abuso de binario permitido (GTFOBins)]]
+> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (sudo) · [[MOC - Ataques de contraseña]]
 >
 > 1. `dashboard.php` tiene `postgres:P@s5w0rd!` → `ssh postgres` (shell estable).
 > 2. `sudo -l` → `(ALL) /bin/vi /etc/postgresql/11/main/pg_hba.conf`.
@@ -45,7 +45,7 @@ FTP anónimo → `backup.zip` (`zip2john` → `741852963`) → `index.php` con h
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Sudo - abuso de binario permitido (GTFOBins)]] · [[Reutilización de contraseñas]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-vaccine`)
+- [ ] Técnicas que alimenta este box → [[Enumeración de privesc Linux - matriz de referencia]] · [[MOC - Ataques de contraseña]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-vaccine`)
 - [ ] Candidato a fila de matriz (`[[Enumeración de privesc Linux - matriz de referencia]]`): **`sudo vi`/editor → `:!bash`** (GTFOBins editores). Recurre en todo el set fácil.
 
 ## Notas

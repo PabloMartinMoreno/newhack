@@ -34,7 +34,7 @@ Tomcat 8080 → `dirb` halla `backup.zip` → `zip2john` → `@administrator_hi5
 
 ## Lateral — look lee /etc/shadow
 
-> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] · [[look - lectura de archivos privilegiados]] · [[Cracking offline - matriz de referencia]]
+> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] · [[Cracking offline - matriz de referencia]]
 >
 > 1. Una nota indica abusar de `look` (SUID/sudo) para leer archivos: `look '' /etc/shadow` → hash de `randy`.
 > 2. `john` + rockyou → `07051986randy`. `ssh randy`.
@@ -44,7 +44,7 @@ Tomcat 8080 → `dirb` halla `backup.zip` → `zip2john` → `@administrator_hi5
 
 ## Root — hijacking de módulo Python
 
-> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (sudo) · [[Python - hijacking de módulo importado]]
+> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (sudo)
 >
 > 1. `sudo -l` → `randy` corre `randombase64.py` como root; el script hace `import base64`.
 > 2. `/usr/lib/python3.8/base64.py` es **escribible**: le agrego `import os; os.system("/bin/bash")`.
@@ -55,7 +55,7 @@ Tomcat 8080 → `dirb` halla `backup.zip` → `zip2john` → `@administrator_hi5
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Apache Tomcat - deploy de WAR malicioso]] · [[Python - hijacking de módulo importado]] · [[look - lectura de archivos privilegiados]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-corrosion2`)
+- [ ] Técnicas que alimenta este box → [[Apache Tomcat - deploy de WAR malicioso]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-corrosion2`)
 - [ ] Candidato a zettel: **hijacking de módulo Python** — un `sudo python script.py` que importa un módulo cuyo `.py` es escribible → RCE root. Enlace naranja arriba.
 - [ ] Candidato a fila de matriz (`[[Enumeración de privesc Linux - matriz de referencia]]`): **`look`/`sort`/`head` SUID** para leer `/etc/shadow` (GTFOBins de lectura).
 

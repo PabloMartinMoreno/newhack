@@ -35,7 +35,7 @@ SMB `anonymous` da pistas de pass → `smbclient` como `helios:qwerty` → `todo
 
 ## Root — SUID PATH hijacking
 
-> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (SUID) · [[PATH hijacking]]
+> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (SUID)
 >
 > 1. `find / -perm -4000 -user root` → `/opt/statuscheck`; `strings` → llama `curl` por **ruta relativa**.
 > 2. `cd /tmp; echo '/bin/sh' > curl; chmod +x curl; export PATH=/tmp:$PATH; /opt/statuscheck`.
@@ -45,7 +45,7 @@ SMB `anonymous` da pistas de pass → `smbclient` como `helios:qwerty` → `todo
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[LFI - de lectura a RCE]] (vía `/var/mail`) · [[PATH hijacking]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-symfonos1`)
+- [ ] Técnicas que alimenta este box → [[LFI - de lectura a RCE]] (vía `/var/mail`) · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-symfonos1`)
 - [ ] Candidato a fila de matriz (`[[LFI - de lectura a RCE]]`): **envenenamiento vía SMTP/`/var/mail`** — inyectás PHP en el cuerpo del mail por telnet:25 y lo incluís desde el buzón del usuario. Variante poco vista frente a `access.log`.
 - [ ] Candidato a fila de matriz (`[[WordPress - plugins vulnerables]]`): **mail-masta** LFI.
 

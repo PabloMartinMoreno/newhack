@@ -63,8 +63,8 @@ Passwords omitidas (son públicas pero no aportan). Cada fila: qué enseña + co
 Lo que no es "comando suelto" y merece cruzar a técnica/matriz (enlaces naranjas; `contexto: overthewire-bandit`):
 
 - [ ] **SUID a medida que ejecuta como otro usuario** (niveles 19/26: `*-do`) → fila de [[Enumeración de privesc Linux - matriz de referencia]] (SUID). Es el mismo principio que un binario `-do`/wrapper que corre con euid de otro.
-- [ ] **cron que ejecuta scripts de un spool escribible** (nivel 23/24) → candidato [[Abuso de cron - directorio de spool escribible]]. Pariente de [[Abuso de cron - symlink a /etc/passwd]] y [[Wildcard injection en tar]].
-- [ ] **secretos en git más allá de HEAD** (28/29/30) → candidato [[Repositorio git - secretos en historial, ramas y tags]]. Cruza con [[@vulnhub-darkhole2]] (creds en commit viejo) y [[Repositorio .git expuesto]].
+- [ ] **cron que ejecuta scripts de un spool escribible** (nivel 23/24) → [[Enumeración de privesc Linux - matriz de referencia]] §cron (familia de script escribible / symlink / wildcard injection).
+- [ ] **secretos en git más allá de HEAD** (28/29/30) → candidato [[Repositorio git - secretos en historial, ramas y tags]]. Cruza con [[@vulnhub-darkhole2]] (creds en commit viejo) y [[Rutas web sensibles - matriz de referencia]].
 - [ ] **escape de shell restringida** (25 `more`/`vi`, 32 `$0`) → candidato [[Escape de shell restringida (rbash) - matriz de referencia]]. Técnica de post-explotación transferible (`vi :shell`, `$0`, env tricks).
 - [ ] **brute force contra servicio por nc** (24) → fila de matriz de fuerza bruta; patrón `for ... | nc | grep -v`.
 

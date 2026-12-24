@@ -24,7 +24,7 @@ Máquina **Bola** de VulNyx (Linux, Media, orientada a CBBH). Cadena **web → r
 
 ## Foothold — rsync, extensión Firefox y BOLA
 
-> **Técnica:** [[CWE-200 - Exposure of Sensitive Information to an Unauthorized Actor]] · [[rsync - enumeración y brute de módulos]] · [[MOC - Broken access control]] · [[Control de acceso - IDOR]]
+> **Técnica:** [[CWE-200 - Exposure of Sensitive Information to an Unauthorized Actor]] · [[rsync - matriz de referencia]] · [[MOC - Broken access control]] · [[Control de acceso - IDOR]]
 >
 > 1. `/.well-known/openid-configuration` filtra `d4t4s3c`, `jackie0x17`, `ct0l4`. `rsync rsync://bola.nyx/` no lista (`list=no`) → `rsync-brute` halla módulo `extensions` con un PDF + `password_manager.zip`.
 > 2. Instalo la extensión en Firefox (`about:debugging`) → creds en caché → login al portal.
@@ -35,7 +35,7 @@ Máquina **Bola** de VulNyx (Linux, Media, orientada a CBBH). Cadena **web → r
 
 ## RCE — WSDL + SOAP Action Spoofing
 
-> **Técnica:** [[Reenvío de puertos local y remoto]] · [[SOAP - WSDL enumeración]] · [[SOAP Action Spoofing - bypass de autorización]]
+> **Técnica:** [[Reenvío de puertos local y remoto]] · [[SOAP - WSDL enumeración]] · [[Control de acceso bypass - matriz de referencia]]
 >
 > 1. `ssh -L 9000:127.0.0.1:9000 d4t4s3c@...` → servidor **WSDL** (`/wsdl`) con operaciones `Login` y `ExecuteCommand`.
 > 2. `ExecuteCommand` dice "solo red interna". El servicio decide la operación por el **header `SOAPAction`**, no por el body: pongo `SOAPAction: ExecuteCommand` pero el body llama a `LoginRequest` (sin restricción) con `<cmd>`:
@@ -49,7 +49,7 @@ Máquina **Bola** de VulNyx (Linux, Media, orientada a CBBH). Cadena **web → r
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[rsync - enumeración y brute de módulos]] · [[Control de acceso - IDOR]] · [[SOAP Action Spoofing - bypass de autorización]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnyx-bola`)
+- [ ] Técnicas que alimenta este box → [[rsync - matriz de referencia]] · [[Control de acceso - IDOR]] · [[Control de acceso bypass - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnyx-bola`)
 - [ ] Candidato a zettel: **SOAP Action Spoofing** — si el servicio enruta por el header `SOAPAction` y no por el body, invocás una operación restringida desde otra permitida. Enlace naranja arriba.
 - [ ] Candidato a zettel: **IDOR con identificador hasheado** (`md5(username)`) — probar hashear otros usuarios enumerados. Enlace naranja arriba.
 

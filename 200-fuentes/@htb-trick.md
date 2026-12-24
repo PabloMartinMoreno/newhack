@@ -47,7 +47,7 @@ Máquina **Trick** de HackTheBox (Linux, Media, retirada). Cadena **DNS → root
 
 ## Root — fail2ban action.d escribible
 
-> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (sudo + grupo) · [[fail2ban - abuso de actionban]]
+> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (sudo + grupo)
 >
 > 1. `sudo -l` → `NOPASSWD: /etc/init.d/fail2ban restart`. `michael` está en grupo `security`, que escribe en `/etc/fail2ban/action.d`.
 > 2. Edito `iptables-multiport.conf`: `actionban = chmod u+s /bin/bash`. `sudo /etc/init.d/fail2ban restart`.
@@ -59,7 +59,7 @@ Máquina **Trick** de HackTheBox (Linux, Media, retirada). Cadena **DNS → root
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[DNS - matriz de referencia]] · [[LFI - de lectura a RCE]] · [[fail2ban - abuso de actionban]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-trick`)
+- [ ] Técnicas que alimenta este box → [[DNS - matriz de referencia]] · [[LFI - de lectura a RCE]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-trick`)
 - [ ] Candidato a fila de matriz (`[[Path traversal - matriz de referencia]]`): **bypass `....//`** (duplicar los `../` para sobrevivir al reemplazo single-pass).
 - [ ] Candidato a zettel: **fail2ban actionban escribible + sudo restart** — el grupo con write en `action.d` ejecuta como root al disparar un ban. Enlace naranja arriba.
 

@@ -34,7 +34,7 @@ Máquina **Networked** de HackTheBox (Linux, Media, retirada). Cadena **web → 
 
 ## Lateral — command injection por nombre de archivo en cron
 
-> **Técnica:** [[MOC - Command injection]] · [[Abuso de cron]]
+> **Técnica:** [[MOC - Command injection]] · [[Enumeración de privesc Linux - matriz de referencia]]
 >
 > 1. En `/home/guly`: `crontab.guly` corre `check_attack.php` cada 3 min como `guly`. El script hace `exec("nohup /bin/rm -f $path$value ...")` con `$value` = **nombre de archivo sin sanear**.
 > 2. Creo un archivo en `/var/www/html/uploads/` cuyo nombre **es** el payload:
@@ -57,7 +57,7 @@ Máquina **Networked** de HackTheBox (Linux, Media, retirada). Cadena **web → 
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[File upload bypass - matriz de referencia]] · [[MOC - Command injection]] · [[Abuso de cron]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-networked`)
+- [ ] Técnicas que alimenta este box → [[File upload bypass - matriz de referencia]] · [[MOC - Command injection]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-networked`)
 - [ ] Candidato a fila de matriz (`[[MOC - Command injection]]`): **nombre de archivo como vector de inyección** (archivo cuyo nombre entra sin sanear a `exec`/`system`).
 - [ ] Candidato a zettel: **ifcfg/network-scripts source injection** (archivo que `ifup` incluye como shell). Enlace naranja arriba.
 

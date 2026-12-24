@@ -44,7 +44,7 @@ Máquina **Soccer** de HackTheBox (Linux, Fácil, retirada). Cadena **web → ro
 
 ## Root — doas + dstat plugin
 
-> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (doas) · [[dstat - carga de plugin arbitrario]]
+> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (doas)
 >
 > 1. `find / -perm -4000` → `/usr/local/bin/doas`. `doas.conf`: `permit nopass player as root cmd /usr/bin/dstat`.
 > 2. **dstat** carga plugins de `/usr/local/share/dstat/` (escribible por `player`). Creo `dstat_pwned.py`:
@@ -58,7 +58,7 @@ Máquina **Soccer** de HackTheBox (Linux, Fácil, retirada). Cadena **web → ro
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[WebSocket - confianza del canal]] · [[dstat - carga de plugin arbitrario]] · [[Credenciales por defecto - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-soccer`)
+- [ ] Técnicas que alimenta este box → [[WebSocket - confianza del canal]] · [[Enumeración de privesc Linux - matriz de referencia]] · [[Credenciales por defecto - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-soccer`)
 - [ ] Candidato a zettel: **SQLi sobre WebSocket** (sqlmap soporta `ws://`; el payload va en el JSON). Enlace naranja arriba.
 - [ ] Candidato a fila de matriz: **`doas`/`sudo` sobre binario con carga de plugins** (dstat, igual que GTFOBins: Python path del plugin es escribible). Comparte familia con [[@htb-pandora]] (PATH hijack).
 
