@@ -11,9 +11,7 @@ tags:
 
 # XSLT payloads - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Qué inyectar una vez identificado el procesador. Identificarlo es el paso previo, en [[XSLT - matriz de identificación]]; el criterio, en las dos notas de `600-tradecraft/`.
-> El criterio y la decisión, en [[MOC - XSLT injection]]. Ver también: [[XXE payloads - matriz de referencia]].
+Qué inyectar una vez identificado el procesador. Identificarlo es el paso previo, en [[XSLT - matriz de identificación]]; el criterio, en las dos notas de `600-tradecraft/`. Ver también: [[XXE payloads - matriz de referencia]].
 
 ## 1. Divulgación de información
 

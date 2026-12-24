@@ -12,8 +12,7 @@ tags:
 
 # Hashcat rules - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> El lenguaje de **reglas** de hashcat: cada regla muta cada palabra de la wordlist en candidatos nuevos. Es el detalle del `-a 0 -r` de [[Cracking offline - matriz de referencia]] § ataques. El dominio, en [[MOC - Ataques de contraseña]].
+El lenguaje de **reglas** de hashcat: cada regla muta cada palabra de la wordlist en candidatos nuevos. Es el detalle del `-a 0 -r` de [[Cracking offline - matriz de referencia]] § ataques. El dominio, en [[MOC - Ataques de contraseña]].
 
 ## Cómo funciona
 

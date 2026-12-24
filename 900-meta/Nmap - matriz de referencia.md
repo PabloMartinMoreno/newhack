@@ -11,10 +11,9 @@ tags:
 
 # Nmap - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Sintaxis y comandos. El criterio —qué sondeo elegir y por qué— está en [[MOC - Reconocimiento de red]]; qué manda cada sondeo y qué significa cada respuesta, en [[Sondeos de red - matriz de referencia]]; el porqué protocolar, en [[TCP - respuestas a segmentos inesperados]].
->
-> Los ejemplos usan `10.10.10.0/24` y un dominio `corp.local` inventados, y las salidas van recortadas a lo que se lee. Nunca datos de un objetivo real: eso va al vault de engagements.
+Sintaxis y comandos.
+
+Los ejemplos usan `10.10.10.0/24` y un dominio `corp.local` inventados, y las salidas van recortadas a lo que se lee. Nunca datos de un objetivo real: eso va al vault de engagements.
 
 ## 1. La escalera — los cuatro comandos que se corren de verdad
 

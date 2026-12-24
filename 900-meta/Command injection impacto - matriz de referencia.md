@@ -10,8 +10,7 @@ tags:
 
 # Command injection impacto - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Qué hacer una vez confirmada la ejecución. El criterio de **si conviene** llegar hasta acá está en [[Command injection - a shell interactiva]] — abrir una sesión interactiva es el paso que convierte una vulnerabilidad web en un incidente visible.
+Qué hacer una vez confirmada la ejecución.
 
 ## 1. Reconocimiento sin abrir sesión
 

@@ -10,9 +10,7 @@ tags:
 
 # SSTI - matriz de identificación
 
-> [!info] Referencia pura, no un zettel
-> Confirmar la inyección y averiguar qué motor es. Los payloads por motor están en [[SSTI payloads - matriz de referencia]]; el criterio, en [[MOC - SSTI]].
-> Ver también: [[CWE-1336 - Improper Neutralization of Special Elements Used in a Template Engine]] · [[XSS contextos - matriz de referencia]].
+Confirmar la inyección y averiguar qué motor es. Los payloads por motor están en [[SSTI payloads - matriz de referencia]]; el criterio, en [[MOC - SSTI]]. Ver también: [[CWE-1336 - Improper Neutralization of Special Elements Used in a Template Engine]] · [[XSS contextos - matriz de referencia]].
 
 Identificar va **antes** que cualquier payload. Cuatro peticiones bien elegidas resuelven el motor; tirar payloads a ciegas gasta veinte y ensucia el registro de errores.
 

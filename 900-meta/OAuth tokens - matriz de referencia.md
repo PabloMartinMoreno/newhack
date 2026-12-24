@@ -11,9 +11,7 @@ tags:
 
 # OAuth tokens - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Qué se toca en el `id_token`, en el canje y en PKCE. El criterio está en [[OAuth - validación del id_token]] y [[OAuth - PKCE ausente o degradado]]; la mecánica de firmar JWT, en [[JWT - matriz de referencia]].
-> El criterio y la decisión, en [[MOC - OAuth]]. Ver también: [[Sesión - matriz de referencia]].
+Qué se toca en el `id_token`, en el canje y en PKCE. Ver también: [[Sesión - matriz de referencia]].
 
 ## 1. Anatomía del `id_token`
 

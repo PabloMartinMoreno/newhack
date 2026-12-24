@@ -12,9 +12,7 @@ tags:
 
 # Credential Manager de Windows - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Qué guarda el Credential Manager, cómo se enumera y las tres formas de aprovecharlo. Qué **es** el store (vaults, `Policy.vpol`, AES bajo DPAPI, Credential Guard): [[Windows - almacenamiento de credenciales]].
-> El criterio y la decisión, en [[MOC - AD volcado de credenciales]]. Ver también: [[AD volcado de credenciales - matriz de referencia]] § 4 para la maquinaria DPAPI genérica.
+Qué guarda el Credential Manager, cómo se enumera y las tres formas de aprovecharlo. Qué **es** el store (vaults, `Policy.vpol`, AES bajo DPAPI, Credential Guard): [[Windows - almacenamiento de credenciales]]. Ver también: [[AD volcado de credenciales - matriz de referencia]] § 4 para la maquinaria DPAPI genérica.
 
 ## 0. Qué hay y dónde
 

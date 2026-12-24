@@ -11,8 +11,7 @@ tags:
 
 # WMI - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> **Puerto: 135/tcp** (RPC endpoint mapper / DCOM) + puertos altos dinámicos; también viaja sobre WinRM. Interfaz de administración de Windows: sirve para **ejecutar** (sin crear servicio, más sigiloso que psexec), **consultar** el sistema y **persistir**. Requiere admin local. Ejecución remota como movimiento lateral: [[AD movimiento lateral - matriz de referencia]]. Criterio de recon en [[MOC - Reconocimiento de red]].
+**Puerto: 135/tcp** (RPC endpoint mapper / DCOM) + puertos altos dinámicos; también viaja sobre WinRM. Interfaz de administración de Windows: sirve para **ejecutar** (sin crear servicio, más sigiloso que psexec), **consultar** el sistema y **persistir**. Requiere admin local. Ejecución remota como movimiento lateral: [[AD movimiento lateral - matriz de referencia]]. Criterio de recon en [[MOC - Reconocimiento de red]].
 
 `HOST`, `u`, `p`, `DOM` son marcadores.
 

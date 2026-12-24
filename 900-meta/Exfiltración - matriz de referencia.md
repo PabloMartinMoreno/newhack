@@ -10,8 +10,7 @@ tags:
 
 # Exfiltración - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Comandos para **sacar** datos del objetivo. El criterio —canal abierto contra encubierto— vive en [[MOC - Transferencia de archivos]], [[Exfiltración por canal abierto]] y [[Exfiltración por canal encubierto]]. Para traer, [[Transferencia de archivos - matriz de referencia]].
+Comandos para **sacar** datos del objetivo. Para traer, [[Transferencia de archivos - matriz de referencia]].
 
 > [!warning] No exfiltres datos reales del cliente
 > PII, datos financieros, secretos comerciales y credenciales reales no salen del entorno salvo que el contrato lo pida explícito. Para probar DLP o filtrado de egress, generá un archivo con datos **ficticios** que imiten lo que el cliente protege. Una fuga tuya durante el test es un incidente, no un hallazgo.

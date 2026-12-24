@@ -10,8 +10,7 @@ tags:
 
 # SSRF esquemas - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Qué esquemas acepta cada cliente y qué se puede hacer con cada uno. El criterio está en [[SSRF - gopher a servicio interno]].
+Qué esquemas acepta cada cliente y qué se puede hacer con cada uno.
 
 ## 1. Soporte por cliente
 

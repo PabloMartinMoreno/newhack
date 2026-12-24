@@ -11,9 +11,7 @@ tags:
 
 # Clickjacking - superposición - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> El CSS y el HTML para poner el marco invisible y alinear el señuelo. Comprobar el encuadre es el paso previo, en [[Clickjacking - encuadre - matriz de referencia]]; el criterio, en las dos notas de `600-tradecraft/`.
-> El criterio y la decisión, en [[MOC - Clickjacking]]. Ver también: [[OAuth - matriz de reconocimiento]] · [[XSS contextos - matriz de referencia]].
+El CSS y el HTML para poner el marco invisible y alinear el señuelo. Comprobar el encuadre es el paso previo, en [[Clickjacking - encuadre - matriz de referencia]]; el criterio, en las dos notas de `600-tradecraft/`. Ver también: [[OAuth - matriz de reconocimiento]] · [[XSS contextos - matriz de referencia]].
 
 ## 1. La superposición básica
 

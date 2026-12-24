@@ -11,9 +11,7 @@ tags:
 
 # HPP - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Cómo resuelve cada tecnología un parámetro duplicado, y cómo explotar la discrepancia. El criterio está en las dos notas de `600-tradecraft/`; el modelo, en [[MOC - HTTP parameter pollution]].
-> Ver también: [[Request smuggling - matriz de sondeo]].
+Cómo resuelve cada tecnología un parámetro duplicado, y cómo explotar la discrepancia. Ver también: [[Request smuggling - matriz de sondeo]].
 
 Dominio compacto: una matriz cubre la tabla de resolución, la codificación y los escenarios.
 

@@ -10,9 +10,7 @@ tags:
 
 # XSS impacto - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Qué hacés con la ejecución de JS. El impacto es un eje aparte del tipo y del contexto. `atacante.com` es tu servidor de recolección.
-> El criterio y la decisión, en [[MOC - Cross-site scripting]]. Ver también: [[XSS - almacenado]] · [[XSS contextos - matriz de referencia]].
+Qué hacés con la ejecución de JS. El impacto es un eje aparte del tipo y del contexto. `atacante.com` es tu servidor de recolección. Ver también: [[XSS - almacenado]] · [[XSS contextos - matriz de referencia]].
 
 ## Robo de cookie de sesión
 

@@ -11,8 +11,7 @@ tags:
 
 # Rutas web sensibles - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Rutas y archivos que conviene pedir **a mano** en todo objetivo web: filtran estructura, config, secretos y paneles sin necesidad de fuzzear. Complementa el [[Crawling web - matriz de referencia]] (que sigue enlaces) y el content discovery (que brute-ea rutas). `HOST` es el objetivo.
+Rutas y archivos que conviene pedir **a mano** en todo objetivo web: filtran estructura, config, secretos y paneles sin necesidad de fuzzear. Complementa el [[Crawling web - matriz de referencia]] (que sigue enlaces) y el content discovery (que brute-ea rutas). `HOST` es el objetivo.
 
 ## Descubrimiento estándar
 
@@ -25,7 +24,6 @@ tags:
 | `/.well-known/openid-configuration` | Endpoints OIDC → [[OAuth - matriz de reconocimiento]] |
 | `/.well-known/jwks.json` | Claves públicas JWT → [[JWT - matriz de referencia]] |
 
-
 ## Config y secretos expuestos
 
 | Ruta | Qué da |
@@ -35,7 +33,6 @@ tags:
 | `/.svn/` · `/.hg/` · `/.DS_Store` | Metadatos de control de versiones / listados de directorio |
 | Backups: `index.php.bak`, `config.php~`, `.old`, `site.zip`, `backup.tar.gz` | Código o config en claro |
 | `/wp-config.php.bak` · `/web.config` · `/.htaccess` | Config del server / de la app |
-
 
 ## Estado y diagnóstico
 
@@ -47,7 +44,6 @@ tags:
 | `/metrics` (Prometheus) | Métricas, a veces con datos internos |
 | `/actuator` (Spring Boot) | `/actuator/env`, `/actuator/health`, `/actuator/heapdump` (¡memoria!) |
 
-
 ## Paneles y admin
 
 | Ruta | Qué es |
@@ -57,7 +53,6 @@ tags:
 | `/phpmyadmin` · `/adminer.php` | Gestión de base de datos |
 | `/console` · `/_console` | Consolas de framework (a veces con REPL) |
 
-
 ## API y documentación
 
 | Ruta | Qué da |
@@ -65,7 +60,6 @@ tags:
 | `/api` · `/api/v1` | Base de la API |
 | `/swagger-ui` · `/swagger.json` · `/openapi.json` · `/api-docs` | Especificación completa de la API — todos los endpoints |
 | `/graphql` · `/graphiql` | Endpoint GraphQL → [[MOC - GraphQL]] |
-
 
 ## Barrido rápido
 

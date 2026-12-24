@@ -12,8 +12,7 @@ tags:
 
 # Reverse y bind shells - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> El criterio —reverse vs bind vs webshell— vive en [[MOC - Shells]], [[Shell - conexión reversa]] y [[Shell - conexión bind]]. Promover a TTY: [[Estabilización de shell - matriz de referencia]]. Payloads generados: [[msfvenom - matriz de referencia]]. Sin socket posible (comando por HTTP): [[Webshells - matriz de referencia]].
+Promover a TTY: [[Estabilización de shell - matriz de referencia]]. Payloads generados: [[msfvenom - matriz de referencia]]. Sin socket posible (comando por HTTP): [[Webshells - matriz de referencia]].
 
 > [!warning] Cuadros anchos a propósito
 > Los one-liners superan el ancho de la ventana. Scrolleá horizontal o apagá el ajuste con `<leader>uw`. Los `|` de las tuberías van escapados como `\|` para no romper la tabla; al copiar y pegar, son `|` normales.
@@ -34,7 +33,6 @@ No trae comandos: decide **cuál de los de abajo** copiar, según lo que haya en
 | Egress cerrado, ingress local abierto | bind shell (§ más abajo) |
 | Windows | PowerShell; `-enc` si hay filtro de firma |
 | Necesitás `.exe`/`.dll` o Meterpreter | [[msfvenom - matriz de referencia]] |
-
 
 ## Reverse shells (Linux) — el objetivo conecta hacia vos
 One-liner base. Abre una dumb shell; muere con la petición si no se desacopla, y sin TTY (ver limitaciones en [[Estabilización de shell - matriz de referencia]]).
@@ -97,7 +95,6 @@ Reverse shell nativa de PowerShell, no necesita `nc.exe`. Si hay filtro de firma
 | socat (TTY) | `socat file:$(tty),raw,echo=0 TCP-L:PUERTO` | Terminal cruda del lado atacante — la mitad de la estabilización socat |
 | pwncat-cs | `pwncat-cs -lp PUERTO` | **Estabiliza sola** (TTY, historial), sube/baja archivos, persiste |
 | msfconsole | `exploit/multi/handler` | Para payloads de msfvenom — setup en [[msfvenom - matriz de referencia]] |
-
 
 ## Errores frecuentes
 

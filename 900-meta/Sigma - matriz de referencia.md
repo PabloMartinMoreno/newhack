@@ -10,9 +10,7 @@ tags:
 
 # Sigma - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> La sintaxis del formato en el que se escriben las detecciones de `logica: sigma`. Qué forma de detección soporta y cuál no está en [[Detección por forma - matriz de referencia]].
-> El criterio y la decisión, en [[MOC - Fundamentos de detección]]. Ver también: [[KQL - matriz de referencia]] · [[Sysmon - matriz de configuración]].
+La sintaxis del formato en el que se escriben las detecciones de `logica: sigma`. Qué forma de detección soporta y cuál no está en [[Detección por forma - matriz de referencia]]. Ver también: [[KQL - matriz de referencia]] · [[Sysmon - matriz de configuración]].
 
 ## 1. Esqueleto
 

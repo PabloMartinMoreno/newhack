@@ -11,9 +11,7 @@ tags:
 
 # XSLT - matriz de identificación
 
-> [!info] Referencia pura, no un zettel
-> Confirmar la inyección y qué procesador es. Los payloads por procesador están en [[XSLT payloads - matriz de referencia]]; el criterio, en [[MOC - XSLT injection]].
-> Ver también: [[XXE payloads - matriz de referencia]].
+Confirmar la inyección y qué procesador es. Los payloads por procesador están en [[XSLT payloads - matriz de referencia]]; el criterio, en [[MOC - XSLT injection]]. Ver también: [[XXE payloads - matriz de referencia]].
 
 Identificar el procesador va antes que cualquier payload, igual que en [[SSTI - matriz de identificación]]: la capacidad —lectura, SSRF, ejecución— y la sintaxis dependen de cuál sea.
 

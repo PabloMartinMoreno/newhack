@@ -9,8 +9,7 @@ tags:
 
 # Command injection ciego - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Cubre los tres canales sin salida reflejada: [[Command injection - canal ciego]], [[Command injection - canal temporal]] y [[Command injection - canal fuera de banda]]. Comparten la fase de confirmación; divergen en cómo sacan el dato. El criterio de cuál elegir está en [[MOC - Command injection]].
+Cubre los tres canales sin salida reflejada: [[Command injection - canal ciego]], [[Command injection - canal temporal]] y [[Command injection - canal fuera de banda]]. Comparten la fase de confirmación; divergen en cómo sacan el dato.
 
 ## 1. Confirmar ejecución
 

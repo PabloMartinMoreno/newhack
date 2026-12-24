@@ -12,9 +12,7 @@ tags:
 
 # AD delegaciones - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Los comandos de los tres tipos de delegación. El criterio está en [[Delegación sin restricciones]], [[Delegación restringida]] y [[Delegación basada en recursos]]; encontrarlas, en [[AD enumeración - matriz de referencia]].
-> El criterio y la decisión, en [[MOC - Active Directory]]. Ver también: [[AD movimiento lateral - matriz de referencia]].
+Los comandos de los tres tipos de delegación. Ver también: [[AD movimiento lateral - matriz de referencia]].
 
 ## 0. Cuál es cuál — decidir antes de tocar
 

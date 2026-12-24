@@ -11,9 +11,7 @@ tags:
 
 # GraphQL - matriz de reconocimiento
 
-> [!info] Referencia pura, no un zettel
-> Encontrar el endpoint, sacar el esquema, y reconstruirlo cuando la introspección está apagada. La explotación está en [[GraphQL - matriz de explotación]]; el criterio, en [[MOC - GraphQL]].
-> Ver también: [[Control de acceso - matriz de pruebas]].
+Encontrar el endpoint, sacar el esquema, y reconstruirlo cuando la introspección está apagada. La explotación está en [[GraphQL - matriz de explotación]]; el criterio, en [[MOC - GraphQL]]. Ver también: [[Control de acceso - matriz de pruebas]].
 
 ## 1. Encontrar el endpoint
 

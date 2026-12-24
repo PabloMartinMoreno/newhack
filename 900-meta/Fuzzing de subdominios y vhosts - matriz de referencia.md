@@ -12,8 +12,7 @@ tags:
 
 # Fuzzing de subdominios y vhosts - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Fuerza bruta de nombres con `ffuf`/`gobuster` — las mismas herramientas para dos cosas que **se confunden pero encuentran distinto**. La enum pasiva (OSINT) está en [[Enumeración pasiva de subdominios - matriz de referencia]]; las herramientas DNS-nativas (dnsenum, dnsrecon), en [[DNS - matriz de referencia]]. Criterio de recon en [[MOC - Reconocimiento de red]].
+Fuerza bruta de nombres con `ffuf`/`gobuster` — las mismas herramientas para dos cosas que **se confunden pero encuentran distinto**. La enum pasiva (OSINT) está en [[Enumeración pasiva de subdominios - matriz de referencia]]; las herramientas DNS-nativas (dnsenum, dnsrecon), en [[DNS - matriz de referencia]]. Criterio de recon en [[MOC - Reconocimiento de red]].
 
 > [!warning] Subdominio ≠ vhost
 > **Subdominio** = concepto de **DNS**: un nombre (`blog.ejemplo.com`) con registro que **resuelve a una IP** — puede apuntar a cualquier server. Está en el directorio público; cualquiera lo resuelve.
@@ -74,7 +73,6 @@ Wordlists (SecLists, `Discovery/DNS/`):
 | `subdomains-top1million-5000.txt` | Corta — primera pasada rápida |
 | `subdomains-top1million-110000.txt` | Grande — segunda vuelta |
 | `namelist.txt` | Alternativa clásica de nombres de host |
-
 
 ## Errores frecuentes
 

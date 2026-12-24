@@ -10,10 +10,9 @@ tags:
 
 # Masscan - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Sintaxis. Qué cubre la herramienta y cuándo estorba, en [[masscan]]; el criterio de sondeo, en [[MOC - Reconocimiento de red]].
->
-> Los ejemplos usan `10.10.10.0/24` de laboratorio.
+Sintaxis. Qué cubre la herramienta y cuándo estorba, en [[masscan]]; el criterio de sondeo, en [[MOC - Reconocimiento de red]].
+
+Los ejemplos usan `10.10.10.0/24` de laboratorio.
 
 ## 1. Cómo se usa
 
@@ -76,7 +75,6 @@ Con `-oL` de puertos abiertos no molesta. **Con `--banners` lo rompe todo**, por
 > sudo masscan 10.10.10.0/24 -p80,443 --banners --adapter-port 44444 --rate 5000
 > ```
 > Sin el paso 1, `--banners` devuelve poco y nada y parece que los servicios no responden. El síntoma no dice nada de la causa.
-
 
 | Flag | Para qué |
 |---|---|

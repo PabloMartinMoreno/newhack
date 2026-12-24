@@ -11,8 +11,7 @@ tags:
 
 # WinRM - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> **Puertos: 5985/tcp** (HTTP) y **5986/tcp** (HTTPS). Windows Remote Management = PowerShell remoting. Da **shell directa** si la cuenta es admin local o está en *Remote Management Users*. Cliente de cabecera: `evil-winrm`. Muy ligado a AD. Criterio de recon en [[MOC - Reconocimiento de red]].
+**Puertos: 5985/tcp** (HTTP) y **5986/tcp** (HTTPS). Windows Remote Management = PowerShell remoting. Da **shell directa** si la cuenta es admin local o está en *Remote Management Users*. Cliente de cabecera: `evil-winrm`. Muy ligado a AD. Criterio de recon en [[MOC - Reconocimiento de red]].
 
 `HOST`, `u`, `p`, `DOM` son marcadores.
 

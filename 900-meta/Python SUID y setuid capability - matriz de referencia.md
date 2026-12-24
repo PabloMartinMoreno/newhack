@@ -12,8 +12,7 @@ tags:
 
 # Python SUID y setuid capability - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Escalar a root cuando la enumeración ([[Enumeración de privesc Linux - matriz de referencia]]) encuentra un `python` **con bit SUID** o **con la capability `cap_setuid`**. Los dos casos usan el mismo payload; cambia sólo de dónde sale el privilegio. El catálogo general de binarios abusables, en [gtfobins.github.io](https://gtfobins.github.io); acá el foco es Python y el porqué.
+Escalar a root cuando la enumeración ([[Enumeración de privesc Linux - matriz de referencia]]) encuentra un `python` **con bit SUID** o **con la capability `cap_setuid`**. Los dos casos usan el mismo payload; cambia sólo de dónde sale el privilegio. El catálogo general de binarios abusables, en [gtfobins.github.io](https://gtfobins.github.io); acá el foco es Python y el porqué.
 
 `python3` en los ejemplos; con `python`/`python2` es idéntico salvo el nombre.
 
@@ -56,7 +55,6 @@ El mismo patrón en otros intérpretes privilegiados (misma enum, mismo GTFOBins
 |---|---|
 | perl | `perl -e 'use POSIX qw(setuid);setuid(0);exec "/bin/bash";'` |
 | ruby | `ruby -e 'Process::Sys.setuid(0);exec "/bin/bash"'` |
-
 
 ## Por qué un intérprete privilegiado es root seguro
 

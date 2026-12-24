@@ -10,8 +10,7 @@ tags:
 
 # Cracking dirigido por OSINT - ejemplo
 
-> [!info] Ejemplo completo, no un zettel
-> Demuestra [[Cracking offline - matriz de referencia]] + [[Hashcat rules - matriz de referencia]] de punta a punta, con CeWL y el combinador: romper una contraseña que **cumple una política fuerte**, sin fuerza bruta. Datos ficticios (laboratorio). No se revela el plaintext: el valor es el método.
+Demuestra [[Cracking offline - matriz de referencia]] + [[Hashcat rules - matriz de referencia]] de punta a punta, con CeWL y el combinador: romper una contraseña que **cumple una política fuerte**, sin fuerza bruta. Datos ficticios (laboratorio).
 
 ## Escenario
 

@@ -10,9 +10,7 @@ tags:
 
 # LFI a RCE - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Cuando tenés LFI que **ejecuta** (include de PHP) y querés RCE sin wrapper. La idea común: **envenenar** un archivo que el server ya escribe con datos que controlás, después incluirlo. Criterio en [[LFI - de lectura a RCE]].
-> El criterio y la decisión, en [[MOC - File inclusion]]. Ver también: [[LFI - inclusión local]].
+Cuando tenés LFI que **ejecuta** (include de PHP) y querés RCE sin wrapper. La idea común: **envenenar** un archivo que el server ya escribe con datos que controlás, después incluirlo. Ver también: [[LFI - inclusión local]].
 
 ## Log poisoning — access.log
 

@@ -10,8 +10,7 @@ tags:
 
 # XXE payloads - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Un bloque por canal, en el mismo orden que el árbol de [[MOC - XXE]]. Dónde aparece la superficie está en [[XXE formatos - matriz de referencia]]; los bypass, en [[XXE evasión - matriz de referencia]].
+Un bloque por canal, en el mismo orden que el árbol de [[MOC - XXE]]. Dónde aparece la superficie está en [[XXE formatos - matriz de referencia]]; los bypass, en [[XXE evasión - matriz de referencia]].
 
 ## 0. Confirmar que hay parser de XML
 

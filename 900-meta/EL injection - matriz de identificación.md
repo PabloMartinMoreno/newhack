@@ -10,9 +10,7 @@ tags:
 
 # EL injection - matriz de identificación
 
-> [!info] Referencia pura, no un zettel
-> Confirmar que hay evaluación de EL y de qué motor. Los payloads por motor están en [[EL injection payloads - matriz de referencia]]; el criterio, en [[MOC - EL injection]].
-> Ver también: [[CWE-917 - Expression Language Injection]].
+Confirmar que hay evaluación de EL y de qué motor. Los payloads por motor están en [[EL injection payloads - matriz de referencia]]; el criterio, en [[MOC - EL injection]]. Ver también: [[CWE-917 - Expression Language Injection]].
 
 Identificar va antes que cualquier payload, igual que en [[SSTI - matriz de identificación]]. La diferencia es que acá la evaluación suele ser ciega, así que la identificación también.
 

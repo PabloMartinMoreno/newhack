@@ -11,9 +11,7 @@ tags:
 
 # AD envenenamiento y relay - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Los comandos de captura y retransmisión. El criterio está en [[Envenenamiento de resolución de nombres]] y [[Relay de NTLM]]; el modelo, en [[MOC - Active Directory]].
-> Ver también: [[AD delegaciones - matriz de referencia]] · [[AD persistencia - matriz de referencia]].
+Los comandos de captura y retransmisión. Ver también: [[AD delegaciones - matriz de referencia]] · [[AD persistencia - matriz de referencia]].
 
 ## 0. Decidir: capturar o retransmitir
 

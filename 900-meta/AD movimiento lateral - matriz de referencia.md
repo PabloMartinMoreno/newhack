@@ -12,9 +12,7 @@ tags:
 
 # AD movimiento lateral - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Cómo se convierte material de autenticación en ejecución en otra máquina. El criterio está en [[Pass-the-hash]] y [[Pass-the-ticket]].
-> El criterio y la decisión, en [[MOC - Active Directory]]. Ver también: [[AD volcado de credenciales - matriz de referencia]] · [[Windows 4624 - Successful logon]].
+Cómo se convierte material de autenticación en ejecución en otra máquina. Ver también: [[AD volcado de credenciales - matriz de referencia]] · [[Windows 4624 - Successful logon]].
 
 ## 0. Qué tengo y qué protocolo me habilita
 

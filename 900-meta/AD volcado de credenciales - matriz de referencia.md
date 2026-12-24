@@ -11,9 +11,7 @@ tags:
 
 # AD volcado de credenciales - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> De dónde sale material de autenticación una vez que hay admin local. El criterio está en [[LSASS - volcado vía comsvcs.dll MiniDump]] y [[DCSync]].
-> El criterio y la decisión, en [[MOC - Active Directory]]. Ver también: [[AD movimiento lateral - matriz de referencia]] · [[Sysmon EID 10 - ProcessAccess]].
+De dónde sale material de autenticación una vez que hay admin local. Ver también: [[AD movimiento lateral - matriz de referencia]] · [[Sysmon EID 10 - ProcessAccess]].
 
 ## 0. Dónde vive cada cosa
 

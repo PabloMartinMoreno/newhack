@@ -10,8 +10,7 @@ tags:
 
 # SMTP - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> **Puertos: 25** (SMTP servidor-a-servidor y legacy), **587** (submission, con auth y STARTTLS) y **465** (SMTPS, TLS implícito). Recon y abuso del servicio de correo. La inyección de cabeceras en una app web es otra cosa: [[MOC - Email header injection]]. Para **leer** buzones (la contracara), [[IMAP y POP3 - matriz de referencia]]. Criterio de recon en [[MOC - Reconocimiento de red]].
+**Puertos: 25** (SMTP servidor-a-servidor y legacy), **587** (submission, con auth y STARTTLS) y **465** (SMTPS, TLS implícito). Recon y abuso del servicio de correo. La inyección de cabeceras en una app web es otra cosa: [[MOC - Email header injection]]. Para **leer** buzones (la contracara), [[IMAP y POP3 - matriz de referencia]]. Criterio de recon en [[MOC - Reconocimiento de red]].
 
 `HOST` es el objetivo; `dom` el dominio de correo. Muchos pasos se hacen hablando el protocolo crudo con `nc HOST 25`.
 
@@ -37,7 +36,6 @@ Escritos a mano dentro de `nc HOST 25`:
 | `EXPN lista` | Expande una lista o alias a sus miembros |
 | `RSET` · `QUIT` | Reiniciar la transacción · cerrar |
 
-
 ## Enumeración de usuarios
 El uso ofensivo clásico: sacar cuentas válidas para spray o phishing.
 
@@ -59,7 +57,6 @@ Wordlists de usuarios recomendadas:
 | `/usr/share/wordlists/seclists/Usernames/top-usernames-shortlist.txt` | Corta — primera pasada |
 | `/usr/share/wordlists/seclists/Usernames/xato-net-10-million-usernames.txt` | Muy larga — segunda vuelta si la corta no dio |
 
-
 ## Open relay — reenviar correo ajeno
 Un server que acepta `MAIL FROM` y `RCPT TO` **ambos externos** es un relay abierto: spam y spoofing.
 
@@ -68,7 +65,6 @@ Un server que acepta `MAIL FROM` y `RCPT TO` **ambos externos** es un relay abie
 | nmap | `nmap --script smtp-open-relay -p25 HOST` |
 | Manual | `MAIL FROM:<a@externo.com>` + `RCPT TO:<b@otro-externo.com>` → si acepta, es relay |
 | swaks | `swaks --server HOST --to b@externo.com --from a@externo.com` |
-
 
 ## Enviar correo (spoofing / phishing)
 
@@ -91,7 +87,6 @@ Un server que acepta `MAIL FROM` y `RCPT TO` **ambos externos** es un relay abie
 | `/etc/exim4/` · `/etc/mail/sendmail.cf` | Config de Exim / sendmail |
 | `/var/mail/<user>` · `/var/spool/mail/` | Los buzones — correo en claro |
 
-
 ### Configuraciones peligrosas
 
 | Config | Por qué importa |
@@ -100,7 +95,6 @@ Un server que acepta `MAIL FROM` y `RCPT TO` **ambos externos** es un relay abie
 | Falta `reject_unauth_destination` en `smtpd_recipient_restrictions` | Habilita el relay |
 | `disable_vrfy_command = no` | Deja `VRFY` activo → enumeración de usuarios |
 | Exim viejo (`< 4.92`) | Familia de RCE en el parser (CVE-2019-10149 y otros) — fuera del alcance de esta matriz |
-
 
 ## Errores frecuentes
 

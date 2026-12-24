@@ -11,8 +11,7 @@ tags:
 
 # CRLF inyección - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Cómo hacer que el `\r\n` pase el filtro y dónde ubicarlo. Los payloads de impacto están en [[CRLF impacto - matriz de referencia]]; el criterio, en [[MOC - CRLF injection]].
+Cómo hacer que el `\r\n` pase el filtro y dónde ubicarlo. Los payloads de impacto están en [[CRLF impacto - matriz de referencia]]; el criterio, en [[MOC - CRLF injection]].
 
 ## 0. El átomo y sus codificaciones
 

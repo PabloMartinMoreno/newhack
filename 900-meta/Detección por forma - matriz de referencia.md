@@ -9,9 +9,7 @@ tags:
 
 # Detección por forma - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> `forma:` es el campo propio del vault. Acá está la traducción de cada valor a una consulta concreta. El concepto está en [[La detección vive en el agregado, no en el evento]]; la sintaxis suelta, en [[KQL - matriz de referencia]] y [[Sigma - matriz de referencia]].
-> El criterio y la decisión, en [[MOC - Fundamentos de detección]]. Ver también: [[Esquema de frontmatter]].
+`forma:` es el campo propio del vault. El concepto está en [[La detección vive en el agregado, no en el evento]]; la sintaxis suelta, en [[KQL - matriz de referencia]] y [[Sigma - matriz de referencia]]. Ver también: [[Esquema de frontmatter]].
 
 ## 0. Las cuatro, de un vistazo
 

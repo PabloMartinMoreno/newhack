@@ -11,9 +11,7 @@ tags:
 
 # Email header impacto - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Qué inyectar una vez que el `\r\n` pasa al correo. Cómo hacerlo pasar está en [[Email header inyección - matriz de referencia]]; el criterio, en las dos notas de `600-tradecraft/`.
-> El criterio y la decisión, en [[MOC - Email header injection]]. Ver también: [[Autenticación - abuso de recuperación de contraseña]] · [[CRLF impacto - matriz de referencia]].
+Qué inyectar una vez que el `\r\n` pasa al correo. Cómo hacerlo pasar está en [[Email header inyección - matriz de referencia]]; el criterio, en las dos notas de `600-tradecraft/`. Ver también: [[Autenticación - abuso de recuperación de contraseña]] · [[CRLF impacto - matriz de referencia]].
 
 Todos los payloads llevan el `\r\n` como `%0d%0a`; ajustar la codificación según [[Email header inyección - matriz de referencia]] § 4.
 

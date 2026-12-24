@@ -11,8 +11,7 @@ tags:
 
 # MSSQL - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> **Puertos: 1433/tcp** (SQL Server) y **1434/udp** (SQL Browser, resuelve instancias con nombre). Ataque del **servicio** Microsoft SQL Server: conectar, enumerar, `xp_cmdshell` a RCE, impersonar, saltar por linked servers y capturar/relayear NetNTLM. Inyección SQL web: [[MOC - SQL injection]]. Muy ligado a AD por la autenticación Windows. Criterio de recon en [[MOC - Reconocimiento de red]].
+**Puertos: 1433/tcp** (SQL Server) y **1434/udp** (SQL Browser, resuelve instancias con nombre). Ataque del **servicio** Microsoft SQL Server: conectar, enumerar, `xp_cmdshell` a RCE, impersonar, saltar por linked servers y capturar/relayear NetNTLM. Inyección SQL web: [[MOC - SQL injection]]. Muy ligado a AD por la autenticación Windows. Criterio de recon en [[MOC - Reconocimiento de red]].
 
 `HOST`, `u`, `p`, `DOM` son marcadores. La herramienta de cabecera es `impacket-mssqlclient`.
 
@@ -52,7 +51,6 @@ Credenciales por defecto que valen probar: `sa:(vacía)`, `sa:sa`, `sa:Password1
 | Linked servers | `SELECT srvname FROM master..sysservers;` |
 | Quién puedo impersonar | `SELECT b.name FROM sys.server_permissions a JOIN sys.server_principals b ON a.grantor_principal_id=b.principal_id WHERE a.permission_name='IMPERSONATE';` |
 
-
 ## RCE por `xp_cmdshell`
 La vía directa a comandos del SO. Requiere sysadmin (o impersonarlo).
 
@@ -90,7 +88,6 @@ El hash capturado se crackea, o se reenvía con [[Relay de NTLM]] si el destino 
 |---|---|
 | Leer un archivo | `SELECT * FROM OPENROWSET(BULK N'C:\Windows\win.ini', SINGLE_CLOB) AS x;` |
 | Listar un directorio | `EXEC master..xp_dirtree 'C:\', 1, 1;` |
-
 
 ## Errores frecuentes
 

@@ -10,8 +10,7 @@ tags:
 
 # SNMP - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> **Puertos: 161/udp** (consultas) y **162/udp** (traps). En v1/v2c la autenticación es solo una **community string en texto plano**; v3 agrega usuario y cifrado. SNMP es **UDP** → nmap necesita `-sU`. Criterio de recon en [[MOC - Reconocimiento de red]].
+**Puertos: 161/udp** (consultas) y **162/udp** (traps). En v1/v2c la autenticación es solo una **community string en texto plano**; v3 agrega usuario y cifrado. SNMP es **UDP** → nmap necesita `-sU`. Criterio de recon en [[MOC - Reconocimiento de red]].
 
 `HOST` es el objetivo; `COMM` la community string (por defecto `public` = lectura, `private` = escritura).
 
@@ -71,7 +70,6 @@ Poco común, pero con RW se puede llegar a cambiar rutas, tablas o —según el 
 | `/etc/snmp/snmpd.conf` | Config del demonio: communities, ACL, vistas, `extend` |
 | `/var/lib/snmp/` | Datos persistentes del agente |
 
-
 ### Configuraciones peligrosas
 
 | Config | Por qué importa |
@@ -80,7 +78,6 @@ Poco común, pero con RW se puede llegar a cambiar rutas, tablas o —según el 
 | `rwcommunity <algo>` | Escritura remota → cambios de config, potencial RCE por `extend` |
 | `com2sec ... default ...` | Acepta desde cualquier IP en vez de una red concreta |
 | `extend`/`exec` en el `.conf` | Ejecuta comandos del SO; con RW o community adivinable, es RCE |
-
 
 ## Errores frecuentes
 

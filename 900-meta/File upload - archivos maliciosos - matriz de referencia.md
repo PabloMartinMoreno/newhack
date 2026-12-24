@@ -10,8 +10,7 @@ tags:
 
 # File upload - archivos maliciosos - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Contenido de los archivos que se suben para XSS almacenado (SVG servido) o XXE (XML parseado). Criterio en [[File upload - SVG y XSS almacenado]] y [[File upload - XXE por archivo]]; decisión en [[MOC - File upload]]. Labs resueltos en [[@portswigger-file-upload-labs]] y [[@portswigger-xxe-labs]]. Los payloads son XML multilínea: van en bloque, no en tabla.
+Contenido de los archivos que se suben para XSS almacenado (SVG servido) o XXE (XML parseado). Labs resueltos en [[@portswigger-file-upload-labs]] y [[@portswigger-xxe-labs]]. Los payloads son XML multilínea: van en bloque, no en tabla.
 
 ## Cuál elijo
 

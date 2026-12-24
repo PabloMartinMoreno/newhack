@@ -11,9 +11,7 @@ tags:
 
 # Búsqueda de credenciales en Linux - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Lo primero tras conseguir shell: barrer el host por secretos reusables que escalen o permitan pivotar. Es parte del privesc local — el resto (SUID, sudo, cron como vector, capabilities, kernel) en [[Enumeración de privesc Linux - matriz de referencia]]. Lo que salga **crackeable** (hashes, `key4.db`, KeePass) va a [[Cracking offline - matriz de referencia]].
-> El criterio de fase, en [[MOC - Post-explotación]]. Cuatro fuentes: **archivos, historial/logs, memoria, keyrings**.
+Lo primero tras conseguir shell: barrer el host por secretos reusables que escalen o permitan pivotar. Es parte del privesc local — el resto (SUID, sudo, cron como vector, capabilities, kernel) en [[Enumeración de privesc Linux - matriz de referencia]]. Lo que salga **crackeable** (hashes, `key4.db`, KeePass) va a [[Cracking offline - matriz de referencia]]. Cuatro fuentes: **archivos, historial/logs, memoria, keyrings**.
 
 Comandos genéricos, sin datos de objetivo. `2>/dev/null` en todo lo que recorre `/`. Pipes escapadas `\|` en las tablas; al copiar son `|`. El principio: en Linux **todo es un archivo**, así que casi todo el loot se encuentra con `find` + `grep` bien dirigidos.
 

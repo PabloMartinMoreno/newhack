@@ -12,8 +12,7 @@ tags:
 
 # Cracking offline - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Romper un hash o ticket **capturado**, sin tocar el objetivo. El criterio online vs offline y de dónde sale cada hash, en [[MOC - Ataques de contraseña]]. Herramientas: [[hashcat]] (GPU, lo rápido) y [[john]] (CPU, formatos raros y los `*2john`).
+Romper un hash o ticket **capturado**, sin tocar el objetivo. Herramientas: [[hashcat]] (GPU, lo rápido) y [[john]] (CPU, formatos raros y los `*2john`).
 
 Tres pasos: **identificar** el hash → **elegir el ataque** (wordlist / regla / máscara) → correr. `hash.txt` = el/los hash; `rockyou.txt`/`lista.txt` = wordlist. Sin datos de objetivo real.
 
@@ -53,7 +52,6 @@ El prefijo delata: `$6$`=sha512crypt, `$5$`=sha256crypt, `$1$`=md5crypt, `$2b$`=
 Qué **son** estos hashes y por qué se rompen offline: net-NTLM vs NT hash en [[NTLM - desafío y respuesta]]; los tickets de roast (`13100`/`18200`), en [[Kerberos - el flujo de tickets]]; passwd/shadow y sus prefijos, en [[Linux - almacenamiento de credenciales]]. De **dónde salen**, en [[MOC - Ataques de contraseña]].
 
 **yescrypt** (`$y$`), el default de Debian/Ubuntu modernos, **no tiene modo de hashcat** estable: se rompe con [[john]] (formato `crypt`). Mismo caso para `$sha1$` y `$7$`.
-
 
 ## 3. Ataques de hashcat (`-a`)
 `-a` es el **modo de ataque**: de dónde saca hashcat las contraseñas candidatas que prueba. Es ortogonal a `-m` (que dice el tipo de hash) — `-m` *qué* rompés, `-a` *cómo* generás los intentos. La lista es un conjunto fijo; la máscara los construye por patrón; el híbrido combina ambos.
@@ -101,7 +99,6 @@ Después `john unshadowed.hashes` o `hashcat -m 1800 -a 0 unshadowed.hashes rock
 | Potfile (cache de crackeados) | `~/.local/share/hashcat/hashcat.potfile` | `~/.john/john.pot` |
 | Rendimiento | `-O` (optimizado) · `-w 3` (workload) · `-b` (benchmark) | hilos con `--fork=N` |
 | Estado en vivo | tecla `s` | tecla cualquiera |
-
 
 ## Errores / notas
 

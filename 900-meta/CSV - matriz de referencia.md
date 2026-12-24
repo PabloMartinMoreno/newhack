@@ -11,9 +11,7 @@ tags:
 
 # CSV - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Los caracteres disparadores y las fórmulas por aplicación. El criterio está en las dos notas de `600-tradecraft/`; el modelo, en [[MOC - CSV injection]].
-> Ver también: [[Command injection evasión - matriz de referencia]].
+Los caracteres disparadores y las fórmulas por aplicación. Ver también: [[Command injection evasión - matriz de referencia]].
 
 Dominio compacto: una matriz cubre disparadores, exfiltración, ejecución y mitigación.
 

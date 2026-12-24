@@ -12,9 +12,7 @@ tags:
 
 # AD enumeración - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Qué se pregunta al directorio y con qué. El criterio —cuándo conviene enumerar y qué pierde el que se saltea este paso— está en [[Enumeración LDAP del directorio]]. Las herramientas SMB (nxc/smbclient/smbmap/rpcclient) por tarea, en [[SMB - matriz de referencia]].
-> El criterio y la decisión, en [[MOC - Active Directory]]. Ver también: [[AD roasting - matriz de referencia]] · [[Autenticación - matriz de referencia]].
+Qué se pregunta al directorio y con qué. Las herramientas SMB (nxc/smbclient/smbmap/rpcclient) por tarea, en [[SMB - matriz de referencia]]. Ver también: [[AD roasting - matriz de referencia]] · [[Autenticación - matriz de referencia]].
 
 ## 0. Qué tengo
 

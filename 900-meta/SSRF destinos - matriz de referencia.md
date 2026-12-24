@@ -11,8 +11,7 @@ tags:
 
 # SSRF destinos - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> A dónde apuntar, en orden de retorno decreciente. El criterio está en [[MOC - SSRF]]; las formas de escribir estas direcciones cuando hay filtro, en [[SSRF evasión - matriz de referencia]].
+A dónde apuntar, en orden de retorno decreciente.
 
 ## 1. Metadatos de instancia — probar siempre primero
 

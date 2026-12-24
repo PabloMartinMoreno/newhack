@@ -11,9 +11,7 @@ tags:
 
 # LDAP extracción ciega - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Cómo sacar atributos carácter por carácter con el comodín cuando no se reflejan. La sintaxis y los payloads de bypass están en [[LDAP filtro - matriz de referencia]]; el criterio, en [[LDAP - extracción ciega]].
-> El criterio y la decisión, en [[MOC - LDAP injection]].
+Cómo sacar atributos carácter por carácter con el comodín cuando no se reflejan. La sintaxis y los payloads de bypass están en [[LDAP filtro - matriz de referencia]]; el criterio, en [[LDAP - extracción ciega]].
 
 Estructura paralela a [[NoSQL extracción ciega - matriz de referencia]] y [[SQLi ciego - matriz de referencia]]: lo único que cambia entre las inyecciones hermanas es la sintaxis del oráculo. Acá el oráculo es el comodín `*`.
 

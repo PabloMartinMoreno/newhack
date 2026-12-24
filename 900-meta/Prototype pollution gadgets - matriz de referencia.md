@@ -10,9 +10,7 @@ tags:
 
 # Prototype pollution gadgets - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Qué propiedad contaminar para conseguir algo, una vez confirmada la contaminación en [[Prototype pollution - matriz de identificación]]. El criterio está en [[MOC - Prototype pollution]].
-> Ver también: [[Deserialización gadgets - matriz de referencia]].
+Qué propiedad contaminar para conseguir algo, una vez confirmada la contaminación en [[Prototype pollution - matriz de identificación]]. Ver también: [[Deserialización gadgets - matriz de referencia]].
 
 Un gadget es un lugar del código que **lee una propiedad que normalmente no existe** y hace algo con ella. Contaminar sin gadget no es un hallazgo explotable, y encontrar el gadget es la mitad cara del dominio.
 

@@ -10,8 +10,7 @@ tags:
 
 # JWT - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Ordenada por **coste de descarte**: las primeras tres pruebas son una petición cada una y cubren la mayor parte de lo explotable. El criterio está en [[Sesión - falsificación de JWT]].
+Ordenada por **coste de descarte**: las primeras tres pruebas son una petición cada una y cubren la mayor parte de lo explotable.
 
 ## 0. Leer el token — gratis
 

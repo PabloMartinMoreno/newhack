@@ -10,8 +10,7 @@ tags:
 
 # DNS - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> **Puertos: 53/udp** (consultas) y **53/tcp** (respuestas grandes y **transferencia de zona**). Recon y enumeración de DNS. La teoría —cómo resuelve— en [[DNS - resolución recursiva]]; DNS como canal de exfil, en [[Exfiltración por canal encubierto]]. Criterio de recon en [[MOC - Reconocimiento de red]].
+**Puertos: 53/udp** (consultas) y **53/tcp** (respuestas grandes y **transferencia de zona**). Recon y enumeración de DNS. La teoría —cómo resuelve— en [[DNS - resolución recursiva]]; DNS como canal de exfil, en [[Exfiltración por canal encubierto]]. Criterio de recon en [[MOC - Reconocimiento de red]].
 
 `dominio` y `NS` son marcadores (el dominio objetivo y su servidor de nombres).
 
@@ -46,7 +45,6 @@ Recon estándar de una, con `dnsrecon`: `dnsrecon -d dominio -n NS` recolecta re
 | `CNAME` | Alias — pista de subdominios y de takeover |
 | `SRV` | Servicios: en AD, `_ldap._tcp.dc._msdcs.dominio` ubica los DC |
 | `PTR` | Reverso IP→nombre |
-
 
 ## Transferencia de zona (AXFR)
 
@@ -90,7 +88,6 @@ done
 | Archivos de zona (`/var/lib/bind/`, `/etc/bind/db.*`) | Todos los registros de la zona — mapa interno |
 | `/etc/resolv.conf` | Qué resolutor usa el host — pista de la infra interna |
 | `/etc/hosts` | Resolución estática local, previa a DNS |
-
 
 ### Directivas peligrosas en `named.conf`
 

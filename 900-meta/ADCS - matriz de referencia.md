@@ -12,9 +12,7 @@ tags:
 
 # ADCS - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> El catálogo de configuraciones abusables de la CA de AD y el comando de cada una. El criterio está en [[ADCS - certificado con SAN arbitrario]] (ESC1), [[ADCS - plantilla abusable por propósito o ACL]] y [[ADCS - abuso de la configuración de la CA]]; el modelo, en [[MOC - Active Directory]].
-> Ver también: [[AD persistencia - matriz de referencia]].
+El catálogo de configuraciones abusables de la CA de AD y el comando de cada una. Ver también: [[AD persistencia - matriz de referencia]].
 
 ## 0. Encontrar todo — Certipy
 

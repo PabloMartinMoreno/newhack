@@ -12,8 +12,7 @@ tags:
 
 # Métodos HTTP escribibles - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Enumerar métodos HTTP y escribir un archivo directo cuando el server acepta `PUT`/WebDAV — sin formulario. Es un **vector de subida** ([[MOC - File upload]]) y parte de la enumeración de [[MOC - Reconocimiento web]]. El payload es [[Webshell]].
+Enumerar métodos HTTP y escribir un archivo directo cuando el server acepta `PUT`/WebDAV — sin formulario. Es un **vector de subida** ([[MOC - File upload]]) y parte de la enumeración de [[MOC - Reconocimiento web]]. El payload es [[Webshell]].
 
 Distinto del **verb tampering** de [[Control de acceso bypass - matriz de referencia]]: allá se cambia el verbo para **saltar un control** sobre un endpoint que ya existe; acá se **escribe un archivo nuevo** y se ejecuta.
 

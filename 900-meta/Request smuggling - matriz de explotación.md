@@ -10,9 +10,7 @@ tags:
 
 # Request smuggling - matriz de explotación
 
-> [!info] Referencia pura, no un zettel
-> Qué se hace con una desincronización confirmada. Confirmarla es el paso previo, en [[Request smuggling - matriz de sondeo]]; el criterio, en [[MOC - Request smuggling]].
-> Ver también: [[Control de acceso - matriz de pruebas]].
+Qué se hace con una desincronización confirmada. Confirmarla es el paso previo, en [[Request smuggling - matriz de sondeo]]; el criterio, en [[MOC - Request smuggling]]. Ver también: [[Control de acceso - matriz de pruebas]].
 
 Confirmada la desincronización, el sobrante controlado se antepone a la siguiente petición. Lo que se consigue depende de a qué se antepone y de qué se pide. En orden de impacto creciente.
 

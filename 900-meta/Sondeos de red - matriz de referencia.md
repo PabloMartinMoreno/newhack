@@ -11,8 +11,7 @@ tags:
 
 # Sondeos de red - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Qué manda cada sondeo y qué significa cada respuesta, sin herramienta de por medio. El criterio —cuál elegir— está en [[MOC - Reconocimiento de red]]; el porqué protocolar, en [[TCP - respuestas a segmentos inesperados]]; los flags, en [[Nmap - matriz de referencia]].
+Qué manda cada sondeo y qué significa cada respuesta, sin herramienta de por medio.
 
 ## 1. Los sondeos no comparan entre sí
 

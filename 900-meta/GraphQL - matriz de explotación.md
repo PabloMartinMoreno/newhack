@@ -11,9 +11,7 @@ tags:
 
 # GraphQL - matriz de explotación
 
-> [!info] Referencia pura, no un zettel
-> Qué construir una vez que se tiene el esquema. Sacarlo es el paso previo, en [[GraphQL - matriz de reconocimiento]]; el criterio, en las cuatro notas de `600-tradecraft/`.
-> El criterio y la decisión, en [[MOC - GraphQL]]. Ver también: [[SQLi contextos - matriz de referencia]].
+Qué construir una vez que se tiene el esquema. Sacarlo es el paso previo, en [[GraphQL - matriz de reconocimiento]]; el criterio, en las cuatro notas de `600-tradecraft/`. Ver también: [[SQLi contextos - matriz de referencia]].
 
 ## 1. Autorización — pedir lo que no se ofrece
 

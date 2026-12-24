@@ -11,8 +11,7 @@ tags:
 
 # WebSocket - matriz de reconocimiento
 
-> [!info] Referencia pura, no un zettel
-> Detectar el WebSocket, probar la validación de origen, y armar la prueba de CSWSH. La manipulación del canal está en [[WebSocket - matriz de manipulación]]; el criterio, en [[MOC - WebSocket]].
+Detectar el WebSocket, probar la validación de origen, y armar la prueba de CSWSH. La manipulación del canal está en [[WebSocket - matriz de manipulación]]; el criterio, en [[MOC - WebSocket]].
 
 ## 1. Detectar que hay WebSocket
 

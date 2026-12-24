@@ -11,9 +11,7 @@ tags:
 
 # JavaScript deobfuscation - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Volver legible el JS minificado/ofuscado para **extraer lo que esconde**: endpoints de API, claves, parámetros, feature flags, y los sinks del lado cliente. Técnica de recon web; el criterio de fase, en [[MOC - Reconocimiento web]]. **No es** ingeniería reversa de binarios (Ghidra/IDA) — eso está fuera del alcance del vault; acá es análisis de código cliente que ya descargaste.
-> Encaja después de [[Crawling web - matriz de referencia]] (que **encuentra** los `.js`) y alimenta su § Extraer de JavaScript y a [[XSS - DOM-based]] (sources/sinks del DOM).
+Volver legible el JS minificado/ofuscado para **extraer lo que esconde**: endpoints de API, claves, parámetros, feature flags, y los sinks del lado cliente. Técnica de recon web; el criterio de fase, en [[MOC - Reconocimiento web]]. **No es** ingeniería reversa de binarios (Ghidra/IDA) — eso está fuera del alcance del vault; acá es análisis de código cliente que ya descargaste. Encaja después de [[Crawling web - matriz de referencia]] (que **encuentra** los `.js`) y alimenta su § Extraer de JavaScript y a [[XSS - DOM-based]] (sources/sinks del DOM).
 
 `HOST` es el objetivo de ejemplo. El análisis es **offline** sobre el JS ya bajado: cero ruido al objetivo.
 

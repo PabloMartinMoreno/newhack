@@ -9,9 +9,7 @@ tags:
 
 # XSS bypass de CSP - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> El criterio —cómo leer la política y decidir si tiene hueco— está en [[XSS - CSP]]. Acá los gadgets por tipo de debilidad.
-> El criterio y la decisión, en [[MOC - Cross-site scripting]]. Ver también: [[XSS impacto - matriz de referencia]].
+Ver también: [[XSS impacto - matriz de referencia]].
 
 ## 0. Leer la política primero
 

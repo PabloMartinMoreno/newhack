@@ -9,9 +9,7 @@ tags:
 
 # Dialectos SQL - matriz de referencia
 
-> [!info] Esto es referencia pura, no un zettel
-> Se consulta, no se lee. No responde "cuándo elijo esto en vez de la alternativa" — por eso vive en `900-meta/` y no en `600-tradecraft/`. La decisión vive en [[MOC - SQL injection]]; la sintaxis vive acá.
-> Ver también: [[CWE-89 - SQL Injection]].
+Se consulta, no se lee. Ver también: [[CWE-89 - SQL Injection]].
 
 ## Concatenación y comentarios
 

@@ -10,10 +10,9 @@ tags:
 
 # Argument injection - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Qué flag pedirle a cada binario cuando se controla un argumento pero no se puede romper el comando. El criterio vive en [[Argument injection - abuso de flags]]; la definición, en [[CWE-88 - Argument Injection]].
->
-> Corpus externo de referencia: [GTFOArgs](https://gtfoargs.github.io/). Acá van solo los casos que aparecen detrás de aplicaciones web.
+Qué flag pedirle a cada binario cuando se controla un argumento pero no se puede romper el comando.
+
+Corpus externo de referencia: [GTFOArgs](https://gtfoargs.github.io/).
 
 ## 0. Detectar qué binario hay detrás
 

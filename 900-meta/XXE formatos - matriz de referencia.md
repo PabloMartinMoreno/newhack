@@ -10,8 +10,7 @@ tags:
 
 # XXE formatos - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Catálogo de dónde hay un parser de XML esperando. El criterio de qué canal usar está en [[MOC - XXE]]. Matriz de reconocimiento: se recorre buscando, no se lee de corrido.
+Catálogo de dónde hay un parser de XML esperando. Matriz de reconocimiento: se recorre buscando, no se lee de corrido.
 
 ## 1. XML explícito
 

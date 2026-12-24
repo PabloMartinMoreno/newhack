@@ -10,8 +10,7 @@ tags:
 
 # Autenticación - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Tres secciones, una por fase del ciclo de vida. El criterio está en [[MOC - Autenticación]]; el bypass del segundo factor tiene matriz propia en [[MFA bypass - matriz de referencia]].
+Tres secciones, una por fase del ciclo de vida.
 
 ## Enumeración
 

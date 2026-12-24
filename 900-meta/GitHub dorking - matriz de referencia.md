@@ -11,8 +11,7 @@ tags:
 
 # GitHub dorking - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Buscar en repos públicos lo que un dev filtró: claves, credenciales, URLs internas, config. Recon pasivo/OSINT; el criterio de fase, en [[MOC - Reconocimiento web]] § recon pasivo. Hermana de [[Google dorking - matriz de referencia]] — la diferencia es el **corpus**: Google indexa lo servido por el sitio; GitHub trae **código fuente e historial de commits**, donde viven los secretos.
+Buscar en repos públicos lo que un dev filtró: claves, credenciales, URLs internas, config. Recon pasivo/OSINT; el criterio de fase, en [[MOC - Reconocimiento web]] § recon pasivo. Hermana de [[Google dorking - matriz de referencia]] — la diferencia es el **corpus**: Google indexa lo servido por el sitio; GitHub trae **código fuente e historial de commits**, donde viven los secretos.
 
 `objetivo` = nombre de la org; `objetivo.com` = su dominio. Sin datos de objetivo real — regla del vault. La búsqueda de código pide estar logueado (o token para la API).
 

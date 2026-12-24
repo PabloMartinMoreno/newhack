@@ -11,9 +11,7 @@ tags:
 
 # NoSQL extracción ciega - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Cómo sacar datos carácter por carácter cuando no se reflejan. Los operadores base están en [[NoSQL operadores - matriz de referencia]]; el criterio, en [[NoSQL - extracción ciega]] y [[NoSQL - inyección de JavaScript]].
-> El criterio y la decisión, en [[MOC - NoSQL injection]].
+Cómo sacar datos carácter por carácter cuando no se reflejan. Los operadores base están en [[NoSQL operadores - matriz de referencia]]; el criterio, en [[NoSQL - extracción ciega]] y [[NoSQL - inyección de JavaScript]].
 
 Estructura paralela a [[SQLi ciego - matriz de referencia]]: lo único que cambia entre canales es el oráculo. Todo lo demás es la misma búsqueda.
 

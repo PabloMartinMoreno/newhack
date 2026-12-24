@@ -11,8 +11,7 @@ tags:
 
 # Web cache entradas sin clave - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> El catálogo de entradas fuera de la clave, las discrepancias de normalización, y los sufijos de engaño. Cómo sondear está en [[Web cache - matriz de sondeo]]; el criterio, en [[MOC - Web cache]].
+El catálogo de entradas fuera de la clave, las discrepancias de normalización, y los sufijos de engaño. Cómo sondear está en [[Web cache - matriz de sondeo]]; el criterio, en [[MOC - Web cache]].
 
 ## 1. Cabeceras sin clave que suelen reflejarse
 

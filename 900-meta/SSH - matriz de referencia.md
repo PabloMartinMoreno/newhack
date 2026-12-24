@@ -10,8 +10,7 @@ tags:
 
 # SSH - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> **Puerto: 22/tcp**. Acceso remoto por excelencia — y, cuando ya entraste, la mejor vía de **pivoting** (túneles). Criterio de recon en [[MOC - Reconocimiento de red]]. El pivoting como dominio propio queda pendiente; acá van los flags de SSH.
+**Puerto: 22/tcp**. Acceso remoto por excelencia — y, cuando ya entraste, la mejor vía de **pivoting** (túneles). Criterio de recon en [[MOC - Reconocimiento de red]]. El pivoting como dominio propio queda pendiente; acá van los flags de SSH.
 
 `HOST`, `u`, `p` son marcadores.
 
@@ -32,7 +31,6 @@ OpenSSH viejo (CVE-2018-15473) filtra usuarios válidos por diferencia de tiempo
 | Comando | Qué da |
 |---|---|
 | `msf> use auxiliary/scanner/ssh/ssh_enumusers` | Usuarios válidos por timing |
-
 
 ## Fuerza bruta
 
@@ -64,7 +62,6 @@ Los flags de reenvío de SSH — el pivoting real vive en su propio dominio (pen
 | Dinámico (`-D`) | `ssh -D 1080 u@HOST` | SOCKS por el HOST (+ `proxychains`) |
 | Jump (`-J`) | `ssh -J u@PIVOTE u@DESTINO` | Salto a través de un host intermedio |
 
-
 ## Configuración (con acceso al host)
 
 | Archivo | Qué tiene |
@@ -74,7 +71,6 @@ Los flags de reenvío de SSH — el pivoting real vive en su propio dominio (pen
 | `~/.ssh/id_rsa` · `id_ed25519` | Claves privadas del usuario — loot y movimiento lateral |
 | `~/.ssh/known_hosts` | A qué hosts se conectó — mapa de objetivos siguientes |
 
-
 ### Configuraciones peligrosas en `sshd_config`
 
 | Directiva | Por qué importa |
@@ -83,7 +79,6 @@ Los flags de reenvío de SSH — el pivoting real vive en su propio dominio (pen
 | `PasswordAuthentication yes` | Habilita la fuerza bruta de contraseñas |
 | `PermitEmptyPasswords yes` | Cuentas sin contraseña entran |
 | `AllowTcpForwarding yes` | Habilita el pivoting por túnel |
-
 
 ## Errores frecuentes
 

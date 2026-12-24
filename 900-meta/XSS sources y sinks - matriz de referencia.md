@@ -10,9 +10,7 @@ tags:
 
 # XSS sources y sinks - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> El mapa de [[XSS - DOM-based]]: qué **source** controla el atacante y qué **sink** ejecuta. La explotación es encontrar un flujo `source → sink` sin sanitización en el medio.
-> El criterio y la decisión, en [[MOC - Cross-site scripting]]. Ver también: [[XSS contextos - matriz de referencia]].
+El mapa de [[XSS - DOM-based]]: qué **source** controla el atacante y qué **sink** ejecuta. La explotación es encontrar un flujo `source → sink` sin sanitización en el medio. Ver también: [[XSS contextos - matriz de referencia]].
 
 ## Sources — lo que controla el atacante
 

@@ -11,9 +11,7 @@ tags:
 
 # NoSQL operadores - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Los operadores y cómo se inyectan según el contexto de entrada. La extracción ciega está en [[NoSQL extracción ciega - matriz de referencia]]; el criterio, en [[MOC - NoSQL injection]].
-> Ver también: [[SQLi contextos - matriz de referencia]].
+Los operadores y cómo se inyectan según el contexto de entrada. La extracción ciega está en [[NoSQL extracción ciega - matriz de referencia]]; el criterio, en [[MOC - NoSQL injection]]. Ver también: [[SQLi contextos - matriz de referencia]].
 
 Los ejemplos son de MongoDB, el motor más común. Otros —Couch, Elasticsearch— cambian sintaxis, no idea.
 

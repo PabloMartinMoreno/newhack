@@ -12,9 +12,7 @@ tags:
 
 # AD roasting - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Las dos técnicas que piden material cifrado al KDC y lo rompen fuera de línea. El criterio está en [[Kerberoasting]] y [[AS-REP roasting]].
-> El criterio y la decisión, en [[MOC - Active Directory]]. Ver también: [[AD persistencia - matriz de referencia]].
+Las dos técnicas que piden material cifrado al KDC y lo rompen fuera de línea. Ver también: [[AD persistencia - matriz de referencia]].
 
 ## 0. Cuál de las dos
 

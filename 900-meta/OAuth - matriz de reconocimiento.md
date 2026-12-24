@@ -11,9 +11,7 @@ tags:
 
 # OAuth - matriz de reconocimiento
 
-> [!info] Referencia pura, no un zettel
-> Identificar el flujo y los parámetros antes de atacar nada. Los payloads están en [[OAuth redirect_uri - matriz de referencia]] y [[OAuth tokens - matriz de referencia]]; el criterio, en [[MOC - OAuth]].
-> Ver también: [[JWT - matriz de referencia]].
+Identificar el flujo y los parámetros antes de atacar nada. Los payloads están en [[OAuth redirect_uri - matriz de referencia]] y [[OAuth tokens - matriz de referencia]]; el criterio, en [[MOC - OAuth]]. Ver también: [[JWT - matriz de referencia]].
 
 ## 1. El documento de descubrimiento
 

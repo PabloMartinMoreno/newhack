@@ -11,9 +11,7 @@ tags:
 
 # CSRF bypass - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Qué probar contra cada defensa, en orden de coste. Los payloads están en [[CSRF entrega - matriz de referencia]]; el criterio, en las cuatro notas de `600-tradecraft/`.
-> El criterio y la decisión, en [[MOC - CSRF]]. Ver también: [[Control de acceso - matriz de pruebas]] · [[Sesión - matriz de referencia]].
+Qué probar contra cada defensa, en orden de coste. Los payloads están en [[CSRF entrega - matriz de referencia]]; el criterio, en las cuatro notas de `600-tradecraft/`. Ver también: [[Control de acceso - matriz de pruebas]] · [[Sesión - matriz de referencia]].
 
 ## 0. Identificar la defensa antes de atacarla
 

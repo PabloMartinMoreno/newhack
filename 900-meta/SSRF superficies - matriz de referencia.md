@@ -10,8 +10,7 @@ tags:
 
 # SSRF superficies - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Catálogo de dónde aparece la superficie. El criterio de qué hacer una vez encontrada está en [[MOC - SSRF]]. Esta matriz es de reconocimiento: se recorre buscando, no se lee de corrido.
+Catálogo de dónde aparece la superficie. Esta matriz es de reconocimiento: se recorre buscando, no se lee de corrido.
 
 ## 1. Parámetros con URL
 

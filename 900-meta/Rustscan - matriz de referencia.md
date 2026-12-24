@@ -10,10 +10,9 @@ tags:
 
 # Rustscan - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Sintaxis. Qué cubre la herramienta y cuándo estorba, en [[rustscan]]; el criterio de sondeo, en [[MOC - Reconocimiento de red]]; los flags de la segunda mitad, en [[Nmap - matriz de referencia]].
->
-> Los ejemplos usan `10.10.10.5` de laboratorio.
+Sintaxis. Qué cubre la herramienta y cuándo estorba, en [[rustscan]]; el criterio de sondeo, en [[MOC - Reconocimiento de red]]; los flags de la segunda mitad, en [[Nmap - matriz de referencia]].
+
+Los ejemplos usan `10.10.10.5` de laboratorio.
 
 ## 1. Cómo se usa
 

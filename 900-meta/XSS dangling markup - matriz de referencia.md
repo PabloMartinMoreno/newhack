@@ -9,9 +9,7 @@ tags:
 
 # XSS dangling markup - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Exfil por HTML injection sin JS. Criterio en [[XSS - dangling markup injection]]. `atacante.com` es tu recolector.
-> El criterio y la decisión, en [[MOC - Cross-site scripting]]. Ver también: [[XSS - CSP]].
+Exfil por HTML injection sin JS. `atacante.com` es tu recolector. Ver también: [[XSS - CSP]].
 
 ## Captura por atributo sin cerrar
 

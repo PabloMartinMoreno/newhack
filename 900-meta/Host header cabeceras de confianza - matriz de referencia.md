@@ -11,9 +11,7 @@ tags:
 
 # Host header cabeceras de confianza - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Las cabeceras que el cliente controla y las aplicaciones confían, y contra qué probarlas. Cómo inyectar el Host está en [[Host header inyección - matriz de referencia]]; el criterio, en [[Host header - bypass de acceso por confianza]].
-> El criterio y la decisión, en [[MOC - Host header]]. Ver también: [[Control de acceso - matriz de pruebas]].
+Las cabeceras que el cliente controla y las aplicaciones confían, y contra qué probarlas. Cómo inyectar el Host está en [[Host header inyección - matriz de referencia]]; el criterio, en [[Host header - bypass de acceso por confianza]]. Ver también: [[Control de acceso - matriz de pruebas]].
 
 ## 1. El catálogo de cabeceras de reenvío
 

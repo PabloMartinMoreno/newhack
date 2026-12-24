@@ -10,8 +10,7 @@ tags:
 
 # RDP - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> **Puerto: 3389/tcp**. Escritorio remoto de Windows. Cliente de cabecera: `xfreerdp`. Muy ligado a AD (autenticación Windows). Criterio de recon en [[MOC - Reconocimiento de red]].
+**Puerto: 3389/tcp**. Escritorio remoto de Windows. Cliente de cabecera: `xfreerdp`. Muy ligado a AD (autenticación Windows). Criterio de recon en [[MOC - Reconocimiento de red]].
 
 `HOST`, `u`, `p`, `DOM` son marcadores.
 

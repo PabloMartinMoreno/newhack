@@ -12,8 +12,7 @@ tags:
 
 # Oracle TNS - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> **Puerto: 1521/tcp** (TNS listener). Para conectar hace falta el **SID** (o service name) de la instancia — encontrarlo es el primer paso. La herramienta de cabecera es **`odat`** (Oracle Database Attacking Tool). Inyección SQL web: [[MOC - SQL injection]]. Criterio de recon en [[MOC - Reconocimiento de red]].
+**Puerto: 1521/tcp** (TNS listener). Para conectar hace falta el **SID** (o service name) de la instancia — encontrarlo es el primer paso. La herramienta de cabecera es **`odat`** (Oracle Database Attacking Tool). Inyección SQL web: [[MOC - SQL injection]]. Criterio de recon en [[MOC - Reconocimiento de red]].
 
 `HOST`, `SID`, `u`, `p` son marcadores.
 

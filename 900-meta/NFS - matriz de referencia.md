@@ -10,8 +10,7 @@ tags:
 
 # NFS - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> **Puertos: 2049/tcp** (NFS) y **111/tcp+udp** (rpcbind/portmapper, que anuncia dónde está `mountd`). NFS como canal de archivos y vía de escalada: [[MOC - Transferencia de archivos]]. El escaneo mira 111 y 2049.
+**Puertos: 2049/tcp** (NFS) y **111/tcp+udp** (rpcbind/portmapper, que anuncia dónde está `mountd`). NFS como canal de archivos y vía de escalada: [[MOC - Transferencia de archivos]]. El escaneo mira 111 y 2049.
 
 NFS comparte directorios (*exports*) por red. El control de acceso de NFSv3 es por **UID/GID del cliente** —el server confía en el número que le manda quien monta—, y ahí nace casi todo el ataque.
 
@@ -24,7 +23,6 @@ NFS comparte directorios (*exports*) por red. El control de acceso de NFSv3 es p
 | `showmount -a HOST` | Qué cliente tiene montado qué |
 | `showmount -d HOST` | Directorios actualmente montados |
 | `sudo nmap --script nfs* -sV -p111,2049 HOST` | Todos los scripts NFS de una: exports, listado y espacio (`nfs-showmount`, `nfs-ls`, `nfs-statfs`) |
-
 
 ## Montar
 
@@ -70,7 +68,6 @@ El archivo de exports y sus opciones peligrosas.
 | `/etc/exports` | La lista de exports: `/srv/share 10.0.0.0/24(rw,no_root_squash)` |
 | `/etc/exports.d/` | Exports adicionales por fragmento |
 | `/var/lib/nfs/etab` | Tabla efectiva de lo que se está exportando de verdad |
-
 
 ### Opciones peligrosas en `/etc/exports`
 

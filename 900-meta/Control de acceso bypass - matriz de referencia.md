@@ -10,8 +10,7 @@ tags:
 
 # Control de acceso bypass - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Qué probar cuando la ruta responde `403`, cuando el identificador no es predecible, o cuando falta descubrir la superficie. El método sistemático está en [[Control de acceso - matriz de pruebas]].
+Qué probar cuando la ruta responde `403`, cuando el identificador no es predecible, o cuando falta descubrir la superficie. El método sistemático está en [[Control de acceso - matriz de pruebas]].
 
 ## Verbos
 

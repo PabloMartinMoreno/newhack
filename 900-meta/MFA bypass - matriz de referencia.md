@@ -10,8 +10,7 @@ tags:
 
 # MFA bypass - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Qué probar contra un segundo factor, en orden de coste creciente. El criterio está en [[Autenticación - bypass de segundo factor]].
+Qué probar contra un segundo factor, en orden de coste creciente.
 
 ## 0. Buscar el camino sin MFA — antes que nada
 

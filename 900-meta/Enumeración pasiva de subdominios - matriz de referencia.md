@@ -10,8 +10,7 @@ tags:
 
 # Enumeración pasiva de subdominios - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> **Pasiva = no se toca la infra del objetivo**: todo sale de fuentes de terceros (OSINT). Sin ruido, ideal para recon externo y bug bounty. El brute **activo** (que sí consulta al DNS del objetivo) vive en [[DNS - matriz de referencia]]. El brute con fuzzers (ffuf/gobuster) de subdominios y vhosts está en [[Fuzzing de subdominios y vhosts - matriz de referencia]]. Criterio de recon en [[MOC - Reconocimiento de red]].
+**Pasiva = no se toca la infra del objetivo**: todo sale de fuentes de terceros (OSINT). Sin ruido, ideal para recon externo y bug bounty. El brute **activo** (que sí consulta al DNS del objetivo) vive en [[DNS - matriz de referencia]]. El brute con fuzzers (ffuf/gobuster) de subdominios y vhosts está en [[Fuzzing de subdominios y vhosts - matriz de referencia]]. Criterio de recon en [[MOC - Reconocimiento de red]].
 
 `dominio` es el objetivo (ej. `ejemplo.com`).
 
@@ -62,7 +61,6 @@ El recon de la **organización y las IPs** (whois, netblocks, `shodan host`, buc
 |---|---|
 | Google | `site:*.dominio -www` |
 | GitHub | buscar `dominio` en código: subdominios en configs y variables |
-
 
 ## Consolidar y validar
 

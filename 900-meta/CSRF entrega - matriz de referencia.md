@@ -10,9 +10,7 @@ tags:
 
 # CSRF entrega - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> El HTML que dispara la petición. Qué defensa hay que romper primero está en [[MOC - CSRF]]; los bypass, en [[CSRF bypass - matriz de referencia]].
-> Ver también: [[CWE-352 - Cross-Site Request Forgery]] · [[Sesión - matriz de referencia]].
+El HTML que dispara la petición. Qué defensa hay que romper primero está en [[MOC - CSRF]]; los bypass, en [[CSRF bypass - matriz de referencia]]. Ver también: [[CWE-352 - Cross-Site Request Forgery]] · [[Sesión - matriz de referencia]].
 
 ## 0. Qué se puede mandar sin permiso del servidor
 

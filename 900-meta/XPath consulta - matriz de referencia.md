@@ -11,9 +11,7 @@ tags:
 
 # XPath consulta - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> La sintaxis de XPath y los payloads de manipulación. La extracción ciega está en [[XPath extracción ciega - matriz de referencia]]; el criterio, en [[MOC - XPath injection]].
-> Ver también: [[SQLi contextos - matriz de referencia]] · [[XPath - manipulación de la consulta]].
+La sintaxis de XPath y los payloads de manipulación. La extracción ciega está en [[XPath extracción ciega - matriz de referencia]]; el criterio, en [[MOC - XPath injection]]. Ver también: [[SQLi contextos - matriz de referencia]] · [[XPath - manipulación de la consulta]].
 
 ## 0. La sintaxis, en una tabla
 

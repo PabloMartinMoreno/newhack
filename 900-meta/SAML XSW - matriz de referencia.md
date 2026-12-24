@@ -10,9 +10,7 @@ tags:
 
 # SAML XSW - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Los ocho patrones de envoltura de firma XML, en orden de prueba. El criterio está en [[SAML - envoltura de firma XML]]; decodificar la aserción, en [[SAML - matriz de identificación]].
-> El criterio y la decisión, en [[MOC - SAML]].
+Los ocho patrones de envoltura de firma XML, en orden de prueba.
 
 La envoltura funciona cuando **el verificador y el lector miran elementos distintos**. Cada patrón coloca la aserción firmada donde el verificador la encuentra y una aserción falsa donde el lector busca los datos. Cuál funciona depende de cómo la biblioteca resuelve la referencia de la firma, y por eso se prueban en orden.
 

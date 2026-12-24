@@ -11,9 +11,7 @@ tags:
 
 # SMB - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> **Puertos: 445/tcp** (SMB directo sobre TCP) y **139/tcp** (SMB sobre NetBIOS, heredado). El escaneo mira los dos.
-> Las cuatro herramientas —`nxc smb` (NetExec), `smbclient`, `smbmap`, `rpcclient`— comparadas en grid por tarea. El criterio vive en [[SMB]] y [[MOC - AD enumeración]]; la teoría, en [[SMB - dialectos y firma]] y [[SMB - sesión nula e IPC$]]. Ejecución remota (psexec/smbexec): [[AD movimiento lateral - matriz de referencia]].
+**Puertos: 445/tcp** (SMB directo sobre TCP) y **139/tcp** (SMB sobre NetBIOS, heredado). El escaneo mira los dos. Las cuatro herramientas —`nxc smb` (NetExec), `smbclient`, `smbmap`, `rpcclient`— comparadas en grid por tarea. Ejecución remota (psexec/smbexec): [[AD movimiento lateral - matriz de referencia]].
 
 > [!warning] Cuadros anchos a propósito
 > Los grid de esta nota superan el ancho de la ventana. Es la comparación lado a lado pedida; scrolleá horizontal o apagá el ajuste con `<leader>uw`.
@@ -28,7 +26,6 @@ tags:
 | Usuario/contraseña | `nxc smb HOST -u u -p p` | `smbclient //HOST/share -U 'DOM\u%p'` | `smbmap -H HOST -u u -p p -d DOM` | `rpcclient -U 'DOM\u%p' HOST` |
 | Pass-the-hash | `nxc smb HOST -u u -H LM:NT` | `smbclient //HOST/share -U u --pw-nt-hash NT` | `smbmap -H HOST -u u -p 'LM:NT'` | `rpcclient -U u --pw-nt-hash NT HOST` |
 | Kerberos | `nxc smb HOST -u u -k` | `smbclient //HOST/share -k` | `smbmap -H HOST -k` | `rpcclient -k HOST` |
-
 
 ## Comprobar host, firma y dialecto
 
@@ -80,7 +77,6 @@ Terreno de `nxc` (requiere admin para exec). Para psexec/smbexec/wmiexec: [[AD m
 | Password spraying | `nxc smb HOST -u usuarios.txt -p 'Verano2026!' --continue-on-success` |
 | Pares usuario:pass 1 a 1 | `nxc smb HOST -u usuarios.txt -p pass.txt --no-bruteforce` |
 
-
 ## rpcclient — consultas puntuales de RPC
 
 Dentro de una sesión (`rpcclient -U u%p HOST`), o con `-c 'comando'`:
@@ -97,7 +93,6 @@ Dentro de una sesión (`rpcclient -U u%p HOST`), o con `-c 'comando'`:
 | `netshareenumall` | Shares, incluidos los ocultos |
 | `netsharegetinfo <share>` | Permisos y detalle de un share puntual |
 | `enumprivs` | Privilegios definidos |
-
 
 ## Archivos y configuración (con acceso al host)
 

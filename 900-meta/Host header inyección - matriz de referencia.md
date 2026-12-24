@@ -11,8 +11,7 @@ tags:
 
 # Host header inyección - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Cómo hacer que la aplicación acepte un `Host` malicioso. Las cabeceras de confianza y sus objetivos están en [[Host header cabeceras de confianza - matriz de referencia]]; el criterio, en [[MOC - Host header]].
+Cómo hacer que la aplicación acepte un `Host` malicioso. Las cabeceras de confianza y sus objetivos están en [[Host header cabeceras de confianza - matriz de referencia]]; el criterio, en [[MOC - Host header]].
 
 ## 0. Confirmar que el Host influye
 

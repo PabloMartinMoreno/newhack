@@ -11,9 +11,7 @@ tags:
 
 # SAML - matriz de identificación
 
-> [!info] Referencia pura, no un zettel
-> Reconocer un flujo SAML, decodificar la aserción y saber qué campo tocar. Los patrones de envoltura están en [[SAML XSW - matriz de referencia]]; el criterio, en [[MOC - SAML]].
-> Ver también: [[OAuth - matriz de reconocimiento]] · [[XXE payloads - matriz de referencia]].
+Reconocer un flujo SAML, decodificar la aserción y saber qué campo tocar. Los patrones de envoltura están en [[SAML XSW - matriz de referencia]]; el criterio, en [[MOC - SAML]]. Ver también: [[OAuth - matriz de reconocimiento]] · [[XXE payloads - matriz de referencia]].
 
 ## 1. Reconocer que es SAML
 

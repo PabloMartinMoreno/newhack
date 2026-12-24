@@ -10,8 +10,7 @@ tags:
 
 # Sesión - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Pruebas del ciclo de vida de la sesión. Casi todo se verifica con la cuenta propia y sin ninguna vulnerabilidad previa. JWT tiene matriz aparte: [[JWT - matriz de referencia]]. El criterio está en [[MOC - Gestión de sesión]].
+Pruebas del ciclo de vida de la sesión. Casi todo se verifica con la cuenta propia y sin ninguna vulnerabilidad previa. JWT tiene matriz aparte: [[JWT - matriz de referencia]].
 
 ## Atributos
 

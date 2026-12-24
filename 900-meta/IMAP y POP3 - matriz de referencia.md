@@ -11,8 +11,7 @@ tags:
 
 # IMAP y POP3 - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> **Puertos: IMAP 143** (STARTTLS) / **993** (IMAPS); **POP3 110** / **995** (POP3S). Los dos **leen** buzones — la contracara de [[SMTP - matriz de referencia]], que los envía. Criterio de recon en [[MOC - Reconocimiento de red]].
+**Puertos: IMAP 143** (STARTTLS) / **993** (IMAPS); **POP3 110** / **995** (POP3S). Los dos **leen** buzones — la contracara de [[SMTP - matriz de referencia]], que los envía. Criterio de recon en [[MOC - Reconocimiento de red]].
 
 `HOST`, `u`, `p` son marcadores. En IMAP cada comando lleva un **tag** al principio (`a`, `b`, …); en POP3 no.
 
@@ -67,7 +66,6 @@ El nombre de servicio (`imaps`/`pop3s`) lo resuelve `openssl` por `/etc/services
 
 Para el plano (sin TLS), cambiar `imaps`/`pop3s` por `imap`/`pop3`.
 
-
 ## Fuerza bruta
 
 | Herramienta | Comando |
@@ -75,7 +73,6 @@ Para el plano (sin TLS), cambiar `imaps`/`pop3s` por `imap`/`pop3`.
 | hydra (POP3) | `hydra -L users.txt -P pass.txt pop3://HOST` |
 | hydra (IMAP) | `hydra -L users.txt -P pass.txt imap://HOST` |
 | nmap | `nmap --script pop3-brute -p110 HOST` |
-
 
 ## Configuración (con acceso al host)
 Casi siempre Dovecot.
@@ -87,7 +84,6 @@ Casi siempre Dovecot.
 | `/etc/dovecot/conf.d/10-ssl.conf` | `ssl` (required/no) y certificados |
 | `/var/mail/<user>` · `/home/<user>/Maildir/` | Los buzones — correo en claro |
 
-
 ### Configuraciones peligrosas
 
 | Config | Por qué importa |
@@ -95,7 +91,6 @@ Casi siempre Dovecot.
 | `disable_plaintext_auth = no` | Acepta `USER`/`PASS`/`LOGIN` en claro sin TLS → credenciales capturables en red |
 | `ssl = no` | Todo el correo y la auth viajan sin cifrar |
 | `auth_mechanisms = plain login` sin TLS | Igual que arriba: login en texto plano |
-
 
 ## Errores frecuentes
 

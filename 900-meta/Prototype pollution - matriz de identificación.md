@@ -10,9 +10,7 @@ tags:
 
 # Prototype pollution - matriz de identificación
 
-> [!info] Referencia pura, no un zettel
-> Confirmar que se puede contaminar, y por dónde. Los gadget están en [[Prototype pollution gadgets - matriz de referencia]]; el criterio, en [[MOC - Prototype pollution]].
-> Ver también: [[CWE-1321 - Prototype Pollution]] · [[Control de acceso - matriz de pruebas]].
+Confirmar que se puede contaminar, y por dónde. Los gadget están en [[Prototype pollution gadgets - matriz de referencia]]; el criterio, en [[MOC - Prototype pollution]]. Ver también: [[CWE-1321 - Prototype Pollution]] · [[Control de acceso - matriz de pruebas]].
 
 Contaminar es la mitad barata y hay que confirmarla antes de pensar en impacto. Cinco minutos acá ahorran una tarde probando gadget contra una aplicación que no era vulnerable.
 

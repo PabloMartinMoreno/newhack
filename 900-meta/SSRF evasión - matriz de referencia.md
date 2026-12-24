@@ -10,8 +10,7 @@ tags:
 
 # SSRF evasión - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Una sección por tipo de filtro, en el mismo orden que el árbol de obstáculos de [[MOC - SSRF]]. Las primitivas se combinan.
+Una sección por tipo de filtro, en el mismo orden que el árbol de obstáculos de [[MOC - SSRF]]. Las primitivas se combinan.
 
 ## Lista negra de IP
 

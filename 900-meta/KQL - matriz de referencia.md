@@ -10,9 +10,7 @@ tags:
 
 # KQL - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> La sintaxis del lenguaje en el que están escritas las detecciones de `logica: kql`. Qué construcción corresponde a cada forma de detección está en [[Detección por forma - matriz de referencia]].
-> El criterio y la decisión, en [[MOC - Fundamentos de detección]]. Ver también: [[La detección vive en el agregado, no en el evento]] · [[Sigma - matriz de referencia]].
+La sintaxis del lenguaje en el que están escritas las detecciones de `logica: kql`. Qué construcción corresponde a cada forma de detección está en [[Detección por forma - matriz de referencia]]. Ver también: [[La detección vive en el agregado, no en el evento]] · [[Sigma - matriz de referencia]].
 
 ## 1. Tablas — dónde está cada cosa
 

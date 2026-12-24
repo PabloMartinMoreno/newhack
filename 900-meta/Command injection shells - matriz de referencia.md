@@ -10,8 +10,7 @@ tags:
 
 # Command injection shells - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Equivalente de [[Dialectos SQL - matriz de referencia]] para el eje **shell**. Qué cambia entre `sh`/`bash`, `cmd` y PowerShell. El criterio de canal vive en [[MOC - Command injection]].
+Equivalente de [[Dialectos SQL - matriz de referencia]] para el eje **shell**. Qué cambia entre `sh`/`bash`, `cmd` y PowerShell.
 
 ## Separadores y sustitución
 

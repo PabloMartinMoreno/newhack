@@ -10,9 +10,7 @@ tags:
 
 # Race - superficies y sub-estados
 
-> [!info] Referencia pura, no un zettel
-> Dónde viven las ventanas y qué se saca de cada una. Cómo disparar la colisión está en [[Race - matriz de disparo]]; el criterio, en las tres notas de `600-tradecraft/`.
-> El criterio y la decisión, en [[MOC - Race conditions]].
+Dónde viven las ventanas y qué se saca de cada una. Cómo disparar la colisión está en [[Race - matriz de disparo]]; el criterio, en las tres notas de `600-tradecraft/`.
 
 El dominio no se busca con un payload sino reconociendo **patrones de lógica** que dejan ventana. Este es el catálogo de dónde mirar.
 

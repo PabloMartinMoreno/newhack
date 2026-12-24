@@ -10,9 +10,7 @@ tags:
 
 # OAuth redirect_uri - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Las variantes que vencen la comparación de la dirección de redirección. El criterio está en [[OAuth - redirect_uri mal validado]]; identificar el flujo, en [[OAuth - matriz de reconocimiento]].
-> El criterio y la decisión, en [[MOC - OAuth]]. Ver también: [[SSRF evasión - matriz de referencia]].
+Las variantes que vencen la comparación de la dirección de redirección. Ver también: [[SSRF evasión - matriz de referencia]].
 
 Dirección registrada supuesta en todos los ejemplos: `https://cliente.com/callback`
 

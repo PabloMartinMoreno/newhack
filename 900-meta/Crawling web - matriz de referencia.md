@@ -11,8 +11,7 @@ tags:
 
 # Crawling web - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Recorrer un sitio **siguiendo enlaces** para mapear URLs, endpoints, parámetros y archivos JS. Criterio de recon en [[MOC - Reconocimiento de red]].
+Recorrer un sitio **siguiendo enlaces** para mapear URLs, endpoints, parámetros y archivos JS. Criterio de recon en [[MOC - Reconocimiento de red]].
 
 > [!warning] Crawling ≠ content discovery
 > El crawling encuentra lo que está **enlazado/referenciado** (sigue `href`, `src`, JS). El *content discovery* adivina rutas **no enlazadas** por fuerza bruta (`feroxbuster`, `ffuf` dir, `dirsearch`). Se complementan: lo oculto no se crawlea, lo enlazado no hace falta adivinarlo.

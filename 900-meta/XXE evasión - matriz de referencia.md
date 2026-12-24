@@ -10,8 +10,7 @@ tags:
 
 # XXE evasión - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Una sección por obstáculo, en el mismo orden que el árbol de obstáculos de [[MOC - XXE]].
+Una sección por obstáculo, en el mismo orden que el árbol de obstáculos de [[MOC - XXE]].
 
 ## El archivo rompe el XML
 

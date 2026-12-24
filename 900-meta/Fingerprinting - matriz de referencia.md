@@ -11,8 +11,7 @@ tags:
 
 # Fingerprinting - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Identificar **qué corre y en qué versión** (SO, servidor web, framework, CMS, WAF) para mapearlo a CVEs y elegir el ataque. La versión de servicio por puerto vive en [[Nmap - matriz de referencia]] (`-sV`); acá va eso más el stack web y el resto. Criterio de recon en [[MOC - Reconocimiento de red]].
+Identificar **qué corre y en qué versión** (SO, servidor web, framework, CMS, WAF) para mapearlo a CVEs y elegir el ataque. La versión de servicio por puerto vive en [[Nmap - matriz de referencia]] (`-sV`); acá va eso más el stack web y el resto. Criterio de recon en [[MOC - Reconocimiento de red]].
 
 `HOST` es el objetivo.
 
@@ -24,7 +23,6 @@ tags:
 | Sistema operativo | `nmap -O HOST` (por TCP/IP stack) |
 | Banner crudo | `nc -nv HOST PORT` · `curl -sI http://HOST` |
 | Pasivo (por tráfico) | `p0f -i eth0` (SO de quien te habla, sin tocar) |
-
 
 ## Stack web
 
@@ -50,7 +48,6 @@ tags:
 | Drupal | `droopescan scan drupal -u http://HOST` |
 | Joomla | `joomscan -u http://HOST` |
 
-
 ## WAF y TLS
 
 | Tarea | Comando |
@@ -69,7 +66,6 @@ Con producto y versión, buscar el fallo conocido.
 |---|---|
 | Buscar exploit local | `searchsploit <producto> <versión>` |
 | Scripts de vuln (nmap) | `nmap -sV --script vuln -p PORT HOST` |
-
 
 ## Errores / notas
 

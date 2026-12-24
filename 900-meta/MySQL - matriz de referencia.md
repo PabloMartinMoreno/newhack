@@ -11,8 +11,7 @@ tags:
 
 # MySQL - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> **Puerto: 3306/tcp**. Ataque del **servicio** MySQL/MariaDB: conectarse, enumerar, leer y escribir archivos, llegar a RCE. La inyección SQL en una app web es otra cosa: [[MOC - SQL injection]]. Criterio de recon en [[MOC - Reconocimiento de red]].
+**Puerto: 3306/tcp**. Ataque del **servicio** MySQL/MariaDB: conectarse, enumerar, leer y escribir archivos, llegar a RCE. La inyección SQL en una app web es otra cosa: [[MOC - SQL injection]]. Criterio de recon en [[MOC - Reconocimiento de red]].
 
 `HOST`, `u`, `p` son marcadores. La sesión se abre con `mysql -h HOST -u u -p` y adentro se corre SQL.
 
@@ -33,7 +32,6 @@ Credenciales por defecto que valen probar: `root:(vacía)`, `root:root`, `root:t
 |---|---|
 | `nmap -sV --script 'mysql*' -p3306 HOST` | Versión, cuentas sin contraseña, usuarios, bases y variables |
 | `hydra -L users.txt -P pass.txt HOST mysql` | Fuerza bruta de credenciales |
-
 
 ## Enumerar (dentro de la sesión)
 
@@ -72,7 +70,6 @@ Con `FILE` y un `plugin_dir` escribible: subir `lib_mysqludf_sys` con `DUMPFILE`
 | `/etc/mysql/debian.cnf` | En Debian, credenciales del usuario `debian-sys-maint` (casi root) |
 | `<datadir>/mysql/` | Los archivos de la base — hashes incluidos |
 
-
 ### Configuraciones peligrosas
 
 | Config | Por qué importa |
@@ -81,7 +78,6 @@ Con `FILE` y un `plugin_dir` escribible: subir `lib_mysqludf_sys` con `DUMPFILE`
 | Privilegio `FILE` en cuenta de app | Habilita lectura/escritura de archivos desde una cuenta no-admin |
 | `skip-grant-tables` | Arranca sin autenticación: cualquiera entra como root |
 | `bind-address = 0.0.0.0` | El 3306 escucha en toda interfaz, no solo local |
-
 
 ## Errores frecuentes
 

@@ -10,8 +10,7 @@ tags:
 
 # xfreerdp - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Los flags de `xfreerdp`, el cliente RDP de cabecera. El criterio de ataque de RDP (recon, brute, BlueKeep, robo de sesión) vive en [[RDP - matriz de referencia]]; acá va la sintaxis del comando.
+Los flags de `xfreerdp`, el cliente RDP de cabecera.
 
 `HOST`, `u`, `p`, `DOM` son marcadores. Sintaxis de FreeRDP 2/3: `/flag` o `/flag:valor`, `+flag`/`-flag` para activar/desactivar.
 

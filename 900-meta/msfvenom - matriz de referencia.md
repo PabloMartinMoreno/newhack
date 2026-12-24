@@ -13,8 +13,7 @@ tags:
 
 # msfvenom - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Generación de payloads con msfvenom y el handler que los atrapa. El criterio —cuándo un binario generado en vez de un one-liner nativo— vive en [[Payload generado con msfvenom]] y [[MOC - Shells]]; la herramienta, en [[metasploit]]. Para one-liners nativos: [[Reverse y bind shells - matriz de referencia]].
+Generación de payloads con msfvenom y el handler que los atrapa. Para one-liners nativos: [[Reverse y bind shells - matriz de referencia]].
 
 > [!warning] Cuadros anchos a propósito
 > Las líneas de comando superan el ancho de la ventana. Scrolleá o apagá el ajuste con `<leader>uw`.
@@ -68,7 +67,6 @@ El payload PHP/JSP hay que envolverlo con `<?php ... ?>` o guardarlo como espera
 | Sesión Meterpreter | `.../meterpreter/...` | Pivot, `hashdump`, migración, transferencia |
 | Sin conexión saliente (bind) | `.../meterpreter/bind_tcp` | El objetivo escucha — ver [[Shell - conexión bind]] |
 
-
 ## Encoders y bad chars
 > [!warning] El encoder NO evade EDR moderno
 > `shikata_ga_nai` y compañía ofuscan bytes, no comportamiento; están firmados hace años. Se usan para **excluir bad chars** en explotación de memoria, no para sigilo. Para evadir de verdad hace falta otra cosa (fuera del alcance de esta matriz).
@@ -78,7 +76,6 @@ El payload PHP/JSP hay que envolverlo con `<?php ... ?>` o guardarlo como espera
 | Excluir bytes prohibidos | `-b` | `-b '\x00\x0a\x0d'` |
 | Encoder + iteraciones | `-e` `-i` | `-e x86/shikata_ga_nai -i 5` |
 | Plantilla legítima (binario real) | `-x` | `-x plantilla.exe -k` (`-k` mantiene el original funcionando) |
-
 
 ## Comprobar la detección — msf-virustotal
 

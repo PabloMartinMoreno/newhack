@@ -10,8 +10,7 @@ tags:
 
 # rsync - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> **Puerto: 873/tcp** (demonio rsync). Ataque del **servicio**: listar módulos, bajar y —si es escribible— subir. Muy seguido está **anónimo** por mala config. Distinto de `rsync -e ssh`, que es solo transferencia sobre el 22 ([[Transferencia de archivos - matriz de referencia]]). Criterio de recon en [[MOC - Reconocimiento de red]].
+**Puerto: 873/tcp** (demonio rsync). Ataque del **servicio**: listar módulos, bajar y —si es escribible— subir. Muy seguido está **anónimo** por mala config. Distinto de `rsync -e ssh`, que es solo transferencia sobre el 22 ([[Transferencia de archivos - matriz de referencia]]). Criterio de recon en [[MOC - Reconocimiento de red]].
 
 `HOST` es el objetivo; `MOD` un módulo (el "share" de rsync). Dos sintaxis equivalentes: `rsync://HOST/MOD/` y `HOST::MOD/`.
 

@@ -11,9 +11,7 @@ tags:
 
 # CORS bypass de origen - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Los `Origin` que vencen cada tipo de validación, y cómo leer la respuesta. El criterio está en las tres notas de `600-tradecraft/`; el modelo, en [[MOC - CORS]].
-> Ver también: [[CSRF entrega - matriz de referencia]].
+Los `Origin` que vencen cada tipo de validación, y cómo leer la respuesta. Ver también: [[CSRF entrega - matriz de referencia]].
 
 Dominio legítimo supuesto: `objetivo.com`. Origen del atacante: `atacante.com`.
 

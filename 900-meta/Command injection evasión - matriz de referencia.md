@@ -10,8 +10,7 @@ tags:
 
 # Command injection evasión - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Una sección por obstáculo, en el mismo orden que el árbol de obstáculos de [[MOC - Command injection]]. Las primitivas se combinan entre sí. Equivalente de [[SQLi evasión - matriz de referencia]].
+Una sección por obstáculo, en el mismo orden que el árbol de obstáculos de [[MOC - Command injection]]. Las primitivas se combinan entre sí. Equivalente de [[SQLi evasión - matriz de referencia]].
 
 ## Sin espacios
 

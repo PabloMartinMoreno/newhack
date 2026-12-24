@@ -11,8 +11,7 @@ tags:
 
 # Enumeración de privesc Linux - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Las búsquedas que revelan un vector de escalada local en Linux, una vez con shell. El criterio de fase, en [[MOC - Post-explotación]]. Cómo **abusar** cada binario/capability encontrado: GTFOBins (link abajo). Windows es una nota hermana, todavía hueco. Ver también [[Enumeración de privesc Linux - matriz de referencia#Automatizado]] para correrlo todo de una.
+Las búsquedas que revelan un vector de escalada local en Linux, una vez con shell. Cómo **abusar** cada binario/capability encontrado: GTFOBins (link abajo). Windows es una nota hermana, todavía hueco. Ver también [[Enumeración de privesc Linux - matriz de referencia#Automatizado]] para correrlo todo de una.
 
 Comandos genéricos, sin datos de objetivo. `2>/dev/null` en todo lo que recorre `/` para no ahogarse en errores de permiso. Las tuberías van escapadas `\|` en las tablas; al copiar son `|`.
 
@@ -28,7 +27,6 @@ Los que más rinden, en orden: **`sudo -l` → SUID → capabilities → cron �
 | SO y arquitectura | `uname -a` · `cat /etc/os-release` · `arch` | versión de kernel → exploit conocido |
 | Usuarios con shell | `grep -vE 'nologin\|false' /etc/passwd` | otras cuentas a las que pivotar |
 | Hash en passwd (legacy) | `grep -v '^[^:]*:[x*!]' /etc/passwd` | contraseña en el propio passwd |
-
 
 ## SUID / SGID
 
@@ -79,7 +77,6 @@ Si un script de cron corriendo como root es **escribible** por vos, o usa un com
 | PATH actual | `echo $PATH` | un `.` o un dir escribible al principio → PATH hijacking |
 | Variables de entorno | `env` · `cat /proc/self/environ` | credenciales, `LD_PRELOAD` reutilizable |
 
-
 ## Kernel y software (para exploit)
 
 | Busco | Comando | Qué indica |
@@ -88,7 +85,6 @@ Si un script de cron corriendo como root es **escribible** por vos, o usa un com
 | Versión de sudo | `sudo -V \| head -1` | sudo < 1.9.5p2 → Baron Samedit (CVE-2021-3156) |
 | Paquetes instalados | `dpkg -l 2>/dev/null` · `rpm -qa 2>/dev/null` | versión vulnerable conocida |
 
-
 ## Procesos, servicios y red
 
 | Busco | Comando | Qué indica |
@@ -96,7 +92,6 @@ Si un script de cron corriendo como root es **escribible** por vos, o usa un com
 | Procesos (¿qué corre como root?) | `ps aux` · `ps -ef` | servicio root explotable, credenciales en la línea de comando |
 | Puertos en escucha (solo local) | `ss -tulpn` · `netstat -tulpn` | servicio interno no expuesto afuera → pivote local |
 | Servicios | `systemctl list-units --type=service` | servicio escribible/mal configurado |
-
 
 ## Credenciales en disco
 
@@ -121,7 +116,6 @@ El barrido exhaustivo (config/db/notas/scripts, logs, memoria, navegador, keyrin
 | `disk` | leer/escribir el dispositivo crudo (`debugfs /dev/sda`) |
 | `adm` | leer logs (credenciales, rutas) |
 | `shadow` | leer `/etc/shadow` → crackear |
-
 
 ## Automatizado
 Corren todo lo de arriba de un saque. Entran como entidades en `400-entidades/` (pendientes). El manual sirve cuando no podés subir binarios o querés no hacer ruido.

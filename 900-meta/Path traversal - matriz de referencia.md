@@ -9,9 +9,7 @@ tags:
 
 # Path traversal - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Leer archivos fuera del directorio previsto. La base de LFI también. Criterio en [[LFI - inclusión local]].
-> El criterio y la decisión, en [[MOC - File inclusion]].
+Leer archivos fuera del directorio previsto. La base de LFI también.
 
 ## 0. Confirmar
 

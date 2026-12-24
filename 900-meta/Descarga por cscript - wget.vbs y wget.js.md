@@ -10,8 +10,7 @@ tags:
 
 # Descarga por cscript - wget.vbs y wget.js
 
-> [!info] Payload, no un zettel
-> Scripts para descargar un archivo por HTTP en Windows viejo sin PowerShell ni `certutil`. El criterio de cuándo elegir este canal vive en [[Transferencia de archivos - matriz de referencia]].
+Scripts para descargar un archivo por HTTP en Windows viejo sin PowerShell ni `certutil`.
 
 `cscript` es solo el intérprete: estos archivos no existen en Windows, hay que crearlos en el objetivo primero. Un objeto XMLHTTP baja la URL y `ADODB.Stream` escribe el binario a disco. Funciona desde Windows 98.
 

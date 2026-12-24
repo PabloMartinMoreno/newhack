@@ -12,9 +12,7 @@ tags:
 
 # AD persistencia - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Qué se hace con acceso de administrador de dominio para no perderlo. El criterio está en [[Golden ticket]] y [[ADCS - certificado con SAN arbitrario]].
-> El criterio y la decisión, en [[MOC - Active Directory]]. Ver también: [[DCSync]].
+Qué se hace con acceso de administrador de dominio para no perderlo. Ver también: [[DCSync]].
 
 ## 0. Qué sobrevive a qué
 

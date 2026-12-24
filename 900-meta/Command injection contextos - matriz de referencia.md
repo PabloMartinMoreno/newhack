@@ -10,8 +10,7 @@ tags:
 
 # Command injection contextos - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Cómo **romper** según dónde cae el input dentro del comando. El criterio de qué canal usar después vive en [[MOC - Command injection]]. Los separadores por shell, en [[Command injection shells - matriz de referencia]].
+Cómo **romper** según dónde cae el input dentro del comando. Los separadores por shell, en [[Command injection shells - matriz de referencia]].
 
 ## 0. Detectar el punto de inyección
 

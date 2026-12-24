@@ -11,9 +11,7 @@ tags:
 
 # Clickjacking - encuadre - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> ¿Se puede encuadrar el objetivo? La superposición está en [[Clickjacking - superposición - matriz de referencia]]; el criterio, en [[MOC - Clickjacking]].
-> Ver también: [[CORS bypass de origen - matriz de referencia]] · [[XSS bypass de CSP - matriz de referencia]].
+¿Se puede encuadrar el objetivo? La superposición está en [[Clickjacking - superposición - matriz de referencia]]; el criterio, en [[MOC - Clickjacking]]. Ver también: [[CORS bypass de origen - matriz de referencia]] · [[XSS bypass de CSP - matriz de referencia]].
 
 La primera pregunta del dominio: si no se puede encuadrar, no hay clickjacking. Esto es cómo comprobarlo y cómo sortear defensas débiles.
 

@@ -11,9 +11,7 @@ tags:
 
 # CRLF impacto - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Qué inyectar una vez que el `\r\n` pasa. Cómo hacerlo pasar está en [[CRLF inyección - matriz de referencia]]; el criterio, en las dos notas de `600-tradecraft/`.
-> Ver también: [[Web cache entradas sin clave - matriz de referencia]] · [[XSS contextos - matriz de referencia]].
+Qué inyectar una vez que el `\r\n` pasa. Cómo hacerlo pasar está en [[CRLF inyección - matriz de referencia]]; el criterio, en las dos notas de `600-tradecraft/`. Ver también: [[Web cache entradas sin clave - matriz de referencia]] · [[XSS contextos - matriz de referencia]].
 
 Todos los payloads llevan el `\r\n` como `%0d%0a`; ajustar la codificación según [[CRLF inyección - matriz de referencia]] § 2.
 

@@ -10,10 +10,9 @@ tags:
 
 # Deserialización gadgets - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Qué cadena existe para qué biblioteca. El criterio está en [[Deserialización - cadena de gadgets]]; identificar el formato, en [[Deserialización - matriz de identificación]].
->
-> **Esta matriz caduca más rápido que ninguna otra del vault.** Las cadenas dependen de versiones concretas de bibliotecas, y las bibliotecas rompen sus propias cadenas de forma rutinaria. Lo que sigue es el mapa de dónde buscar, no una lista vigente.
+Qué cadena existe para qué biblioteca.
+
+**Esta matriz caduca más rápido que ninguna otra del vault.** Las cadenas dependen de versiones concretas de bibliotecas, y las bibliotecas rompen sus propias cadenas de forma rutinaria. Lo que sigue es el mapa de dónde buscar, no una lista vigente.
 
 ## 0. Enumerar dependencias — el trabajo previo
 

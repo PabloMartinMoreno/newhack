@@ -12,8 +12,7 @@ tags:
 
 # Google dorking - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Operadores de búsqueda para encontrar, **sin tocar el objetivo**, lo que quedó expuesto e indexado: archivos, paneles, config, fugas. Es recon pasivo/OSINT; el criterio de fase, en [[MOC - Reconocimiento web]] § recon pasivo. Hermanas: [[Footprinting pasivo - matriz de referencia]] (whois/ASN/shodan) y [[Enumeración pasiva de subdominios - matriz de referencia]] (CT/DNS). GitHub dorking y Shodan dorking son primos, sin nota propia todavía.
+Operadores de búsqueda para encontrar, **sin tocar el objetivo**, lo que quedó expuesto e indexado: archivos, paneles, config, fugas. Es recon pasivo/OSINT; el criterio de fase, en [[MOC - Reconocimiento web]] § recon pasivo. Hermanas: [[Footprinting pasivo - matriz de referencia]] (whois/ASN/shodan) y [[Enumeración pasiva de subdominios - matriz de referencia]] (CT/DNS). GitHub dorking y Shodan dorking son primos, sin nota propia todavía.
 
 `objetivo.com` es el dominio de ejemplo. Sin datos de objetivo real — regla del vault. Los operadores valen igual en Bing/DuckDuckGo con sintaxis parecida.
 

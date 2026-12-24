@@ -11,8 +11,7 @@ tags:
 
 # Email header inyección - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Cómo hacer que el `\r\n` pase al correo y dónde cae. Los payloads de impacto están en [[Email header impacto - matriz de referencia]]; el criterio, en [[MOC - Email header injection]].
+Cómo hacer que el `\r\n` pase al correo y dónde cae. Los payloads de impacto están en [[Email header impacto - matriz de referencia]]; el criterio, en [[MOC - Email header injection]].
 
 ## 0. El átomo
 

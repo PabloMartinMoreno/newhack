@@ -11,8 +11,7 @@ tags:
 
 # Footprinting pasivo - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Recon **externo de una organización sin tocarla**: quién es dueño del dominio y de las IPs, qué rangos tiene, qué servicios expone y qué dejó público. Distinto de descubrir nombres, que es [[Enumeración pasiva de subdominios - matriz de referencia]] — se encadenan (subdominios → resolver → estas IPs). Criterio de recon en [[MOC - Reconocimiento de red]].
+Recon **externo de una organización sin tocarla**: quién es dueño del dominio y de las IPs, qué rangos tiene, qué servicios expone y qué dejó público. Distinto de descubrir nombres, que es [[Enumeración pasiva de subdominios - matriz de referencia]] — se encadenan (subdominios → resolver → estas IPs). Criterio de recon en [[MOC - Reconocimiento de red]].
 
 `dominio` y `<ip>` son marcadores.
 

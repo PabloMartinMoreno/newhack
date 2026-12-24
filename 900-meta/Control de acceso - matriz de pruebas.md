@@ -10,8 +10,7 @@ tags:
 
 # Control de acceso - matriz de pruebas
 
-> [!info] Referencia pura, no un zettel
-> **Esta matriz no tiene payloads porque el dominio no tiene payloads.** Lo que se repite acá es un método, no una sintaxis. El criterio de qué buscar está en [[MOC - Broken access control]]; los bypass concretos, en [[Control de acceso bypass - matriz de referencia]].
+**Esta matriz no tiene payloads porque el dominio no tiene payloads.** Lo que se repite acá es un método, no una sintaxis.
 
 ## 0. Preparación — lo que decide todo lo demás
 

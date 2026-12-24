@@ -11,9 +11,7 @@ tags:
 
 # Race - matriz de disparo
 
-> [!info] Referencia pura, no un zettel
-> Cómo hacer que N peticiones lleguen dentro de la ventana. Dónde buscar las ventanas está en [[Race - superficies y sub-estados]]; el criterio, en [[MOC - Race conditions]].
-> Ver también: [[Race - superación de límite]] · [[Request smuggling - matriz de sondeo]].
+Cómo hacer que N peticiones lleguen dentro de la ventana. Dónde buscar las ventanas está en [[Race - superficies y sub-estados]]; el criterio, en [[MOC - Race conditions]]. Ver también: [[Race - superación de límite]] · [[Request smuggling - matriz de sondeo]].
 
 El dominio no tiene payload: tiene una técnica de sincronización. Todo esto es cómo vencer el jitter de la red para que las peticiones colisionen.
 

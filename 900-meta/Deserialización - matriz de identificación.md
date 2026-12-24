@@ -10,8 +10,7 @@ tags:
 
 # Deserialización - matriz de identificación
 
-> [!info] Referencia pura, no un zettel
-> El trabajo caro de este dominio es **darse cuenta de que un parámetro es un objeto serializado**. Esta matriz resuelve eso. Las cadenas están en [[Deserialización gadgets - matriz de referencia]]; el criterio, en [[MOC - Deserialización]].
+El trabajo caro de este dominio es **darse cuenta de que un parámetro es un objeto serializado**. Esta matriz resuelve eso. Las cadenas están en [[Deserialización gadgets - matriz de referencia]]; el criterio, en [[MOC - Deserialización]].
 
 ## 1. Firmas de formato
 

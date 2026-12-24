@@ -11,9 +11,7 @@ tags:
 
 # Tabnabbing - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> La mecánica, los sinks vulnerables y cómo encontrarlos. El criterio está en las dos notas de `600-tradecraft/`; el modelo, en [[MOC - Tabnabbing]].
-> Ver también: [[Clickjacking - encuadre - matriz de referencia]] · [[Sesión - matriz de referencia]].
+La mecánica, los sinks vulnerables y cómo encontrarlos. Ver también: [[Clickjacking - encuadre - matriz de referencia]] · [[Sesión - matriz de referencia]].
 
 Dominio compacto: una sola matriz cubre la mecánica, el reconocimiento y la mitigación.
 

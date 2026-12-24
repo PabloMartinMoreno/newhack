@@ -11,9 +11,7 @@ tags:
 
 # Web cache - matriz de sondeo
 
-> [!info] Referencia pura, no un zettel
-> Detectar la caché, medir qué guarda y encontrar el hueco, sin envenenar a nadie. Las entradas y payloads están en [[Web cache entradas sin clave - matriz de referencia]]; el criterio, en [[MOC - Web cache]].
-> Ver también: [[CWE-349 - Acceptance of Extraneous Untrusted Data With Trusted Data]].
+Detectar la caché, medir qué guarda y encontrar el hueco, sin envenenar a nadie. Las entradas y payloads están en [[Web cache entradas sin clave - matriz de referencia]]; el criterio, en [[MOC - Web cache]]. Ver también: [[CWE-349 - Acceptance of Extraneous Untrusted Data With Trusted Data]].
 
 > [!danger] Sondear mal envenena a usuarios reales
 > Una respuesta envenenada se sirve a **todos** los que pidan ese recurso hasta que expira. Usar siempre un **cache buster** —un parámetro único— mientras se prueba, de modo que solo se toque una entrada propia. Solo envenenar la entrada real con un payload inocuo y de forma acordada.

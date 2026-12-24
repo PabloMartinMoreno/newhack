@@ -11,9 +11,7 @@ tags:
 
 # Sysmon - matriz de configuración
 
-> [!info] Referencia pura, no un zettel
-> Cómo se instala y se filtra. Qué ve cada evento y qué cuesta está en [[MOC - Telemetría de Windows]], una nota por identificador.
-> Ver también: [[KQL - matriz de referencia]] · [[La fidelidad se paga en volumen]] · [[Sigma - matriz de referencia]].
+Cómo se instala y se filtra. Qué ve cada evento y qué cuesta está en [[MOC - Telemetría de Windows]], una nota por identificador. Ver también: [[KQL - matriz de referencia]] · [[La fidelidad se paga en volumen]] · [[Sigma - matriz de referencia]].
 
 ## 1. Instalar
 

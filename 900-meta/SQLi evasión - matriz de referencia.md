@@ -10,11 +10,9 @@ tags:
 
 # SQLi evasión - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> La rama de obstáculos de [[MOC - SQL injection]] entra acá. Cada sección es una primitiva: se **combinan** según lo que filtre el objetivo.
->
-> Se elige por lo que bloquea el filtro, no por gusto. Si filtra comillas, sección "sin comillas"; si filtra espacios, "sin espacios"; y así.
-> Ver también: [[Dialectos SQL - matriz de referencia]] · [[sqlmap]].
+La rama de obstáculos de [[MOC - SQL injection]] entra acá. Cada sección es una primitiva: se **combinan** según lo que filtre el objetivo.
+
+Se elige por lo que bloquea el filtro, no por gusto. Si filtra comillas, sección "sin comillas"; si filtra espacios, "sin espacios"; y así. Ver también: [[Dialectos SQL - matriz de referencia]] · [[sqlmap]].
 
 ## Sin comillas
 

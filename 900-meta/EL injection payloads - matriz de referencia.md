@@ -11,9 +11,7 @@ tags:
 
 # EL injection payloads - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Qué pegar una vez identificado el motor. Identificarlo es el paso previo, en [[EL injection - matriz de identificación]]; el criterio, en [[MOC - EL injection]].
-> Ver también: [[Command injection evasión - matriz de referencia]].
+Qué pegar una vez identificado el motor. Identificarlo es el paso previo, en [[EL injection - matriz de identificación]]; el criterio, en [[MOC - EL injection]]. Ver también: [[Command injection evasión - matriz de referencia]].
 
 ## 1. SpEL — Spring
 

@@ -12,9 +12,7 @@ tags:
 
 # AD confianzas - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> Enumerar las confianzas y cruzarlas. El criterio está en [[Escalada intra-bosque por SID History]] y [[Movimiento entre bosques por la clave de confianza]]; el modelo, en [[MOC - Active Directory]].
-> Ver también: [[AD enumeración - matriz de referencia]] · [[AD persistencia - matriz de referencia]].
+Enumerar las confianzas y cruzarlas. Ver también: [[AD enumeración - matriz de referencia]] · [[AD persistencia - matriz de referencia]].
 
 ## 0. Los conceptos que deciden todo
 

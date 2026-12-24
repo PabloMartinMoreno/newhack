@@ -10,9 +10,7 @@ tags:
 
 # SQLi contextos - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> **Dónde cae el input** decide cómo romper para inyectar — es ortogonal al canal. Esta matriz resuelve *"el payload está bien pero no funciona"*: casi siempre es que estás en un contexto que no acepta esa sintaxis.
-> El criterio y la decisión, en [[MOC - SQL injection]]. Ver también: [[Dialectos SQL - matriz de referencia]] · [[SQLi UNION - matriz de referencia]].
+**Dónde cae el input** decide cómo romper para inyectar — es ortogonal al canal. Esta matriz resuelve *"el payload está bien pero no funciona"*: casi siempre es que estás en un contexto que no acepta esa sintaxis. Ver también: [[Dialectos SQL - matriz de referencia]] · [[SQLi UNION - matriz de referencia]].
 
 ## Identificar el contexto
 

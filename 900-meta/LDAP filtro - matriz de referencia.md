@@ -11,9 +11,7 @@ tags:
 
 # LDAP filtro - matriz de referencia
 
-> [!info] Referencia pura, no un zettel
-> La sintaxis del filtro y los payloads por contexto. La extracción ciega está en [[LDAP extracción ciega - matriz de referencia]]; el criterio, en [[MOC - LDAP injection]].
-> Ver también: [[AD enumeración - matriz de referencia]] · [[LDAP - manipulación del filtro]].
+La sintaxis del filtro y los payloads por contexto. La extracción ciega está en [[LDAP extracción ciega - matriz de referencia]]; el criterio, en [[MOC - LDAP injection]]. Ver también: [[AD enumeración - matriz de referencia]] · [[LDAP - manipulación del filtro]].
 
 ## 0. La sintaxis, en una tabla
 
