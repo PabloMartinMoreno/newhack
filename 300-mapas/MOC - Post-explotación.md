@@ -20,7 +20,7 @@ El nodo raíz es una necesidad, no una técnica: afianzar el acceso y extraer de
 | Cuándo | Va a | Qué trae |
 |---|---|---|
 | Estabilizar y operar la sesión | [[MOC - Shells]] | TTY y operación (el cuál se decidió en [[MOC - Pre-explotación]]) |
-| Enumerar y escalar privilegios | [[Enumeración de privesc Linux - matriz de referencia]] · Windows *(hueco)* | SUID, sudo, capabilities, cron, escribibles; en Windows tokens/servicios |
+| Enumerar y escalar privilegios | [[Enumeración de privesc Linux - matriz de referencia]] · [[Enumeración de privesc Windows - matriz de referencia]] | SUID, sudo, capabilities, cron, escribibles; en Windows tokens/servicios |
 | Buscar credenciales reusables (Linux) | [[Búsqueda de credenciales en Linux - matriz de referencia]] | archivos, historial/logs, memoria, navegador/keyrings |
 | Sacar credenciales del host | [[MOC - AD volcado de credenciales]] | LSASS, SAM, NTDS, DCSync |
 | Reusar credenciales ya guardadas | [[Credential Manager de Windows - matriz de referencia]] | `cmdkey` + `runas /savecred`, sin crackear |
@@ -36,5 +36,5 @@ El nodo raíz es una necesidad, no una técnica: afianzar el acceso y extraer de
 
 - [x] Credenciales locales ([[MOC - AD volcado de credenciales]]) y transferencia ([[MOC - Transferencia de archivos]])
 - [ ] **Escalada de privilegios local — el hueco más grande.** Linux (SUID/SGID, sudo, capabilities, cron, PATH hijacking, grupos privilegiados) y Windows (SeImpersonate/SeBackup y otros privilegios de token, servicios mal permisados, unquoted paths, DLL hijacking). Sin dominio propio todavía.
-- [ ] **Enumeración local** (Linux/Windows) previa a la escalada — sin nota propia.
+- [x] **Enumeración local** (Linux/Windows) previa a la escalada — matrices de referencia de privesc Linux y Windows (con checklist operativa cada una).
 - [ ] **Evasión** (AMSI/CLM/UAC bypass, AV) — sin abrir; es lo que el ejemplo pone en la post-explotación de Windows.

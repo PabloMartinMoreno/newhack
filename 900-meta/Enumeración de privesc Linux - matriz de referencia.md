@@ -11,7 +11,7 @@ tags:
 
 # Enumeración de privesc Linux - matriz de referencia
 
-Las búsquedas que revelan un vector de escalada local en Linux, una vez con shell. Cómo **abusar** cada binario/capability encontrado: GTFOBins (link abajo). Windows es una nota hermana, todavía hueco. Ver también [[Enumeración de privesc Linux - matriz de referencia#Automatizado]] para correrlo todo de una.
+Las búsquedas que revelan un vector de escalada local en Linux, una vez con shell. Cómo **abusar** cada binario/capability encontrado: GTFOBins (link abajo). Windows es la hermana [[Enumeración de privesc Windows - matriz de referencia]]. Ver también [[Enumeración de privesc Linux - matriz de referencia#Automatizado]] para correrlo todo de una.
 
 Comandos genéricos, sin datos de objetivo. `2>/dev/null` en todo lo que recorre `/` para no ahogarse en errores de permiso. Las tuberías van escapadas `\|` en las tablas; al copiar son `|`.
 
