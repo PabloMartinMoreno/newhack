@@ -959,6 +959,8 @@ Se fijó dónde van las **resoluciones de máquinas**: nota índice del writeup 
 
 Primera: [[@htb-twomillion]] (web → root). Enlaza a [[Control de acceso - mass assignment]], [[MOC - Command injection]], [[Búsqueda de credenciales en Linux - matriz de referencia]]. Deja dos candidatos marcados: zettel de `CVE-2023-0386` (OverlayFS, enlace naranja) y una matriz de descubrimiento de API por capas de codificación. El CVE de kernel va con `[!warning] verificar`.
 
+**`leido:`** en una nota de máquina = fecha en que **la resolví yo** (vacío si solo la adapté de una fuente). Reusa el campo del esquema `fuente` como señal de "la corrí", que es la precondición para poner `probado:` real en las técnicas que el box alimenta — sin inventar metadata nueva. Un box con `leido:` en fecha es candidato directo al ciclo [[Validación de tradecraft en laboratorio]].
+
 `higiene` exit 0.
 
 ### 2026-12-24 — Checklists de pentest como procedimiento, no como MOC
