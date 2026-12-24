@@ -24,7 +24,7 @@ Máquina **Swamp** de VulNyx (Linux, Fácil). Cadena **web → root**: una **tra
 
 ## Foothold — AXFR → JS ofuscado
 
-> **Técnica:** [[DNS - matriz de referencia]] · [[JavaScript ofuscado - deobfuscation]]
+> **Técnica:** [[DNS - matriz de referencia]] · [[JavaScript deobfuscation - matriz de referencia]]
 >
 > 1. `dig axfr swamp.nyx @<ip>` → **AXFR permitida** (`allow-transfer { any; }`) → subdominios. El útil: `farfaraway.swamp.nyx`.
 > 2. `script.min.js` está **ofuscado** (packer). Lo paso por un unpacker + beautify → entre el ruido: `Password: c2hyZWs6...` (base64) → `shrek:putopesaoelasno`.
@@ -45,7 +45,7 @@ Máquina **Swamp** de VulNyx (Linux, Fácil). Cadena **web → root**: una **tra
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[DNS - matriz de referencia]] · [[JavaScript ofuscado - deobfuscation]] · [[MOC - Command injection]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnyx-swamp`)
+- [ ] Técnicas que alimenta este box → [[DNS - matriz de referencia]] · [[JavaScript deobfuscation - matriz de referencia]] · [[MOC - Command injection]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnyx-swamp`)
 - [ ] Candidato a fila de matriz (`[[Enumeración de privesc Linux - matriz de referencia]]`): **binario de sudo escribible por el usuario** → borrarlo y reemplazarlo (dueño del directorio). Variante del command injection.
 
 ## Notas

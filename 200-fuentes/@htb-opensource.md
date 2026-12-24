@@ -34,7 +34,7 @@ upcloud (Flask/Werkzeug) → descarga de código con **`.git`** → `git log` ra
 
 ## Lateral — pivot a Gitea y clave SSH
 
-> **Técnica:** [[chisel - túnel reverso]] · [[Escaneo interno desde contenedor]] · [[Gitea]]
+> **Técnica:** [[chisel]] · [[Escaneo interno desde contenedor]] · [[Gitea]]
 >
 > 1. El gateway `172.17.0.1` tiene puertos extra; **3000** = Gitea. Lo expongo con `chisel client ... R:127.0.0.1:3000`.
 > 2. Login en Gitea con `dev01:Soulless_Developer#2022` → repo con clave SSH privada en `.ssh`.
@@ -59,7 +59,7 @@ upcloud (Flask/Werkzeug) → descarga de código con **`.git`** → `git log` ra
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Repositorio .git expuesto]] · [[Path traversal - matriz de referencia]] · [[chisel - túnel reverso]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-opensource`)
+- [ ] Técnicas que alimenta este box → [[Repositorio .git expuesto]] · [[Path traversal - matriz de referencia]] · [[chisel]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-opensource`)
 - [ ] Candidato a zettel: **`os.path.join` con ruta absoluta** — path traversal/sobrescritura en Python (el join descarta prefijos). Candidato a fila de matriz de path traversal.
 - [ ] Candidato a zettel: **git hooks como vector de RCE** cuando un cron/CI de root hace commit en un repo que controlás. Enlace naranja arriba.
 

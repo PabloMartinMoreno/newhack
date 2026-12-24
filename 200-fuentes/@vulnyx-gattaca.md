@@ -35,7 +35,7 @@ Máquina **Gattaca** de VulNyx (Linux, Difícil; autor original suraxddq). Caden
 
 ## Pivot — FTP local con cupp + chisel
 
-> **Técnica:** [[Reenvío de puertos local y remoto]] · [[chisel - túnel reverso]] · [[Generación de diccionarios - cupp]] · [[MOC - Ataques de contraseña]]
+> **Técnica:** [[Reenvío de puertos local y remoto]] · [[chisel]] · [[Generación de diccionarios - cupp]] · [[MOC - Ataques de contraseña]]
 >
 > 1. `ftppolicy.txt` apunta a `i.cassini` y avisa que rockyou no sirve (pass con número + especial). `cupp -i` genera un diccionario desde los datos de Irene Cassini.
 > 2. El FTP escucha en `127.0.0.1:21`; lo traigo con `chisel ... R:21:127.0.0.1:21` y `hydra -l i.cassini -P irene.txt 127.0.0.1 ftp` → `1r3n3!$%`.
@@ -59,7 +59,7 @@ Máquina **Gattaca** de VulNyx (Linux, Difícil; autor original suraxddq). Caden
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[LFI - inclusión local]] · [[Generación de diccionarios - cupp]] · [[chisel - túnel reverso]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnyx-gattaca`)
+- [ ] Técnicas que alimenta este box → [[LFI - inclusión local]] · [[Generación de diccionarios - cupp]] · [[chisel]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnyx-gattaca`)
 - [ ] Candidato a fila de matriz (`[[MOC - File inclusion]]`): **blacklist de LFI aplicada solo a un método** → cambiar GET/POST (comparte idea con el verb tampering de [[@vulnyx-express]]).
 - [ ] Candidato a zettel: **binario que ejecuta un Makefile como root** (`acr -r`) — familia de "sudo-binario que interpreta un archivo que controlás". Enlace naranja arriba.
 
