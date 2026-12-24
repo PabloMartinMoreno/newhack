@@ -18,6 +18,30 @@ Comandos genéricos, sin datos de objetivo. `2>/dev/null` en todo lo que recorre
 ## Por dónde empezar
 Los que más rinden, en orden: **`sudo -l` → SUID → capabilities → cron → escribibles → versión de kernel**. Si algo de eso cae, no hace falta seguir.
 
+## Checklist operativa
+
+Para tickear con shell recién conseguida. Ordenada por ROI; frená apenas uno caiga. El comando es el ancla — qué indica y cómo se abusa está en la sección citada.
+
+### Quick wins (primeros 2 minutos)
+- [ ] `id` · `groups` → ¿grupo peligroso (docker, lxd, disk, adm, shadow, sudo)? → salto directo · §Grupos peligrosos
+- [ ] `sudo -l` → ¿binario con `NOPASSWD`? ¿`env_keep`? → GTFOBins · §Contexto básico
+- [ ] `uname -r` · `sudo -V \| head -1` → versión vulnerable (PwnKit, Baron Samedit CVE-2021-3156, DirtyPipe, OverlayFS) · §Kernel y software
+- [ ] `grep -v '^[^:]*:[x*!]' /etc/passwd` → hash en el propio passwd
+
+### Vectores (en orden)
+- [ ] **SUID/SGID** — `find / -perm -4000 -type f 2>/dev/null` → binario no estándar → GTFOBins §SUID · §SUID / SGID
+- [ ] **Capabilities** — `getcap -r / 2>/dev/null` → `cap_setuid` (= root directo) / `cap_dac_read_search` (= leer cualquier archivo) · §Capabilities
+- [ ] **Cron / timers** — `cat /etc/crontab`; `ls -la /etc/cron.*`; `systemctl list-timers --all`; `pspy` para cron oculto → §Cron y §Patrones de abuso recurrentes
+- [ ] **Escribibles sensibles** — `/etc/passwd`, `/etc/shadow`, `/etc/sudoers.d/`; `find / -writable ! -user $(whoami) -type f 2>/dev/null` · §Archivos escribibles
+- [ ] **PATH** — `echo $PATH` → ¿`.` o dir escribible al frente? → PATH hijacking · §PATH y §Patrones de abuso recurrentes
+- [ ] **Procesos / servicios internos** — `ps aux` (root explotable, cred en cmdline); `ss -tulpn` (servicio solo-local → pivote) · §Procesos
+- [ ] **Credenciales en disco** — `~/.bash_history`, claves SSH, `.env`/config con secretos · §Credenciales en disco y [[Búsqueda de credenciales en Linux - matriz de referencia]]
+
+### Si nada cae
+- [ ] Correr un enumerador (LinPEAS) y `pspy` para lo que el manual no ve · §Automatizado
+- [ ] Mapear `uname -r` + `dpkg -l`/`rpm -qa` a CVE de kernel/paquete · §Kernel y software
+- [ ] Revisar `/etc/fstab`, montajes NFS, servicios escribibles · §Procesos
+
 ## Contexto básico
 
 | Busco | Comando | Qué indica |
