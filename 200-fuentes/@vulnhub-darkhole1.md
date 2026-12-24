@@ -24,7 +24,7 @@ Máquina **DarkHole 1** de VulnHub (Linux, Fácil). Cadena **web → root**: un 
 
 ## Foothold — IDOR → upload bypass
 
-> **Técnica:** [[MOC - IDOR]] · [[IDOR - contaminación de parámetros]] · [[MOC - File upload]] · [[File upload bypass - matriz de referencia]] (extensiones alternativas)
+> **Técnica:** [[MOC - Broken access control]] · [[Control de acceso - IDOR]] · [[MOC - File upload]] · [[File upload bypass - matriz de referencia]] (extensiones alternativas)
 >
 > 1. Registro un user; al actualizar info, el param GET `id` no está restringido → mando `id=1` → cambio la pass del **admin**.
 > 2. Panel admin: el upload valida **solo por extensión** (acepta imágenes). Subo `shell.phtml` (Apache lo ejecuta como PHP) a `/upload`.
@@ -54,7 +54,7 @@ Máquina **DarkHole 1** de VulnHub (Linux, Fácil). Cadena **web → root**: un 
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[IDOR - contaminación de parámetros]] · [[PATH hijacking]] · [[File upload bypass - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-darkhole1`)
+- [ ] Técnicas que alimenta este box → [[Control de acceso - IDOR]] · [[PATH hijacking]] · [[File upload bypass - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-darkhole1`)
 - [ ] Candidato a fila de matriz (`[[File upload bypass - matriz de referencia]]`): **`.phtml`** como extensión ejecutable alterna cuando `.php` está bloqueado.
 - [ ] Candidato a fila de matriz (`[[Enumeración de privesc Linux - matriz de referencia]]`): **sudo sobre script editable** (patrón recurrente, comparte con [[@vulnhub-corrosion2]] module hijack).
 

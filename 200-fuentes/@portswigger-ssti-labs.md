@@ -25,7 +25,7 @@ ERB básico (texto) → contexto de código (Tornado) → motor desconocido vía
 ### Basic server-side template injection
 
 > [!example]- Solución
-> **Aísla:** contexto de texto, ERB → [[SSTI - de detección a RCE]]
+> **Aísla:** contexto de texto, ERB → [[SSTI - ejecución directa]]
 >
 > 1. Un producto "out of stock" muestra un mensaje que parece renderizado por template. La URL lleva el nombre: `GET /?message=...`.
 > 2. Fingerprint/confirmación matemática: `<%= 7*7 %>` → si imprime `49`, es ERB (Ruby).
@@ -38,7 +38,7 @@ ERB básico (texto) → contexto de código (Tornado) → motor desconocido vía
 ### Basic server-side template injection, code context
 
 > [!example]- Solución
-> **Aísla:** contexto de código, Tornado (Python) → [[SSTI - de detección a RCE]]
+> **Aísla:** contexto de código, Tornado (Python) → [[SSTI - ejecución directa]]
 >
 > 1. El input (`blog-post-author-display`) se inserta **dentro** de una expresión del template (`user.name`), no en texto libre. Hay que cerrar esa expresión y abrir la mía.
 > 2. Confirmo: `user.name}}{{7*7}}` → imprime `49` ⇒ Tornado.
@@ -50,7 +50,7 @@ ERB básico (texto) → contexto de código (Tornado) → motor desconocido vía
 ### Server-side template injection using documentation
 
 > [!example]- Solución
-> **Aísla:** motor identificado por docs → [[SSTI - identificación del motor]]
+> **Aísla:** motor identificado por docs → [[SSTI - matriz de identificación]]
 >
 > 1. Hay un campo editable que se renderiza. No sé el motor: meto `${{<%[%'"}}%\` para **provocar un error** que delate el stack → Freemarker (Java).
 > 2. Leo la documentación de Freemarker para la vía de ejecución (`Execute`).
@@ -62,7 +62,7 @@ ERB básico (texto) → contexto de código (Tornado) → motor desconocido vía
 ### Server-side template injection in an unknown language with a documented exploit
 
 > [!warning] Pasos de memoria — verificar contra el lab
-> **Aísla:** [[SSTI - identificación del motor]]
+> **Aísla:** [[SSTI - matriz de identificación]]
 >
 > 1. Motor y lenguaje desconocidos. Fingerprint con payloads poliglotas y errores → identifico el motor (Handlebars / Node en este lab).
 > 2. Busco el **exploit público** documentado del motor (cadena que llega a `require('child_process')`).
@@ -74,7 +74,7 @@ ERB básico (texto) → contexto de código (Tornado) → motor desconocido vía
 ### Server-side template injection with information disclosure via user-supplied objects
 
 > [!example]- Solución
-> **Aísla:** info disclosure, Django → [[SSTI - identificación del motor]]
+> **Aísla:** info disclosure, Django → [[SSTI - matriz de identificación]]
 >
 > 1. Motor Django; el template no da RCE directo pero expone objetos. Objetivo: leer la `SECRET_KEY`.
 > 2. Enumero objetos disponibles con `{% debug %}` para ver qué hay en el contexto.
@@ -86,7 +86,7 @@ ERB básico (texto) → contexto de código (Tornado) → motor desconocido vía
 ### Server-side template injection in a sandboxed environment
 
 > [!warning] Pasos de memoria — verificar contra el lab (expert)
-> **Aísla:** escape de sandbox, Freemarker → [[SSTI - de detección a RCE]]
+> **Aísla:** escape de sandbox, Freemarker → [[SSTI - ejecución directa]]
 >
 > 1. Freemarker con sandbox que bloquea `Execute` y las utilidades peligrosas.
 > 2. Escapo vía introspección de clase desde un objeto permitido: `product.getClass().getProtectionDomain().getCodeSource()...` para alcanzar un cargador/lectura y leer el archivo objetivo.
@@ -98,7 +98,7 @@ ERB básico (texto) → contexto de código (Tornado) → motor desconocido vía
 ### Server-side template injection with a custom exploit
 
 > [!warning] Pasos de memoria — verificar contra el lab (expert)
-> **Aísla:** exploit a medida (introspección) → [[SSTI - de detección a RCE]]
+> **Aísla:** exploit a medida (introspección) → [[SSTI - ejecución directa]]
 >
 > 1. Sin exploit público: construyo la cadena desde un objeto base del template.
 > 2. En Python subo por la jerarquía: `__class__` → `__mro__` → `__subclasses__()` hasta encontrar `subprocess.Popen` (o `os`), y lo invoco.
@@ -109,8 +109,8 @@ ERB básico (texto) → contexto de código (Tornado) → motor desconocido vía
 
 ## Qué me llevo
 
-- [ ] Validar → [[SSTI - de detección a RCE]] · [[SSTI - identificación del motor]] (`probado:` → fecha, `contexto: portswigger-academy`)
-- [ ] Payloads por motor (ERB, Tornado, Freemarker, Jinja, Django, Handlebars) → [[SSTI - payloads por motor - matriz de referencia]]
+- [ ] Validar → [[SSTI - ejecución directa]] · [[SSTI - matriz de identificación]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Payloads por motor (ERB, Tornado, Freemarker, Jinja, Django, Handlebars) → [[SSTI payloads - matriz de referencia]]
 
 ## Notas
 

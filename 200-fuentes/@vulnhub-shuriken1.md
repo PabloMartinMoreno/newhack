@@ -24,7 +24,7 @@ Máquina **Shuriken 1** de VulnHub (Linux, Media). Cadena **web → root** con c
 
 ## Foothold — LFI → ClipBucket upload
 
-> **Técnica:** [[MOC - File inclusion]] · [[LFI con php filter - lectura de fuente]] · [[ClipBucket - upload autenticado a RCE]] · [[Fuzzing de vhosts]]
+> **Técnica:** [[MOC - File inclusion]] · [[LFI wrappers - matriz de referencia]] · [[ClipBucket - upload autenticado a RCE]] · [[Fuzzing de subdominios y vhosts - matriz de referencia]]
 >
 > 1. Los `.js` (ofuscados → `js-beautify`) filtran vhosts. `index.php?referer=` es **LFI**; con `php://filter` leo config de Apache y `/etc/apache2/.htpasswd` → hash `developers` → `john --format=md5crypt` → `9972761drmfsls`.
 > 2. **ClipBucket 4.0** en `broadcast` (auth `developers:...`): subo webshell por `actions/beats_uploader.php` y la ejecuto en `CB_BEATS_UPLOAD_DIR`.

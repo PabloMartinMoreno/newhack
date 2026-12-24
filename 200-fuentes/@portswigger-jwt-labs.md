@@ -25,7 +25,7 @@ Firma no verificada → `alg:none` → clave simétrica débil (crackeo) → iny
 ### JWT authentication bypass via unverified signature
 
 > [!example]- Solución
-> **Aísla:** firma no verificada → [[JWT - firma no verificada]]
+> **Aísla:** firma no verificada → [[Sesión - falsificación de JWT]]
 >
 > 1. Logueo como `wiener` y miro la cookie de sesión: es un JWT (`header.payload.firma`) con `"sub":"wiener"`.
 > 2. Sospecho que el server **no verifica la firma**. Con el JWT Editor de Burp cambio el payload a `"sub":"administrator"` y dejo la firma como está.
@@ -37,7 +37,7 @@ Firma no verificada → `alg:none` → clave simétrica débil (crackeo) → iny
 ### JWT authentication bypass via flawed signature verification
 
 > [!example]- Solución
-> **Aísla:** `alg:none` → [[JWT - alg none]]
+> **Aísla:** `alg:none` → [[Sesión - falsificación de JWT]]
 >
 > 1. El server verifica la firma, pero acepta `"alg":"none"` (JWT "sin firma", pensado para tokens ya confiables).
 > 2. Cambio el header a `{"alg":"none"}`, el payload a `"sub":"administrator"`.
@@ -49,7 +49,7 @@ Firma no verificada → `alg:none` → clave simétrica débil (crackeo) → iny
 ### JWT authentication bypass via weak signing key
 
 > [!example]- Solución
-> **Aísla:** clave simétrica débil → [[JWT - clave débil crackeada]]
+> **Aísla:** clave simétrica débil → [[Sesión - falsificación de JWT]]
 >
 > 1. El token es HS256 (simétrico). Si el secreto es débil, lo crackeo offline.
 > 2. `hashcat -a 0 -m 16500 <jwt> jwt.secrets.list` → obtengo el secreto (p. ej. `secret1`).
@@ -61,7 +61,7 @@ Firma no verificada → `alg:none` → clave simétrica débil (crackeo) → iny
 ### JWT authentication bypass via jwk header injection
 
 > [!example]- Solución
-> **Aísla:** inyección jwk → [[JWT - inyección de clave en header]]
+> **Aísla:** inyección jwk → [[Sesión - falsificación de JWT]]
 >
 > 1. El server lee la clave pública del propio header `jwk` del token en vez de una lista fija: confía en lo que yo le mando.
 > 2. En JWT Editor genero un par RSA, cambio `"sub":"administrator"` y uso "Attack → Embedded JWK": embebe mi pública en el header y firma con mi privada.
@@ -72,7 +72,7 @@ Firma no verificada → `alg:none` → clave simétrica débil (crackeo) → iny
 ### JWT authentication bypass via jku header injection
 
 > [!example]- Solución
-> **Aísla:** [[JWT - inyección de clave en header]]
+> **Aísla:** [[Sesión - falsificación de JWT]]
 >
 > 1. Igual que `jwk` pero la clave no va embebida: el header `jku` apunta a una **URL** con un JWK Set, y el server la descarga.
 > 2. Genero un par RSA, alojo mi JWK Set público en el exploit server, y pongo `jku` apuntando ahí.
@@ -84,7 +84,7 @@ Firma no verificada → `alg:none` → clave simétrica débil (crackeo) → iny
 ### JWT authentication bypass via kid header path traversal
 
 > [!example]- Solución
-> **Aísla:** [[JWT - inyección de clave en header]]
+> **Aísla:** [[Sesión - falsificación de JWT]]
 >
 > 1. El header `kid` se usa como **ruta de archivo** de la clave de verificación. Con path traversal puedo apuntar a un archivo cuyo contenido yo conozca.
 > 2. Apunto a un archivo de contenido predecible y vacío efectivo: `kid=../../../../../../dev/null` → la clave leída es vacía.
@@ -96,7 +96,7 @@ Firma no verificada → `alg:none` → clave simétrica débil (crackeo) → iny
 ### JWT authentication bypass via algorithm confusion
 
 > [!warning] Pasos de memoria — verificar contra el lab (expert)
-> **Aísla:** confusión de algoritmo → [[JWT - confusión de algoritmo]]
+> **Aísla:** confusión de algoritmo → [[Sesión - falsificación de JWT]]
 >
 > 1. El server firma con RS256 (asimétrico) y verifica con su **clave pública**, que está expuesta en `/jwks.json`.
 > 2. Confusión: si fuerzo `alg:HS256`, el server puede usar esa **pública como secreto HMAC**. Yo también la tengo → puedo firmar.
@@ -109,7 +109,7 @@ Firma no verificada → `alg:none` → clave simétrica débil (crackeo) → iny
 ### JWT authentication bypass via algorithm confusion with no exposed key
 
 > [!warning] Pasos de memoria — verificar contra el lab (expert)
-> **Aísla:** [[JWT - confusión de algoritmo]]
+> **Aísla:** [[Sesión - falsificación de JWT]]
 >
 > 1. Misma confusión RS256→HS256 pero **sin** `/jwks.json`: hay que **derivar** la pública de dos tokens RS256 firmados.
 > 2. Con `rsa_sign2n` (del toolkit `jwt_forgery`) y dos JWT capturados, calculo candidatos de la clave pública en PEM.
@@ -120,8 +120,8 @@ Firma no verificada → `alg:none` → clave simétrica débil (crackeo) → iny
 
 ## Qué me llevo
 
-- [ ] Validar → [[JWT - firma no verificada]] · [[JWT - alg none]] · [[JWT - clave débil crackeada]] · [[JWT - inyección de clave en header]] · [[JWT - confusión de algoritmo]] (`probado:` → fecha, `contexto: portswigger-academy`)
-- [ ] Headers y ataques (`alg`, `jwk`, `jku`, `kid`, `x5u`) → [[JWT - headers - matriz de referencia]]
+- [ ] Validar → [[Sesión - falsificación de JWT]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Headers y ataques (`alg`, `jwk`, `jku`, `kid`, `x5u`) → [[JWT - matriz de referencia]]
 
 ## Notas
 

@@ -24,7 +24,7 @@ Máquina **Corrosion 1** de VulnHub (Linux, Fácil). Cadena **web → root**: un
 
 ## Foothold — LFI → log poisoning
 
-> **Técnica:** [[MOC - File inclusion]] · [[Path traversal - matriz de referencia]] · [[LFI a RCE - log poisoning]]
+> **Técnica:** [[MOC - File inclusion]] · [[Path traversal - matriz de referencia]] · [[LFI - de lectura a RCE]]
 >
 > 1. `randylogs.php?file=/etc/passwd` → **LFI**.
 > 2. **Log poisoning** en `auth.log`: el cliente `ssh` ya no deja meter caracteres raros en el usuario, así que inyecto por `nc`:
@@ -38,7 +38,7 @@ Máquina **Corrosion 1** de VulnHub (Linux, Fácil). Cadena **web → root**: un
 
 ## Lateral — ZIP crackeado
 
-> **Técnica:** [[Cracking de hashes - matriz de referencia]] (zip2john) · [[Búsqueda de credenciales en Linux - matriz de referencia]]
+> **Técnica:** [[Cracking offline - matriz de referencia]] (zip2john) · [[Búsqueda de credenciales en Linux - matriz de referencia]]
 >
 > 1. `/var/user_backup.zip` → `zip2john` + rockyou → pass. Dentro: claves SSH, una password y `easysysinfo.c`.
 > 2. **Confirma:** SSH como el user; `user.txt`.
@@ -57,7 +57,7 @@ Máquina **Corrosion 1** de VulnHub (Linux, Fácil). Cadena **web → root**: un
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[LFI a RCE - log poisoning]] · [[Binario de sudo reemplazable]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-corrosion1`)
+- [ ] Técnicas que alimenta este box → [[LFI - de lectura a RCE]] · [[Binario de sudo reemplazable]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-corrosion1`)
 - [ ] Candidato a fila de matriz (`[[MOC - File inclusion]]`): **log poisoning vía `nc` al puerto SSH** cuando el cliente ssh sanea el username (comparte idea con [[@htb-trick]] y [[@htb-sniper]]).
 - [ ] Candidato a fila de matriz (`[[Enumeración de privesc Linux - matriz de referencia]]`): **binario de sudo reemplazable** (no editable pero sí sustituible por permiso en el dir) — comparte con [[@vulnyx-swamp]] método 2.
 

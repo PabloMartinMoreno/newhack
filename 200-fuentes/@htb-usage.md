@@ -24,7 +24,7 @@ Máquina **Usage** de HackTheBox (Linux, Fácil, retirada). Cadena **web → roo
 
 ## Foothold — SQLi → laravel-admin RCE
 
-> **Técnica:** [[MOC - SQL injection]] · [[SQLi - canal ciego booleano]] · [[sqlmap]] · [[MOC - File upload]] · [[File upload bypass - matriz de referencia]]
+> **Técnica:** [[MOC - SQL injection]] · [[SQLi - canal booleano ciego]] · [[sqlmap]] · [[MOC - File upload]] · [[File upload bypass - matriz de referencia]]
 >
 > 1. `/forget-password` responde distinto para email existente/inexistente → **SQLi ciega**. `sqlmap -r reset.req -p email --level 3 -D usage_blog -T admin_users --dump` → hash bcrypt → `john` → `whatever1`.
 > 2. `admin.usage.htb` corre **laravel-admin 1.8.18** → **CVE-2023-24249** (upload arbitrario). Subo `shell.jpg` y cambio `filename` a `shell.jpg.php` en Burp.
@@ -60,7 +60,7 @@ Máquina **Usage** de HackTheBox (Linux, Fácil, retirada). Cadena **web → roo
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[SQLi - canal ciego booleano]] · [[Reutilización de contraseñas]] · [[7-Zip - listfile y symlink para lectura privilegiada]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-usage`)
+- [ ] Técnicas que alimenta este box → [[SQLi - canal booleano ciego]] · [[Reutilización de contraseñas]] · [[7-Zip - listfile y symlink para lectura privilegiada]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-usage`)
 - [ ] Candidato a zettel: **7-Zip `@listfile` + symlink** — un `7za` privilegiado sobre `*` lee un archivo sensible porque `@id_rsa` (symlink) se interpreta como listfile y su contenido sale por el error. Enlace naranja arriba.
 - [ ] Candidato a fila de matriz (`[[File upload bypass - matriz de referencia]]`): **doble extensión `.jpg.php`** en el `filename` (CVE-2023-24249 laravel-admin).
 

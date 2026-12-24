@@ -25,7 +25,7 @@ Inyectar en el mensaje → manipular el handshake (y evadir filtro con XFF) → 
 ### Manipulating WebSocket messages to exploit vulnerabilities
 
 > [!example]- Solución
-> **Aísla:** inyección en el canal → [[WebSocket - inyección en mensajes]]
+> **Aísla:** inyección en el canal → [[WebSocket - confianza del canal]]
 >
 > 1. El chat de soporte manda JSON por WebSocket (`{"message":"..."}`). Lo que escribo se guarda y se muestra al agente de soporte sin sanear.
 > 2. Intercepto el mensaje WS con Burp (pestaña WebSockets) y reemplazo el texto por un payload XSS.
@@ -37,7 +37,7 @@ Inyectar en el mensaje → manipular el handshake (y evadir filtro con XFF) → 
 ### Manipulating the WebSocket handshake to exploit vulnerabilities
 
 > [!example]- Solución
-> **Aísla:** manipular handshake → [[WebSocket - inyección en mensajes]]
+> **Aísla:** manipular handshake → [[WebSocket - confianza del canal]]
 >
 > 1. El mismo XSS ahora lo filtra un WAF; al dispararlo, bloquea por **IP**.
 > 2. El bloqueo se resetea reconectando con otra IP aparente: reabro el **handshake** agregando `X-Forwarded-For`.
@@ -49,7 +49,7 @@ Inyectar en el mensaje → manipular el handshake (y evadir filtro con XFF) → 
 ### Cross-site WebSocket hijacking
 
 > [!example]- Solución
-> **Aísla:** CSWSH → [[WebSocket - cross-site hijacking]]
+> **Aísla:** CSWSH → [[WebSocket - secuestro entre sitios]]
 >
 > 1. El handshake WS se autentica solo por **cookie** y **no** valida `Origin` ni lleva token CSRF: cualquier sitio puede abrir el WS con las credenciales de la víctima.
 > 2. En el exploit server armo JS que abre un WebSocket a la víctima, manda `READY` para pedir el historial de chat, y exfiltra cada mensaje recibido a Collaborator.
@@ -65,7 +65,7 @@ Inyectar en el mensaje → manipular el handshake (y evadir filtro con XFF) → 
 
 ## Qué me llevo
 
-- [ ] Validar → [[WebSocket - inyección en mensajes]] · [[WebSocket - cross-site hijacking]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Validar → [[WebSocket - confianza del canal]] · [[WebSocket - secuestro entre sitios]] (`probado:` → fecha, `contexto: portswigger-academy`)
 - [ ] Hueco azul: el canal WS no lo inspecciona ninguna fuente (documentado en [[MOC - WebSocket]])
 
 ## Notas

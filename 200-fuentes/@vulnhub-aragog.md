@@ -34,7 +34,7 @@ Máquina **Aragog** de VulnHub (Linux, Fácil, temática Harry Potter). Cadena *
 
 ## Lateral — creds de WordPress
 
-> **Técnica:** [[Búsqueda de credenciales en Linux - matriz de referencia]] (wp-config) · [[Cracking de hashes - matriz de referencia]]
+> **Técnica:** [[Búsqueda de credenciales en Linux - matriz de referencia]] (wp-config) · [[Cracking offline - matriz de referencia]]
 >
 > 1. `config-default.php` (apuntado por `wp-config.php`) tiene las creds de MySQL. `select * from wp_users` → hash → `john` + rockyou.
 > 2. **Confirma:** `ssh hagrid98@...` con la pass crackeada.

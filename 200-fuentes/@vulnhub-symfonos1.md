@@ -24,7 +24,7 @@ SMB `anonymous` da pistas de pass → `smbclient` como `helios:qwerty` → `todo
 
 ## Foothold — SMB → mail-masta LFI → SMTP poisoning
 
-> **Técnica:** [[SMB - enumeración de recursos]] · [[WordPress - plugins vulnerables]] · [[MOC - File inclusion]] · [[LFI a RCE - log poisoning]] (variante `/var/mail`)
+> **Técnica:** [[SMB - matriz de referencia]] · [[WordPress - plugins vulnerables]] · [[MOC - File inclusion]] · [[LFI - de lectura a RCE]] (variante `/var/mail`)
 >
 > 1. SMB anónimo → nota con posibles passwords; `smbclient //.../helios -U helios` (`qwerty`) → `todo.txt` → ruta `/h3l105` → vhost `symfonos.local`.
 > 2. Plugin **mail-masta**: `.../count_of_send.php?pl=/etc/passwd` → **LFI**. `pl=/var/mail/helios` lee el buzón.
@@ -45,8 +45,8 @@ SMB `anonymous` da pistas de pass → `smbclient` como `helios:qwerty` → `todo
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[LFI a RCE - log poisoning]] (vía `/var/mail`) · [[PATH hijacking]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-symfonos1`)
-- [ ] Candidato a fila de matriz (`[[LFI a RCE - log poisoning]]`): **envenenamiento vía SMTP/`/var/mail`** — inyectás PHP en el cuerpo del mail por telnet:25 y lo incluís desde el buzón del usuario. Variante poco vista frente a `access.log`.
+- [ ] Técnicas que alimenta este box → [[LFI - de lectura a RCE]] (vía `/var/mail`) · [[PATH hijacking]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-symfonos1`)
+- [ ] Candidato a fila de matriz (`[[LFI - de lectura a RCE]]`): **envenenamiento vía SMTP/`/var/mail`** — inyectás PHP en el cuerpo del mail por telnet:25 y lo incluís desde el buzón del usuario. Variante poco vista frente a `access.log`.
 - [ ] Candidato a fila de matriz (`[[WordPress - plugins vulnerables]]`): **mail-masta** LFI.
 
 ## Notas

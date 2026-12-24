@@ -24,7 +24,7 @@ SMB `anonymous` → `log.txt` (user `aeolus`, backup `shadow.bak`) → **ProFTPd
 
 ## Foothold — ProFTPd mod_copy → shadow
 
-> **Técnica:** [[SMB - enumeración de recursos]] · [[ProFTPd mod_copy - copia sin autenticación]] · [[Cracking de hashes - matriz de referencia]]
+> **Técnica:** [[SMB - matriz de referencia]] · [[ProFTPd mod_copy - copia sin autenticación]] · [[Cracking offline - matriz de referencia]]
 >
 > 1. SMB anónimo → `log.txt`: user `aeolus`, y `cat /etc/shadow > /var/backups/shadow.bak`.
 > 2. **ProFTPd 1.3.5 mod_copy** (CVE-2015-3306): sin login, `site cpfr /var/backups/shadow.bak` + `site cpto /home/aeolus/share/x` → copio al share leíble por `anonymous`.
@@ -35,7 +35,7 @@ SMB `anonymous` → `log.txt` (user `aeolus`, backup `shadow.bak`) → **ProFTPd
 
 ## Lateral — LibreNMS interno
 
-> **Técnica:** [[Reenvío de puertos local y remoto]] · [[LibreNMS - addhost command injection]] · [[Enumeración de servicios internos]]
+> **Técnica:** [[Reenvío de puertos local y remoto]] · [[Command injection - canal directo]] · [[Escaneo - identificación de servicio y versión]]
 >
 > 1. `ss -nat` → `127.0.0.1:8080` (LibreNMS, inusual en loopback). `ssh -L 8080:localhost:8080 aeolus@...`.
 > 2. Login LibreNMS (`aeolus:sergioteamo`) → **addhost command injection**: en `community` pongo `'$(...reverse shell...) #`, lo disparo en *devices → add → SNMP → run*.
@@ -55,7 +55,7 @@ SMB `anonymous` → `log.txt` (user `aeolus`, backup `shadow.bak`) → **ProFTPd
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[ProFTPd mod_copy - copia sin autenticación]] · [[LibreNMS - addhost command injection]] · [[Sudo - abuso de binario permitido (GTFOBins)]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-symfonos2`)
+- [ ] Técnicas que alimenta este box → [[ProFTPd mod_copy - copia sin autenticación]] · [[Command injection - canal directo]] · [[Sudo - abuso de binario permitido (GTFOBins)]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-symfonos2`)
 - [ ] Candidato a zettel: **ProFTPd mod_copy (CVE-2015-3306)** — `site cpfr`/`cpto` copia archivos **sin autenticación**; sirve para exfiltrar `/etc/shadow` o escribir webshells. Enlace naranja arriba.
 - [ ] Candidato a fila de matriz (`[[Sudo - abuso de binario permitido (GTFOBins)]]`): **`mysql -e '\! sh'`** como escape de sudo.
 

@@ -24,7 +24,7 @@ shell en `Blog` (pivot) → `shell_to_meterpreter` → `autoroute` agrega la red
 
 ## Pivoting — Metasploit a través de Blog
 
-> **Técnica:** [[MOC - Movimiento lateral]] · [[Pivoting con Metasploit - autoroute y portfwd]] · [[Metasploit]] · [[Autenticación - fuerza bruta]]
+> **Técnica:** [[MOC - Movimiento lateral]] · [[Metasploit - matriz de referencia]] · [[Metasploit]] · [[MOC - Ataques de contraseña]]
 >
 > 1. Desde la shell en [[@vulnhub-blog]] (`Blog`), la actualizo a **meterpreter** (`nc` a un `multi/handler`, luego `post/multi/manage/shell_to_meterpreter`).
 > 2. **autoroute:** `post/multi/manage/autoroute` detecta y agrega la red interna a la que `Blog` tiene acceso → el scanner de MSF alcanza `Gift`.
@@ -35,7 +35,7 @@ shell en `Blog` (pivot) → `shell_to_meterpreter` → `autoroute` agrega la red
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Pivoting con Metasploit - autoroute y portfwd]] · [[Autenticación - fuerza bruta]] (`probado:` → fecha real **solo si lo corrí**, `contexto: hackmyvm-gift`)
+- [ ] Técnicas que alimenta este box → [[Metasploit - matriz de referencia]] · [[MOC - Ataques de contraseña]] (`probado:` → fecha real **solo si lo corrí**, `contexto: hackmyvm-gift`)
 - [ ] Candidato a zettel: **autoroute vs portfwd** — `autoroute` enruta el tráfico de **módulos MSF** a la red interna; `portfwd` trae un puerto a tu máquina para herramientas externas. Dos capas distintas de pivoting. Enlace naranja arriba.
 
 ## Notas

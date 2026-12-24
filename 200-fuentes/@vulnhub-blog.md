@@ -24,7 +24,7 @@ Máquina **Blog** de VulnHub (Linux, Fácil). Cadena **web → root** de dos sal
 
 ## Foothold — Nibbleblog CVE-2015-6967
 
-> **Técnica:** [[Autenticación - fuerza bruta]] · [[hydra]] · [[MOC - File upload]] · [[Nibbleblog - CVE-2015-6967]]
+> **Técnica:** [[MOC - Ataques de contraseña]] · [[hydra]] · [[MOC - File upload]] · [[Nibbleblog - CVE-2015-6967]]
 >
 > 1. `/my_weblog/admin.php` = login de Nibbleblog. `hydra ... http-post-form` → `admin:kisses`.
 > 2. **CVE-2015-6967:** el plugin *My image* permite subir PHP. La shell queda en `content/private/plugins/my_image/image.php`.

@@ -25,7 +25,7 @@ Detección (romper sintaxis) → extracción de datos → inyección de operador
 ### Detecting NoSQL injection
 
 > [!example]- Solución
-> **Aísla:** detección → [[NoSQL - inyección de sintaxis]]
+> **Aísla:** detección → [[NoSQL - inyección de operador]]
 >
 > 1. El filtro de categoría va a una query MongoDB. Inyecto sintaxis para ver si rompe: `category=Gifts'` → error ⇒ mi input entra crudo.
 > 2. Confirmo con un booleano: `Gifts'||'1'=='1` devuelve todos los productos; `Gifts'||'1'=='2` no. Es el oráculo clásico de inyección.
@@ -36,7 +36,7 @@ Detección (romper sintaxis) → extracción de datos → inyección de operador
 ### Exploiting NoSQL injection to extract data
 
 > [!example]- Solución
-> **Aísla:** [[NoSQL - inyección de sintaxis]]
+> **Aísla:** [[NoSQL - inyección de operador]]
 >
 > 1. Sé que el filtro es inyectable. Quiero ver productos **no publicados** (`released == 0`), que la app oculta.
 > 2. Construyo la condición dentro del JS que corre la query: `Gifts'&&this.released==0||'1'=='1`.
@@ -71,8 +71,8 @@ Detección (romper sintaxis) → extracción de datos → inyección de operador
 
 ## Qué me llevo
 
-- [ ] Validar → [[NoSQL - inyección de sintaxis]] · [[NoSQL - inyección de operador]] (`probado:` → fecha, `contexto: portswigger-academy`)
-- [ ] Operadores MongoDB (`$ne`, `$regex`, `$where`, `$gt`) → [[NoSQL - operadores - matriz de referencia]]
+- [ ] Validar → [[NoSQL - inyección de operador]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Operadores MongoDB (`$ne`, `$regex`, `$where`, `$gt`) → [[NoSQL operadores - matriz de referencia]]
 
 ## Notas
 

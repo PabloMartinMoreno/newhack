@@ -24,7 +24,7 @@ app PHP → **CSRF** en cambio de pass (sin pass actual, vía formulario de cont
 
 ## Foothold — CSRF o SQLi de 2º orden → SMB webshell
 
-> **Técnica:** [[MOC - CSRF]] · [[CSRF - matriz de referencia]] · [[SQLi de segundo orden]] · [[MOC - File upload]]
+> **Técnica:** [[MOC - CSRF]] · [[SQLi - inyección de segundo orden]] · [[MOC - File upload]]
 >
 > 1. **Camino A (CSRF):** el cambio de pass no pide la actual y no hay token. Convierto el POST a GET y pego la URL en el formulario de contacto que va a `tyler`; la abre → `tyler:newpassword`.
 > 2. **Camino B (SQLi 2º orden):** registro usuario `hacker' or 0=0 #"`; al loguear con ese nombre, la query devuelve el primer usuario (`tyler`). Igual resultado.
@@ -45,7 +45,7 @@ app PHP → **CSRF** en cambio de pass (sin pass actual, vía formulario de cont
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[CSRF - matriz de referencia]] · [[SQLi de segundo orden]] · [[WSL - abuso del subsistema Linux]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-secnotes`)
+- [ ] Técnicas que alimenta este box → [[MOC - CSRF]] · [[SQLi - inyección de segundo orden]] · [[WSL - abuso del subsistema Linux]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-secnotes`)
 - [ ] Candidato a zettel: **SQLi de segundo orden** — el payload se almacena en el registro y se dispara al loguear (distinto de la SQLi directa). Enlace naranja arriba.
 - [ ] Candidato a zettel: **WSL como superficie de privesc** (`bash.exe` entra como root del subsistema; revisar `history`). Enlace naranja arriba.
 

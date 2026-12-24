@@ -28,7 +28,7 @@ Confirmar la técnica (CL.TE, TE.CL, TE.TE) → explotarla (bypass de control fr
 ### HTTP request smuggling, confirming a CL.TE vulnerability via differential responses
 
 > [!example]- Solución
-> **Aísla:** front usa CL, back usa TE → [[Request smuggling - CL.TE]]
+> **Aísla:** front usa CL, back usa TE → [[Request smuggling - CL.TE y TE.CL]]
 >
 > 1. Front delimita por `Content-Length`, back por `Transfer-Encoding: chunked`. Mando ambos headers.
 > 2. El front lee N bytes (CL); el back lee el chunked, ve el terminador `0`, y lo que sobra queda como **prefijo** de la próxima request.
@@ -51,7 +51,7 @@ Confirmar la técnica (CL.TE, TE.CL, TE.TE) → explotarla (bypass de control fr
 ### HTTP request smuggling, confirming a TE.CL vulnerability via differential responses
 
 > [!example]- Solución
-> **Aísla:** front TE, back CL → [[Request smuggling - TE.CL]]
+> **Aísla:** front TE, back CL → [[Request smuggling - CL.TE y TE.CL]]
 >
 > 1. Al revés: front lee chunked, back lee `Content-Length`.
 > 2. Mando un chunk cuyo tamaño engaña: el back corta por CL dejando el resto como smuggled.
@@ -75,7 +75,7 @@ Confirmar la técnica (CL.TE, TE.CL, TE.TE) → explotarla (bypass de control fr
 ### HTTP request smuggling, obfuscating the TE header (TE.TE)
 
 > [!example]- Solución
-> **Aísla:** ambos TE, uno ofuscado → [[Request smuggling - TE.TE]]
+> **Aísla:** ambos TE, uno ofuscado → [[Request smuggling - CL.TE y TE.CL]]
 >
 > 1. Front y back soportan `Transfer-Encoding`; para desincronizar hay que lograr que **solo uno** lo honre, ofuscando el header.
 > 2. Pruebo variantes hasta que una funcione: `Transfer-Encoding: xchunked`, `Transfer-Encoding:[tab]chunked`, header duplicado, `Transfer-Encoding\n: chunked`, `Transfer-Encoding: chunked` + espacio.
@@ -89,7 +89,7 @@ Confirmar la técnica (CL.TE, TE.CL, TE.TE) → explotarla (bypass de control fr
 ### Exploiting HTTP request smuggling to bypass front-end security controls, CL.TE
 
 > [!warning] Verificar
-> **Aísla:** [[Request smuggling - CL.TE]]
+> **Aísla:** [[Request smuggling - CL.TE y TE.CL]]
 >
 > 1. El front bloquea `/admin`, el back no. Smuggle una request a `/admin` como prefijo colgado.
 > 2. **Forma:** el cuerpo chunked contiene una segunda request `GET /admin ...` que el back procesa como interna.
@@ -100,7 +100,7 @@ Confirmar la técnica (CL.TE, TE.CL, TE.TE) → explotarla (bypass de control fr
 ### Exploiting HTTP request smuggling to bypass front-end security controls, TE.CL
 
 > [!warning] Verificar
-> **Aísla:** [[Request smuggling - TE.CL]]
+> **Aísla:** [[Request smuggling - CL.TE y TE.CL]]
 >
 > 1. Igual que el anterior pero con la variante TE.CL.
 > 2. **Confirma:** acceso a `/admin` y borrado de carlos. Verificar tamaños.
@@ -110,7 +110,7 @@ Confirmar la técnica (CL.TE, TE.CL, TE.TE) → explotarla (bypass de control fr
 ### Exploiting HTTP request smuggling to reveal front-end request rewriting
 
 > [!warning] Verificar
-> **Aísla:** [[Request smuggling - CL.TE]]
+> **Aísla:** [[Request smuggling - CL.TE y TE.CL]]
 >
 > 1. El front agrega headers internos (IP, etc.) que necesito para alcanzar `/admin`.
 > 2. Smuggle una request cuyo cuerpo refleje un parámetro (p. ej. un POST a la búsqueda): la respuesta reflejada me muestra los headers que el front agregó.
@@ -122,7 +122,7 @@ Confirmar la técnica (CL.TE, TE.CL, TE.TE) → explotarla (bypass de control fr
 ### Exploiting HTTP request smuggling to capture other users' requests
 
 > [!warning] Verificar
-> **Aísla:** [[Request smuggling - captura de requests]]
+> **Aísla:** [[MOC - Request smuggling]]
 >
 > 1. Smuggle un prefijo que hace que la **próxima request (de otra víctima)** se almacene en un campo visible, como el comentario de un post.
 > 2. Espero y leo el comentario: contiene la request de la víctima, incluida su cookie de sesión.
@@ -133,7 +133,7 @@ Confirmar la técnica (CL.TE, TE.CL, TE.TE) → explotarla (bypass de control fr
 ### Exploiting HTTP request smuggling to deliver reflected XSS
 
 > [!warning] Verificar
-> **Aísla:** [[Request smuggling - a XSS]]
+> **Aísla:** [[MOC - Request smuggling]]
 >
 > 1. Hay un XSS reflejado en un header (p. ej. `User-Agent`). Normalmente requiere que la víctima mande ese header; con smuggling se lo **impongo**.
 > 2. Smuggle un prefijo con el header malicioso que afecta la próxima request de la víctima, sin que ella interactúe.
@@ -144,7 +144,7 @@ Confirmar la técnica (CL.TE, TE.CL, TE.TE) → explotarla (bypass de control fr
 ### Exploiting HTTP request smuggling to perform web cache poisoning / deception
 
 > [!warning] Verificar (expert)
-> **Aísla:** [[Request smuggling - a cache poisoning]]
+> **Aísla:** [[MOC - Request smuggling]]
 >
 > 1. Smuggle para que una respuesta (p. ej. un redirect a sitio atacante) quede **cacheada** bajo una URL legítima.
 > 2. Cruza con [[@portswigger-web-cache-poisoning-labs]].
@@ -157,7 +157,7 @@ Confirmar la técnica (CL.TE, TE.CL, TE.TE) → explotarla (bypass de control fr
 ### HTTP/2 request smuggling via H2.CL / H2.TE (downgrade)
 
 > [!warning] Verificar (expert)
-> **Aísla:** downgrade HTTP/2→1.1 → [[Request smuggling - HTTP2 downgrade]]
+> **Aísla:** downgrade HTTP/2→1.1 → [[Request smuggling - degradación de HTTP2]]
 >
 > 1. El front habla HTTP/2 y **degrada** a HTTP/1.1 hacia el back. Si al degradar no recalcula longitudes, puedo colar un `content-length`/`transfer-encoding` dentro de un header H2.
 > 2. Uso el modo HTTP/2 del Repeater para enviar headers H2 con valores que al degradarse crean el desajuste.
@@ -168,7 +168,7 @@ Confirmar la técnica (CL.TE, TE.CL, TE.TE) → explotarla (bypass de control fr
 ### HTTP/2 request smuggling via CRLF injection
 
 > [!warning] Verificar (expert)
-> **Aísla:** [[Request smuggling - HTTP2 downgrade]]
+> **Aísla:** [[Request smuggling - degradación de HTTP2]]
 >
 > 1. HTTP/2 permite `\r\n` dentro del valor de un header; al degradar a H1 eso se interpreta como **separador de headers**.
 > 2. Inyecto `\r\n` en un header H2 para introducir headers smuggled tras el downgrade.
@@ -179,7 +179,7 @@ Confirmar la técnica (CL.TE, TE.CL, TE.TE) → explotarla (bypass de control fr
 ### Response queue poisoning via HTTP/2 request smuggling
 
 > [!warning] Verificar (expert)
-> **Aísla:** [[Request smuggling - response queue poisoning]]
+> **Aísla:** [[MOC - Request smuggling]]
 >
 > 1. Desincronizo la **cola de respuestas**: tras el smuggle, cada cliente recibe la respuesta destinada a otro.
 > 2. Capturo respuestas de admins/otros usuarios (alto impacto, captura masiva).
@@ -189,8 +189,8 @@ Confirmar la técnica (CL.TE, TE.CL, TE.TE) → explotarla (bypass de control fr
 
 ## Qué me llevo
 
-- [ ] Validar → [[Request smuggling - CL.TE]] · [[Request smuggling - TE.CL]] · [[Request smuggling - TE.TE]] · [[Request smuggling - HTTP2 downgrade]] (`probado:` → fecha, `contexto: portswigger-academy`)
-- [ ] Ofuscaciones de `Transfer-Encoding` y formas CL.TE/TE.CL → [[Request smuggling - desajustes - matriz de referencia]]
+- [ ] Validar → [[Request smuggling - CL.TE y TE.CL]] · [[Request smuggling - degradación de HTTP2]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Ofuscaciones de `Transfer-Encoding` y formas CL.TE/TE.CL → [[Request smuggling - matriz de sondeo]]
 - [ ] Teoría de delimitación → [[HTTP - delimitación del cuerpo]]
 - [ ] Hueco de detección (correlación front/back por conexión no cabe en una fuente) anotado en [[MOC - Request smuggling]]
 

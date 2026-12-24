@@ -24,7 +24,7 @@ Máquina **Sauna** de HackTheBox (Windows, AD, Fácil, retirada). Cadena **web �
 
 ## Foothold — AS-REP Roasting
 
-> **Técnica:** [[MOC - AD enumeración]] · [[AS-REP Roasting]] · [[Generación de listas de usuarios - matriz de referencia]] · [[Cracking de hashes - matriz de referencia]]
+> **Técnica:** [[MOC - AD enumeración]] · [[AS-REP Roasting]] · [[Generación de listas de usuarios - matriz de referencia]] · [[Cracking offline - matriz de referencia]]
 >
 > 1. LDAP anónimo y SMB null no dan nada. En `about.html` hay nombres completos del equipo → `username-anarchy` genera `fsmith`, `f.smith`, etc.
 > 2. **AS-REP Roast:** `impacket-GetNPUsers egotistical-bank.local/ -request -no-pass -usersfile unames.txt` → `fsmith` tiene **pre-auth deshabilitada** → hash `$krb5asrep$`. `hashcat -m 18200 rockyou` → `Thestrokes23`.

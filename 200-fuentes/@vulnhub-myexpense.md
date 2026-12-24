@@ -24,7 +24,7 @@ Login (`samuel` inactivo) → `/admin/admin.php` panel de usuarios → "Sign up"
 
 ## Acceso — bypass de disabled + XSS almacenado
 
-> **Técnica:** [[MOC - XSS]] · [[XSS almacenado - robo de sesión]] · [[Bypass de restricción client-side (disabled/hidden)]]
+> **Técnica:** [[MOC - Cross-site scripting]] · [[XSS - almacenado]] · [[Bypass de restricción client-side (disabled/hidden)]]
 >
 > 1. El botón "Sign up" está `disabled` en el HTML → lo borro en DevTools y registro un user de prueba.
 > 2. El nombre de usuario se refleja sin sanitizar en `admin.php` → **XSS almacenado**. Payload de exfiltración de cookie:
@@ -40,7 +40,7 @@ Login (`samuel` inactivo) → `/admin/admin.php` panel de usuarios → "Sign up"
 
 ## Pivote — forzar la acción del admin
 
-> **Técnica:** [[MOC - XSS]] · [[XSS - acción forzada en el navegador de la víctima]]
+> **Técnica:** [[MOC - Cross-site scripting]] · [[XSS - almacenado]]
 >
 > 1. Reusar la cookie falla: *"as an administrator, you can be authenticated only once a time"*.
 > 2. En vez de robar la sesión, uso el **XSS para que el propio navegador del admin** dispare la acción privilegiada:
@@ -54,7 +54,7 @@ Login (`samuel` inactivo) → `/admin/admin.php` panel de usuarios → "Sign up"
 
 ## Explotación — SQLi UNION
 
-> **Técnica:** [[MOC - SQL injection]] · [[SQLi UNION - extracción de datos]] · [[Cracking de hashes - matriz de referencia]]
+> **Técnica:** [[MOC - SQL injection]] · [[SQLi - canal UNION]] · [[Cracking offline - matriz de referencia]]
 >
 > 1. El param `id` del aprobador es **SQLi**: `?id=2 UNION SELECT 1,database()` → `myexpense`.
 > 2. `?id=2 UNION SELECT 1,GROUP_CONCAT(username,0x3a,password) FROM user` → `pbaudouin:<md5>`.
@@ -65,9 +65,9 @@ Login (`samuel` inactivo) → `/admin/admin.php` panel de usuarios → "Sign up"
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[XSS almacenado - robo de sesión]] · [[XSS - acción forzada en el navegador de la víctima]] · [[SQLi UNION - extracción de datos]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-myexpense`)
+- [ ] Técnicas que alimenta este box → [[XSS - almacenado]] · [[SQLi - canal UNION]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-myexpense`)
 - [ ] Candidato a zettel: **cuando el session hijack falla (sesión única), usar el XSS para forzar la acción** en el navegador de la víctima en vez de robar la cookie. Enlace naranja arriba.
-- [ ] Candidato a fila de matriz (`[[MOC - XSS]]`): **bypass de `disabled`/`hidden`** del lado cliente (DevTools) para habilitar funcionalidad.
+- [ ] Candidato a fila de matriz (`[[MOC - Cross-site scripting]]`): **bypass de `disabled`/`hidden`** del lado cliente (DevTools) para habilitar funcionalidad.
 
 ## Notas
 

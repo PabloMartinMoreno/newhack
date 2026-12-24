@@ -24,7 +24,7 @@ Máquina **Trick** de HackTheBox (Linux, Media, retirada). Cadena **DNS → root
 
 ## Reconocimiento — AXFR y vhosts
 
-> **Técnica:** [[MOC - DNS]] · [[DNS - transferencia de zona (AXFR)]] · [[Fuzzing de vhosts]]
+> **Técnica:** [[DNS - matriz de referencia]] · [[Fuzzing de subdominios y vhosts - matriz de referencia]]
 >
 > 1. `dig -x` → `trick.htb`. `dig @... axfr trick.htb` → **AXFR permitida** → `preprod-payroll.trick.htb`.
 > 2. `preprod-payroll` cae por SQLi (`' or 1=1;-- -`) pero es **rabbit hole**. Fuzz de `Host:` → `preprod-marketing.trick.htb`.
@@ -33,7 +33,7 @@ Máquina **Trick** de HackTheBox (Linux, Media, retirada). Cadena **DNS → root
 
 ## Foothold — LFI con bypass → log poisoning
 
-> **Técnica:** [[MOC - File inclusion]] · [[Path traversal - matriz de referencia]] (bypass `....//`) · [[LFI a RCE - log poisoning]]
+> **Técnica:** [[MOC - File inclusion]] · [[Path traversal - matriz de referencia]] (bypass `....//`) · [[LFI - de lectura a RCE]]
 >
 > 1. `preprod-marketing` usa `?page=`. Los `../` se filtran, pero **`....//`** (duplicado) evade el reemplazo:
 >    ```http
@@ -59,7 +59,7 @@ Máquina **Trick** de HackTheBox (Linux, Media, retirada). Cadena **DNS → root
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[DNS - transferencia de zona (AXFR)]] · [[LFI a RCE - log poisoning]] · [[fail2ban - abuso de actionban]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-trick`)
+- [ ] Técnicas que alimenta este box → [[DNS - matriz de referencia]] · [[LFI - de lectura a RCE]] · [[fail2ban - abuso de actionban]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-trick`)
 - [ ] Candidato a fila de matriz (`[[Path traversal - matriz de referencia]]`): **bypass `....//`** (duplicar los `../` para sobrevivir al reemplazo single-pass).
 - [ ] Candidato a zettel: **fail2ban actionban escribible + sudo restart** — el grupo con write en `action.d` ejecuta como root al disparar un ban. Enlace naranja arriba.
 

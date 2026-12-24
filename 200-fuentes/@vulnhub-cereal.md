@@ -24,7 +24,7 @@ enum de vhost en `:44441` → `secure.cereal.ctf` con un "ping" que recibe un ob
 
 ## Foothold — deserialización insegura
 
-> **Técnica:** [[MOC - Deserialización]] · [[Deserialización PHP - gadget propio]] · [[Fuzzing de vhosts]] · [[Archivos .bak - fuga de código fuente]]
+> **Técnica:** [[MOC - Deserialización]] · [[Deserialización - cadena de gadgets]] · [[Fuzzing de subdominios y vhosts - matriz de referencia]] · [[Archivos .bak - fuga de código fuente]]
 >
 > 1. `gobuster vhost` en `:44441` → `secure.cereal.ctf` con un form de ping; el param `obj` es un objeto PHP serializado (`O:8:"pingTest":...`).
 > 2. `ffuf` halla `index.php.bak`: `unserialize($_POST['obj'])` → `$obj->validate()`; si `$isValid` es true, `ping()` hace `shell_exec("ping -c 3 ".$this->ipAddress)`.
@@ -50,7 +50,7 @@ enum de vhost en `:44441` → `secure.cereal.ctf` con un "ping" que recibe un ob
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Deserialización PHP - gadget propio]] · [[Abuso de cron - symlink a /etc/passwd]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-cereal`)
+- [ ] Técnicas que alimenta este box → [[Deserialización - cadena de gadgets]] · [[Abuso de cron - symlink a /etc/passwd]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-cereal`)
 - [ ] Candidato a zettel: **cron `chown -R` + symlink** — apuntar un symlink a `/etc/passwd` desde el dir que el cron chownea → te vuelve dueño/escribible el archivo sensible. Enlace naranja arriba.
 - [ ] Candidato a fila de matriz: **`.bak` de PHP** como fuga de código fuente que habilita el gadget de deserialización.
 

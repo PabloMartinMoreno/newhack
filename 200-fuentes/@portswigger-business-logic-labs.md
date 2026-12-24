@@ -97,7 +97,7 @@ Controles de cliente (precio, cantidad) → reglas de negocio mal impuestas (cup
 ### Weak isolation on a dual-use endpoint
 
 > [!example]- Solución
-> **Aísla:** endpoint de doble uso → [[Broken access control - escalada de rol]]
+> **Aísla:** endpoint de doble uso → [[Control de acceso - escalada vertical]]
 >
 > 1. El cambio de password sirve para uno mismo **y** para admin, según el campo `username`. El dev confió en `current-password`.
 > 2. Intercepto el POST, **borro** el parámetro `current-password` y pongo `username=administrator`.

@@ -24,7 +24,7 @@ Máquina **Sau** de HackTheBox (Linux, Fácil, retirada). Cadena **web → root*
 
 ## Foothold — SSRF → Maltrail RCE
 
-> **Técnica:** [[MOC - SSRF]] · [[SSRF - matriz de referencia]] · [[CVE-2023-27163 - Request Baskets SSRF]] · [[Maltrail v0.53 - RCE no autenticada]]
+> **Técnica:** [[MOC - SSRF]] · [[CVE-2023-27163 - Request Baskets SSRF]] · [[Maltrail v0.53 - RCE no autenticada]]
 >
 > 1. 80 filtrado; 55555 = **Request Baskets 1.2.1**. **CVE-2023-27163:** creo un basket con `forward_url=http://127.0.0.1:80` + proxy on → acceder a `/gpgdps` hace que el server pida el 80 interno. Detrás: **Maltrail v0.53**.
 > 2. **RCE** en el login de Maltrail (inyección de comando en `username`):
@@ -47,7 +47,7 @@ Máquina **Sau** de HackTheBox (Linux, Fácil, retirada). Cadena **web → root*
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[SSRF - matriz de referencia]] · [[Sudo - escape de pager (GTFOBins)]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-sau`)
+- [ ] Técnicas que alimenta este box → [[MOC - SSRF]] · [[Sudo - escape de pager (GTFOBins)]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-sau`)
 - [ ] Candidato a zettel: **SSRF como pivot a servicio filtrado** — el SSRF no es el objetivo, es el túnel para alcanzar `localhost:80` (Maltrail). Patrón recurrente.
 - [ ] Candidato a fila de matriz (`[[Enumeración de privesc Linux - matriz de referencia]]`): **`sudo <cmd> | pager` → `!sh`** (GTFOBins: `systemctl`, `journalctl`, `git`, `man`, etc.). Enlace naranja arriba.
 

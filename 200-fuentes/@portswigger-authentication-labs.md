@@ -25,7 +25,7 @@ Enumeración de usuario (respuesta distinta, sutil, por timing, por bloqueo de c
 ### Username enumeration via different responses
 
 > [!example]- Solución
-> **Aísla:** enumeración → [[Enumeración de usuarios por discrepancia]]
+> **Aísla:** enumeración → [[Autenticación - enumeración de usuarios]]
 >
 > 1. El login devuelve "Invalid username" vs "Incorrect password": distingue si el usuario existe.
 > 2. Intruder (Sniper) sobre `username` con el diccionario de candidatos; el que **no** diga "Invalid username" existe.
@@ -37,7 +37,7 @@ Enumeración de usuario (respuesta distinta, sutil, por timing, por bloqueo de c
 ### Username enumeration via subtly different responses
 
 > [!example]- Solución
-> **Aísla:** [[Enumeración de usuarios por discrepancia]]
+> **Aísla:** [[Autenticación - enumeración de usuarios]]
 >
 > 1. El mensaje de error es casi idéntico siempre, con una diferencia mínima (un punto final, un espacio).
 > 2. En Intruder, uso "Grep - Extract" o comparo la **longitud** de respuesta para cazar la anomalía.
@@ -49,7 +49,7 @@ Enumeración de usuario (respuesta distinta, sutil, por timing, por bloqueo de c
 ### Username enumeration via response timing
 
 > [!example]- Solución
-> **Aísla:** enumeración por timing → [[Enumeración de usuarios por discrepancia]]
+> **Aísla:** enumeración por timing → [[Autenticación - enumeración de usuarios]]
 >
 > 1. El server solo verifica el password **si el usuario existe** → esa comprobación tarda; con un password largo la diferencia de tiempo es medible.
 > 2. Hay bloqueo por IP, pero se evade con `X-Forwarded-For` (lo confía).
@@ -74,7 +74,7 @@ Enumeración de usuario (respuesta distinta, sutil, por timing, por bloqueo de c
 ### Username enumeration via account lock
 
 > [!example]- Solución
-> **Aísla:** [[Enumeración de usuarios por discrepancia]]
+> **Aísla:** [[Autenticación - enumeración de usuarios]]
 >
 > 1. Tras varios intentos, **solo** las cuentas que existen se bloquean (mensaje distinto o comportamiento distinto).
 > 2. Intruder lanzando varios intentos por usuario; el que se bloquea existe.
@@ -110,7 +110,7 @@ Enumeración de usuario (respuesta distinta, sutil, por timing, por bloqueo de c
 ### Brute-forcing a stay-logged-in cookie
 
 > [!example]- Solución
-> **Aísla:** cookie adivinable → [[Gestión de sesión - cookie persistente débil]]
+> **Aísla:** cookie adivinable → [[Sesión - token predecible]]
 >
 > 1. Marco "stay logged in" y miro la cookie: es `base64(username:md5(password))` — estructura reversible y sin secreto server-side.
 > 2. Construyo offline la cookie para cada password candidato de carlos: `base64("carlos:" + md5(password))`.
@@ -122,7 +122,7 @@ Enumeración de usuario (respuesta distinta, sutil, por timing, por bloqueo de c
 ### Offline password cracking
 
 > [!example]- Solución
-> **Aísla:** [[Gestión de sesión - cookie persistente débil]] + [[XSS - almacenado]]
+> **Aísla:** [[Sesión - token predecible]] + [[XSS - almacenado]]
 >
 > 1. Hay un XSS almacenado en comentarios. Lo uso para exfiltrar la cookie "stay-logged-in" de carlos (no es `HttpOnly`).
 > 2. Decodifico base64 → `carlos:<md5>`.
@@ -172,7 +172,7 @@ Enumeración de usuario (respuesta distinta, sutil, por timing, por bloqueo de c
 ### Password reset broken logic
 
 > [!example]- Solución
-> **Aísla:** reset roto → [[Reset de contraseña - lógica rota]]
+> **Aísla:** reset roto → [[Autenticación - abuso de recuperación de contraseña]]
 >
 > 1. Pido reset de mi cuenta y sigo el link. El POST final que setea el password lleva un parámetro `username` (además del token).
 > 2. Ese `username` es manipulable y el token no está atado a él: lo cambio a `carlos`.
@@ -184,7 +184,7 @@ Enumeración de usuario (respuesta distinta, sutil, por timing, por bloqueo de c
 ### Password reset poisoning via middleware
 
 > [!example]- Solución
-> **Aísla:** reset poisoning → [[Host header - password reset poisoning]]
+> **Aísla:** reset poisoning → [[Host header - envenenamiento del restablecimiento]]
 >
 > 1. El link de reset se arma con el `Host` (o `X-Forwarded-Host`) de la request que lo origina.
 > 2. Pido el reset de carlos pero envenéno `X-Forwarded-Host: COLLAB`: el mail de carlos llevará un link que apunta a mi Collaborator.
@@ -196,7 +196,7 @@ Enumeración de usuario (respuesta distinta, sutil, por timing, por bloqueo de c
 
 ## Qué me llevo
 
-- [ ] Validar → [[Enumeración de usuarios por discrepancia]] · [[Bypass de MFA]] · [[Reset de contraseña - lógica rota]] · [[Gestión de sesión - cookie persistente débil]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Validar → [[Autenticación - enumeración de usuarios]] · [[Bypass de MFA]] · [[Autenticación - abuso de recuperación de contraseña]] · [[Sesión - token predecible]] (`probado:` → fecha, `contexto: portswigger-academy`)
 - [ ] Cruza con [[MOC - Gestión de sesión]] y [[MOC - Host header]] (reset poisoning)
 
 ## Notas

@@ -34,7 +34,7 @@ Máquina **Networked** de HackTheBox (Linux, Media, retirada). Cadena **web → 
 
 ## Lateral — command injection por nombre de archivo en cron
 
-> **Técnica:** [[MOC - Command injection]] · [[Command injection - matriz de referencia]] · [[Abuso de cron]]
+> **Técnica:** [[MOC - Command injection]] · [[Abuso de cron]]
 >
 > 1. En `/home/guly`: `crontab.guly` corre `check_attack.php` cada 3 min como `guly`. El script hace `exec("nohup /bin/rm -f $path$value ...")` con `$value` = **nombre de archivo sin sanear**.
 > 2. Creo un archivo en `/var/www/html/uploads/` cuyo nombre **es** el payload:
@@ -47,7 +47,7 @@ Máquina **Networked** de HackTheBox (Linux, Media, retirada). Cadena **web → 
 
 ## Root — command injection en ifcfg (network-scripts)
 
-> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (sudo) · [[Command injection - matriz de referencia]]
+> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (sudo) · [[MOC - Command injection]]
 >
 > 1. `sudo -l` → `NOPASSWD: /usr/local/sbin/changename.sh`. El script pide valores y los escribe en `/etc/sysconfig/network-scripts/ifcfg-guly`. La regex `^[a-zA-Z0-9_\ /-]+$` **permite espacios**.
 > 2. En CentOS/RHEL, `ifup` hace *source* de los `ifcfg-*`. Inyecto en `NAME` un valor `algo /bin/bash`: al procesar `NAME=algo /bin/bash`, ejecuta la shell.
@@ -57,8 +57,8 @@ Máquina **Networked** de HackTheBox (Linux, Media, retirada). Cadena **web → 
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[File upload bypass - matriz de referencia]] · [[Command injection - matriz de referencia]] · [[Abuso de cron]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-networked`)
-- [ ] Candidato a fila de matriz (`[[Command injection - matriz de referencia]]`): **nombre de archivo como vector de inyección** (archivo cuyo nombre entra sin sanear a `exec`/`system`).
+- [ ] Técnicas que alimenta este box → [[File upload bypass - matriz de referencia]] · [[MOC - Command injection]] · [[Abuso de cron]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-networked`)
+- [ ] Candidato a fila de matriz (`[[MOC - Command injection]]`): **nombre de archivo como vector de inyección** (archivo cuyo nombre entra sin sanear a `exec`/`system`).
 - [ ] Candidato a zettel: **ifcfg/network-scripts source injection** (archivo que `ifup` incluye como shell). Enlace naranja arriba.
 
 ## Notas

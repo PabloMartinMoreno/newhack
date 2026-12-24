@@ -86,7 +86,7 @@ Salida visible → ciego por retardo → ciego con salida redirigida a archivo s
 ## Qué me llevo
 
 - [ ] Validar en lab → variantes de [[MOC - Command injection]] (`probado:` → fecha, `contexto: portswigger-academy`)
-- [ ] Separadores y comandos por SO → [[Command injection - matriz de referencia]]
+- [ ] Separadores y comandos por SO → [[MOC - Command injection]]
 
 ## Notas
 

@@ -24,7 +24,7 @@ Máquina **Presidential** de VulnHub (Linux, Fácil). Cadena **web → root**: u
 
 ## Foothold — .bak → phpMyAdmin → SSH
 
-> **Técnica:** [[Fuzzing de vhosts]] · [[Archivos .bak - fuga de código fuente]] · [[phpMyAdmin]] · [[Cracking de hashes - matriz de referencia]]
+> **Técnica:** [[Fuzzing de subdominios y vhosts - matriz de referencia]] · [[Archivos .bak - fuga de código fuente]] · [[phpMyAdmin]] · [[Cracking offline - matriz de referencia]]
 >
 > 1. Vhost `datasafe.votenow.local`; `gobuster -x bak` → `config.php.bak` con `votebox:casoj3FFASPsbyoRP`.
 > 2. phpMyAdmin con esas creds → `voting_db` → MD5 de `admin` → `john --format=raw-md5` → `Stella`.

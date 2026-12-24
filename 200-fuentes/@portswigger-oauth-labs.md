@@ -25,7 +25,7 @@ Implicit flow (confianza en datos del cliente) → CSRF de vinculación (sin `st
 ### Authentication bypass via OAuth implicit flow
 
 > [!example]- Solución
-> **Aísla:** confianza en el cliente → [[OAuth - implicit flow inseguro]]
+> **Aísla:** confianza en el cliente → [[OAuth - flujo implícito y token no verificable]]
 >
 > 1. En el implicit flow el token vuelve al cliente y éste crea la sesión con un `POST /authenticate` que incluye `email` + `token`. El dev confía en que ese `email` es el del dueño del token.
 > 2. Logueo con mi cuenta social y capturo ese POST final.
@@ -50,7 +50,7 @@ Implicit flow (confianza en datos del cliente) → CSRF de vinculación (sin `st
 ### OAuth account hijacking via redirect_uri
 
 > [!example]- Solución
-> **Aísla:** redirect_uri débil → [[OAuth - redirect_uri abierto]]
+> **Aísla:** redirect_uri débil → [[OAuth - redirect_uri mal validado]]
 >
 > 1. El `redirect_uri` no se valida estricto: el servidor de autorización manda el `code` a donde yo diga.
 > 2. Armo un link de autorización con `redirect_uri=https://EXPLOIT-SERVER` y se lo mando a la víctima logueada en el proveedor.
@@ -63,7 +63,7 @@ Implicit flow (confianza en datos del cliente) → CSRF de vinculación (sin `st
 ### Stealing OAuth access tokens via an open redirect
 
 > [!example]- Solución
-> **Aísla:** [[OAuth - redirect_uri abierto]] + [[Open redirect]]
+> **Aísla:** [[OAuth - redirect_uri mal validado]] + [[Open redirect]]
 >
 > 1. Ahora `redirect_uri` solo acepta rutas del cliente, pero una de esas rutas tiene un **open redirect**.
 > 2. Encadeno: `redirect_uri=<ruta-del-cliente-con-open-redirect>` que a su vez redirige al exploit server, arrastrando el token (va en el fragmento `#`).
@@ -75,7 +75,7 @@ Implicit flow (confianza en datos del cliente) → CSRF de vinculación (sin `st
 ### Stealing OAuth access tokens via a proxy page
 
 > [!warning] Pasos de memoria — verificar contra el lab
-> **Aísla:** [[OAuth - redirect_uri abierto]]
+> **Aísla:** [[OAuth - redirect_uri mal validado]]
 >
 > 1. Sin open redirect directo: hay que abusar de una **página del cliente** que reenvíe datos (recursos de terceros, `postMessage`, o un iframe anidado) para sacar el fragmento con el token.
 > 2. Apunto `redirect_uri` a esa página y monto el exploit que capta el `postMessage`/recurso y exfiltra el token.
@@ -97,8 +97,8 @@ Implicit flow (confianza en datos del cliente) → CSRF de vinculación (sin `st
 
 ## Qué me llevo
 
-- [ ] Validar → [[OAuth - implicit flow inseguro]] · [[OAuth - redirect_uri abierto]] · [[OAuth - falta de state]] (`probado:` → fecha, `contexto: portswigger-academy`)
-- [ ] Parámetros clave (`redirect_uri`, `state`, `response_type`, `scope`) → [[OAuth - parámetros - matriz de referencia]]
+- [ ] Validar → [[OAuth - flujo implícito y token no verificable]] · [[OAuth - redirect_uri mal validado]] · [[OAuth - falta de state]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Parámetros clave (`redirect_uri`, `state`, `response_type`, `scope`) → [[MOC - OAuth]]
 
 ## Notas
 

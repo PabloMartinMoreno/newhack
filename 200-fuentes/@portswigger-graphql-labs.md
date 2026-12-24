@@ -25,7 +25,7 @@ Query de post privado por ID → campos sensibles en la respuesta de mutación �
 ### Accessing private GraphQL posts
 
 > [!example]- Solución
-> **Aísla:** IDOR vía GraphQL → [[GraphQL - acceso no autorizado]]
+> **Aísla:** IDOR vía GraphQL → [[GraphQL - autorización rota en resolvers]]
 >
 > 1. El blog pide los posts con una query `getBlogPost(id: N)`. Los posts visibles van del 1 en adelante; sospecho de un post oculto.
 > 2. Itero el `id` (bajo y alto) en la query hasta que uno devuelva un post no listado.
@@ -38,7 +38,7 @@ Query de post privado por ID → campos sensibles en la respuesta de mutación �
 ### Accidental exposure of private GraphQL fields
 
 > [!example]- Solución
-> **Aísla:** [[GraphQL - acceso no autorizado]]
+> **Aísla:** [[GraphQL - autorización rota en resolvers]]
 >
 > 1. La UI de login usa una query/mutación que pide pocos campos. Pero el **tipo** del usuario puede tener más.
 > 2. Uso introspección para listar los campos del tipo `User`: aparece `password`.
@@ -51,7 +51,7 @@ Query de post privado por ID → campos sensibles en la respuesta de mutación �
 ### Finding a hidden GraphQL endpoint
 
 > [!example]- Solución
-> **Aísla:** descubrimiento → [[GraphQL - reconocimiento e introspección]]
+> **Aísla:** descubrimiento → [[GraphQL - introspección del esquema]]
 >
 > 1. Pruebo rutas comunes: `/graphql`, `/api`, `/graphql/api`, `/graphql/v1`. Una responde a GraphQL.
 > 2. La introspección está "desactivada": pruebo evadir el filtro. El filtro suele matchear `__schema{` con espacio/newline específico; meto un salto de línea tras `__schema` o lo mando por GET.
@@ -64,7 +64,7 @@ Query de post privado por ID → campos sensibles en la respuesta de mutación �
 ### Bypassing GraphQL brute force protections
 
 > [!example]- Solución
-> **Aísla:** aliases → [[GraphQL - abuso por batching]]
+> **Aísla:** aliases → [[GraphQL - lotes y alias]]
 >
 > 1. El login tiene rate limit por request. Pero GraphQL deja mandar **muchas operaciones del mismo tipo** en una sola request usando **aliases** → un solo request HTTP, cien intentos.
 > 2. Armo la query con un alias por password del diccionario.
@@ -94,8 +94,8 @@ Query de post privado por ID → campos sensibles en la respuesta de mutación �
 
 ## Qué me llevo
 
-- [ ] Validar → [[GraphQL - acceso no autorizado]] · [[GraphQL - reconocimiento e introspección]] · [[GraphQL - abuso por batching]] (`probado:` → fecha, `contexto: portswigger-academy`)
-- [ ] Queries de introspección y bypass → [[GraphQL - introspección - matriz de referencia]]
+- [ ] Validar → [[GraphQL - autorización rota en resolvers]] · [[GraphQL - introspección del esquema]] · [[GraphQL - lotes y alias]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Queries de introspección y bypass → [[GraphQL - matriz de reconocimiento]]
 
 ## Notas
 

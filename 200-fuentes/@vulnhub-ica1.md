@@ -24,7 +24,7 @@ Máquina **ICA 1** de VulnHub (Linux, Fácil). Cadena **web → root**: **qdPM**
 
 ## Foothold — qdPM databases.yml → MySQL → SSH
 
-> **Técnica:** [[qdPM - disclosure de databases.yml]] · [[MariaDB]] · [[Autenticación - fuerza bruta]] · [[hydra]] · [[Reutilización de contraseñas]]
+> **Técnica:** [[qdPM - disclosure de databases.yml]] · [[MySQL - matriz de referencia]] · [[MOC - Ataques de contraseña]] · [[hydra]] · [[Reutilización de contraseñas]]
 >
 > 1. **qdPM 9.2** expone `core/config/databases.yml` → creds de MySQL (`qdpmadmin:...`).
 > 2. `mysql -u qdpmadmin -h ...` → base `staff` → tablas `user`/`login` con passwords en **base64**. Las decodifico.

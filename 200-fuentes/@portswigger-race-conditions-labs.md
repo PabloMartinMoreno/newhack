@@ -28,7 +28,7 @@ Limit overrun (cupón) → bypass de rate limit → multi-endpoint (carrito vs p
 ### Limit overrun race conditions
 
 > [!example]- Solución
-> **Aísla:** limit overrun → [[Race condition - limit overrun]]
+> **Aísla:** limit overrun → [[Race - superación de límite]]
 >
 > 1. El cupón de descuento se valida "una sola vez", pero entre el chequeo y el registro del uso hay una ventana (TOCTOU).
 > 2. Aplico el cupón una vez para capturar la request.
@@ -40,7 +40,7 @@ Limit overrun (cupón) → bypass de rate limit → multi-endpoint (carrito vs p
 ### Bypassing rate limits via race conditions
 
 > [!example]- Solución
-> **Aísla:** [[Race condition - limit overrun]]
+> **Aísla:** [[Race - superación de límite]]
 >
 > 1. El login limita intentos por ventana, pero incrementa el contador **después** de verificar la credencial.
 > 2. Capturo un intento de login y agrupo muchos (cada uno con un password candidato).
@@ -52,7 +52,7 @@ Limit overrun (cupón) → bypass de rate limit → multi-endpoint (carrito vs p
 ### Multi-endpoint race conditions
 
 > [!example]- Solución
-> **Aísla:** multi-endpoint → [[Race condition - multi-endpoint]]
+> **Aísla:** multi-endpoint → [[Race - colisión entre endpoints]]
 >
 > 1. Comprar tiene dos endpoints: agregar al carrito y confirmar el pago. El pago valida el saldo, pero el contenido del carrito puede cambiar entre validación y cobro.
 > 2. Preparo: carrito con algo barato que sí puedo pagar.
@@ -64,7 +64,7 @@ Limit overrun (cupón) → bypass de rate limit → multi-endpoint (carrito vs p
 ### Single-endpoint race conditions
 
 > [!warning] Pasos de memoria — verificar contra el lab
-> **Aísla:** single-endpoint → [[Race condition - multi-endpoint]]
+> **Aísla:** single-endpoint → [[Race - colisión entre endpoints]]
 >
 > 1. El cambio de email crea un "pending email change". Dos cambios disparados a la vez colisionan en el almacenamiento del pendiente.
 > 2. Mando en paralelo dos cambios de email: uno a un dominio cualquiera y otro al dominio privilegiado (`@target-internal`), de modo que el token de confirmación de uno valide el email del otro.
@@ -75,7 +75,7 @@ Limit overrun (cupón) → bypass de rate limit → multi-endpoint (carrito vs p
 ### Exploiting time-sensitive vulnerabilities
 
 > [!example]- Solución
-> **Aísla:** token predecible por tiempo → [[Race condition - ventana temporal]]
+> **Aísla:** token predecible por tiempo → [[Race - subestado oculto]]
 >
 > 1. El token de reset se deriva de un timestamp con poca resolución: dos resets hechos en el **mismo instante** generan el mismo token.
 > 2. Agrupo y mando en paralelo el reset de mi cuenta y el de carlos (single-packet, mismo instante).
@@ -97,7 +97,7 @@ Limit overrun (cupón) → bypass de rate limit → multi-endpoint (carrito vs p
 
 ## Qué me llevo
 
-- [ ] Validar → [[Race condition - limit overrun]] · [[Race condition - multi-endpoint]] · [[Race condition - ventana temporal]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Validar → [[Race - superación de límite]] · [[Race - colisión entre endpoints]] · [[Race - subestado oculto]] (`probado:` → fecha, `contexto: portswigger-academy`)
 - [ ] Técnica single-packet attack (HTTP/2) → entidad [[Burp Suite]], no inline
 
 ## Notas

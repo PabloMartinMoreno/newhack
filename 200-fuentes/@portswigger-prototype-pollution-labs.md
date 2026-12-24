@@ -25,7 +25,7 @@ Cliente: XSS DOM por contaminación → vector alternativo → vía browser APIs
 ### DOM XSS via client-side prototype pollution
 
 > [!example]- Solución
-> **Aísla:** contaminación de cliente → [[Prototype pollution - cliente a XSS DOM]]
+> **Aísla:** contaminación de cliente → [[Prototype pollution - gadget del lado del cliente]]
 >
 > 1. Patrón de 3 piezas: una **fuente** (input que llega al prototipo), un **gadget** (propiedad que el código lee sin tener valor propio) y un **sink** (donde ese valor ejecuta).
 > 2. Fuente: el JS parsea `location.search` a un objeto mergeando claves. Gadget: `config.transport_url` se usa sin valor por defecto y termina en un `<script src>`.
@@ -38,7 +38,7 @@ Cliente: XSS DOM por contaminación → vector alternativo → vía browser APIs
 ### DOM XSS via an alternative prototype pollution vector
 
 > [!example]- Solución
-> **Aísla:** [[Prototype pollution - cliente a XSS DOM]]
+> **Aísla:** [[Prototype pollution - gadget del lado del cliente]]
 >
 > 1. Mismo patrón, pero `__proto__` no sirve (filtrado o no funciona): uso el vector alternativo `constructor.prototype`.
 > 2. Encuentro el gadget (p. ej. `hitCallback` que se invoca como función).
@@ -50,7 +50,7 @@ Cliente: XSS DOM por contaminación → vector alternativo → vía browser APIs
 ### Client-side prototype pollution via browser APIs
 
 > [!warning] Pasos de memoria — verificar contra el lab
-> **Aísla:** [[Prototype pollution - cliente a XSS DOM]]
+> **Aísla:** [[Prototype pollution - gadget del lado del cliente]]
 >
 > 1. La contaminación llega por una **browser API** que parsea la URL (no un parser propio obvio). Uso **DOM Invader** (Burp) para que me señale fuente y gadget.
 > 2. Confirmo el gadget candidato y armo la cadena fuente→gadget→sink que DOM Invader sugiere.
@@ -61,7 +61,7 @@ Cliente: XSS DOM por contaminación → vector alternativo → vía browser APIs
 ### Client-side prototype pollution in third-party libraries
 
 > [!warning] Pasos de memoria — verificar contra el lab
-> **Aísla:** [[Prototype pollution - cliente a XSS DOM]]
+> **Aísla:** [[Prototype pollution - gadget del lado del cliente]]
 >
 > 1. El gadget vive en una **librería externa** cargada por la página.
 > 2. DOM Invader para hallar la fuente de contaminación; identifico qué propiedad lee la librería como sink.
@@ -75,7 +75,7 @@ Cliente: XSS DOM por contaminación → vector alternativo → vía browser APIs
 ### Privilege escalation via server-side prototype pollution
 
 > [!warning] Pasos de memoria — verificar contra el lab
-> **Aísla:** contaminación de servidor → [[Prototype pollution - servidor a escalada]]
+> **Aísla:** contaminación de servidor → [[Prototype pollution - gadget del lado del servidor]]
 >
 > 1. El update de perfil hace un **merge recursivo** del JSON recibido sobre un objeto server-side (Node).
 > 2. Inyecto `__proto__` en el JSON para contaminar `Object.prototype` con una propiedad que la app lea como permiso.
@@ -88,7 +88,7 @@ Cliente: XSS DOM por contaminación → vector alternativo → vía browser APIs
 ### Detecting server-side prototype pollution without polluted property reflection
 
 > [!warning] Pasos de memoria — verificar contra el lab
-> **Aísla:** [[Prototype pollution - servidor a escalada]]
+> **Aísla:** [[Prototype pollution - gadget del lado del servidor]]
 >
 > 1. No hay reflejo de la propiedad contaminada: hay que detectar por **efecto lateral**.
 > 2. Contamino una propiedad que cambie el comportamiento observable del server (código de estado, parsing, headers).
@@ -100,7 +100,7 @@ Cliente: XSS DOM por contaminación → vector alternativo → vía browser APIs
 ### Bypassing flawed input filters for server-side prototype pollution
 
 > [!warning] Pasos de memoria — verificar contra el lab
-> **Aísla:** [[Prototype pollution - servidor a escalada]]
+> **Aísla:** [[Prototype pollution - gadget del lado del servidor]]
 >
 > 1. El server sanea quitando `__proto__`. Uso un vector que el filtro no cubre.
 > 2. Alternativas: `constructor.prototype`, o claves con codificación/duplicado que el filtro remueve mal (deja una).
@@ -112,7 +112,7 @@ Cliente: XSS DOM por contaminación → vector alternativo → vía browser APIs
 ### Remote code execution via server-side prototype pollution
 
 > [!warning] Pasos de memoria — verificar contra el lab (expert)
-> **Aísla:** [[Prototype pollution - servidor a RCE]]
+> **Aísla:** [[Prototype pollution - gadget del lado del servidor]]
 >
 > 1. Contamino una opción que Node termina pasando a `child_process` al spawnear un proceso (p. ej. el build de algo que corre periódicamente).
 > 2. Gadgets típicos: `NODE_OPTIONS` con `--require`/`--eval`, o `shell`/`env` en las opciones de spawn.
@@ -124,7 +124,7 @@ Cliente: XSS DOM por contaminación → vector alternativo → vía browser APIs
 ### Exfiltrating sensitive data via server-side prototype pollution
 
 > [!warning] Pasos de memoria — verificar contra el lab (expert)
-> **Aísla:** [[Prototype pollution - servidor a RCE]]
+> **Aísla:** [[Prototype pollution - gadget del lado del servidor]]
 >
 > 1. Igual que RCE pero orientado a **exfiltrar** la salida de un proceso.
 > 2. Contamino `argv0`/opciones de spawn o un parámetro de red para desviar stdout del proceso a mi Collaborator.
@@ -134,8 +134,8 @@ Cliente: XSS DOM por contaminación → vector alternativo → vía browser APIs
 
 ## Qué me llevo
 
-- [ ] Validar → [[Prototype pollution - cliente a XSS DOM]] · [[Prototype pollution - servidor a escalada]] · [[Prototype pollution - servidor a RCE]] (`probado:` → fecha, `contexto: portswigger-academy`)
-- [ ] Claves (`__proto__` vs `constructor.prototype`), gadgets y sinks → [[Prototype pollution - gadgets - matriz de referencia]]
+- [ ] Validar → [[Prototype pollution - gadget del lado del cliente]] · [[Prototype pollution - gadget del lado del servidor]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Claves (`__proto__` vs `constructor.prototype`), gadgets y sinks → [[Prototype pollution gadgets - matriz de referencia]]
 - [ ] Herramienta DOM Invader → entidad [[Burp Suite]], no inline
 
 ## Notas

@@ -49,7 +49,7 @@ Modificar objeto/tipo serializado (PHP) → abusar de funcionalidad (gadget simp
 ### Using application functionality to exploit insecure deserialization
 
 > [!example]- Solución
-> **Aísla:** gadget de la app → [[Deserialización - gadget de la aplicación]]
+> **Aísla:** gadget de la app → [[Deserialización - cadena de gadgets]]
 >
 > 1. El objeto serializado de sesión tiene un campo `avatar` (ruta de archivo) que la app **borra** al eliminar la cuenta.
 > 2. Edito el objeto poniendo `avatar` = `/home/carlos/morale.txt`.
@@ -61,7 +61,7 @@ Modificar objeto/tipo serializado (PHP) → abusar de funcionalidad (gadget simp
 ### Arbitrary object injection in PHP
 
 > [!warning] Pasos de memoria — verificar contra el lab
-> **Aísla:** inyección de objeto → [[Deserialización - inyección de objeto PHP]]
+> **Aísla:** inyección de objeto → [[Deserialización - manipulación de objeto]]
 >
 > 1. Busco en el fuente (vía info disclosure, p. ej. un `.php~`/comentario) una clase con método mágico peligroso: `CustomTemplate` con un `__destruct` que hace `unlink($this->lock_file_path)`.
 > 2. Fabrico a mano un objeto serializado de esa clase con el campo apuntando al archivo objetivo.
@@ -73,7 +73,7 @@ Modificar objeto/tipo serializado (PHP) → abusar de funcionalidad (gadget simp
 ### Exploiting Java deserialization with Apache Commons
 
 > [!warning] Pasos de memoria — verificar contra el lab (expert)
-> **Aísla:** gadget pre-hecho Java → [[Deserialización - gadget pre-hecho]]
+> **Aísla:** gadget pre-hecho Java → [[Deserialización - cadena de gadgets]]
 >
 > 1. La cookie es un objeto Java serializado (empieza por `rO0AB...` en base64). La app incluye Apache Commons Collections → gadget conocido.
 > 2. Genero la cadena con ysoserial: `java -jar ysoserial.jar CommonsCollections4 'rm /home/carlos/morale.txt' | base64`.
@@ -85,7 +85,7 @@ Modificar objeto/tipo serializado (PHP) → abusar de funcionalidad (gadget simp
 ### Exploiting PHP deserialization with a pre-built gadget chain
 
 > [!warning] Pasos de memoria — verificar contra el lab (expert)
-> **Aísla:** [[Deserialización - gadget pre-hecho]]
+> **Aísla:** [[Deserialización - cadena de gadgets]]
 >
 > 1. Identifico el framework por el fuente/errores (Symfony) y encuentro el **secreto** (`SECRET_KEY`) por info disclosure, porque el token va firmado.
 > 2. Genero la cadena: `phpggc Symfony/RCE4 exec 'rm /home/carlos/morale.txt'`.
@@ -97,7 +97,7 @@ Modificar objeto/tipo serializado (PHP) → abusar de funcionalidad (gadget simp
 ### Exploiting Ruby deserialization using a documented gadget chain
 
 > [!warning] Pasos de memoria — verificar contra el lab (expert)
-> **Aísla:** [[Deserialización - gadget pre-hecho]]
+> **Aísla:** [[Deserialización - cadena de gadgets]]
 >
 > 1. La cookie es un objeto Ruby (Marshal) en base64. Uso la **cadena universal documentada** de Ruby para RCE.
 > 2. Adapto el comando (`rm /home/carlos/morale.txt`) dentro de la cadena pública y la serializo con Marshal → base64.
@@ -109,7 +109,7 @@ Modificar objeto/tipo serializado (PHP) → abusar de funcionalidad (gadget simp
 ### Developing a custom gadget chain for Java deserialization
 
 > [!warning] Pasos de memoria — verificar contra el lab (expert)
-> **Aísla:** gadget a medida → [[Deserialización - gadget a medida]]
+> **Aísla:** gadget a medida → [[Deserialización - cadena de gadgets]]
 >
 > 1. Sin librería con gadget conocido: leo el **fuente de la app** y busco una clase cuyo `readObject`/getter dispare un método peligroso (ejecución, acceso a archivo).
 > 2. Construyo a mano el objeto serializado que, al deserializarse, recorra esa cadena propia de la app.
@@ -120,7 +120,7 @@ Modificar objeto/tipo serializado (PHP) → abusar de funcionalidad (gadget simp
 ### Developing a custom gadget chain for PHP deserialization
 
 > [!warning] Pasos de memoria — verificar contra el lab (expert)
-> **Aísla:** [[Deserialización - gadget a medida]]
+> **Aísla:** [[Deserialización - cadena de gadgets]]
 >
 > 1. Igual que el anterior, en PHP: encadeno métodos mágicos de clases propias (`__wakeup`, `__destruct`, `__toString`) hacia una llamada peligrosa, leyendo el fuente.
 > 2. Fabrico el objeto serializado que dispara la cadena.
@@ -131,7 +131,7 @@ Modificar objeto/tipo serializado (PHP) → abusar de funcionalidad (gadget simp
 ### Using PHAR deserialization to deploy a custom gadget chain
 
 > [!warning] Pasos de memoria — verificar contra el lab (expert)
-> **Aísla:** PHAR → [[Deserialización - PHAR]]
+> **Aísla:** PHAR → [[LFI - phar deserialization]]
 >
 > 1. No hay `unserialize()` directo, pero una operación de archivo acepta el wrapper `phar://` → PHP deserializa la **metadata** del PHAR automáticamente.
 > 2. Construyo un PHAR cuya metadata serializada dispare un gadget de la app; lo disfrazo de imagen para subirlo.
@@ -142,8 +142,8 @@ Modificar objeto/tipo serializado (PHP) → abusar de funcionalidad (gadget simp
 
 ## Qué me llevo
 
-- [ ] Validar → [[Deserialización - manipulación de objeto]] · [[Deserialización - inyección de objeto PHP]] · [[Deserialización - gadget pre-hecho]] · [[Deserialización - gadget a medida]] (`probado:` → fecha, `contexto: portswigger-academy`)
-- [ ] Gadgets por lenguaje (ysoserial, phpggc) → [[Deserialización - gadget chains - matriz de referencia]]
+- [ ] Validar → [[Deserialización - manipulación de objeto]] · [[Deserialización - cadena de gadgets]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Gadgets por lenguaje (ysoserial, phpggc) → [[Deserialización gadgets - matriz de referencia]]
 - [ ] Herramientas ysoserial / phpggc → entidades, no inline
 
 ## Notas

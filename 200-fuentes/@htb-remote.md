@@ -24,7 +24,7 @@ Máquina **Remote** de HackTheBox (Windows, Fácil, retirada). Cadena **NFS → 
 
 ## Foothold — NFS, hash de Umbraco y RCE
 
-> **Técnica:** [[MOC - Servicios de red]] · [[NFS - enumeración y abuso]] · [[Cracking de hashes - matriz de referencia]] · [[Umbraco - RCE autenticada]]
+> **Técnica:** [[MOC - Servicios de red]] · [[NFS - enumeración y abuso]] · [[Cracking offline - matriz de referencia]] · [[Umbraco - RCE autenticada]]
 >
 > 1. `showmount -e` → `/site_backups` para `(everyone)`. `mount -t nfs ...` y entro al backup de Umbraco.
 > 2. `strings App_Data/Umbraco.sdf | grep admin` → `admin@htb.local` + hash **SHA1** `b8be16...`. `john --format=Raw-SHA1 rockyou` → `baconandcheese`.

@@ -25,7 +25,7 @@ Sin defensa → fallos de validación del token (método, presencia, no atado a 
 ### CSRF vulnerability with no defenses
 
 > [!example]- Solución
-> **Aísla:** sin token → [[CSRF - formulario auto-enviado]]
+> **Aísla:** sin token → [[CSRF entrega - matriz de referencia]]
 >
 > 1. `POST /my-account/change-email` cambia el email y **no** lleva token CSRF ni ninguna otra defensa. La sesión va por cookie que el navegador adjunta sola.
 > 2. Armo en el exploit server un formulario que postea a ese endpoint con el email del atacante, y lo auto-envío con JS.
@@ -43,7 +43,7 @@ Sin defensa → fallos de validación del token (método, presencia, no atado a 
 ### CSRF where token validation depends on request method
 
 > [!example]- Solución
-> **Aísla:** validación por método → [[CSRF - formulario auto-enviado]]
+> **Aísla:** validación por método → [[CSRF entrega - matriz de referencia]]
 >
 > 1. El cambio de email valida el token **solo en POST**. En GET no lo mira.
 > 2. Reescribo la acción como `GET` y suelto el parámetro `csrf`.
@@ -55,7 +55,7 @@ Sin defensa → fallos de validación del token (método, presencia, no atado a 
 ### CSRF where token validation depends on token being present
 
 > [!example]- Solución
-> **Aísla:** validación por presencia → [[CSRF - formulario auto-enviado]]
+> **Aísla:** validación por presencia → [[CSRF entrega - matriz de referencia]]
 >
 > 1. El server valida el token **solo si el parámetro existe**: si falta `csrf`, no valida nada.
 > 2. Armo el POST sin el campo `csrf`.
@@ -67,7 +67,7 @@ Sin defensa → fallos de validación del token (método, presencia, no atado a 
 ### CSRF where token is not tied to user session
 
 > [!example]- Solución
-> **Aísla:** token no atado a sesión → [[CSRF - formulario auto-enviado]]
+> **Aísla:** token no atado a sesión → [[CSRF entrega - matriz de referencia]]
 >
 > 1. Los tokens son válidos para cualquier usuario (pool global), no atados a la sesión de quien los pide.
 > 2. Capturo un token válido **desde mi propia cuenta** y lo pego en el form que sirvo a la víctima.
@@ -79,7 +79,7 @@ Sin defensa → fallos de validación del token (método, presencia, no atado a 
 ### CSRF where token is tied to a non-session cookie
 
 > [!example]- Solución
-> **Aísla:** token atado a cookie no-sesión → [[CSRF - formulario auto-enviado]]
+> **Aísla:** token atado a cookie no-sesión → [[CSRF entrega - matriz de referencia]]
 >
 > 1. El token se valida contra una cookie `csrfKey` que **no** es la de sesión. Si controlo esa cookie en el navegador de la víctima, puedo usar mi par (token + csrfKey).
 > 2. Encuentro un punto para **fijar cookies** (p. ej. un parámetro reflejado en `Set-Cookie`, como la búsqueda que setea `lastSearchTerm`).
@@ -91,7 +91,7 @@ Sin defensa → fallos de validación del token (método, presencia, no atado a 
 ### CSRF where token is duplicated in a cookie
 
 > [!example]- Solución
-> **Aísla:** double-submit → [[CSRF - formulario auto-enviado]]
+> **Aísla:** double-submit → [[CSRF entrega - matriz de referencia]]
 >
 > 1. Defensa "double submit": el server solo chequea que el token del form **sea igual** a la cookie `csrf`, sin secreto server-side.
 > 2. Si fijo la cookie `csrf=fake` y mando `csrf=fake` en el form, coinciden y pasa.
@@ -151,7 +151,7 @@ Sin defensa → fallos de validación del token (método, presencia, no atado a 
 ### CSRF where Referer validation depends on header being present
 
 > [!example]- Solución
-> **Aísla:** bypass de Referer ausente → [[CSRF - formulario auto-enviado]]
+> **Aísla:** bypass de Referer ausente → [[CSRF entrega - matriz de referencia]]
 >
 > 1. La defensa valida el `Referer` **solo si está presente**: si falta, pasa.
 > 2. Suprimo el `Referer` desde la página atacante.
@@ -163,7 +163,7 @@ Sin defensa → fallos de validación del token (método, presencia, no atado a 
 ### CSRF with broken Referer validation
 
 > [!example]- Solución
-> **Aísla:** validación de Referer rota → [[CSRF - formulario auto-enviado]]
+> **Aísla:** validación de Referer rota → [[CSRF entrega - matriz de referencia]]
 >
 > 1. La defensa valida que el `Referer` **contenga** el dominio objetivo (comparación por substring), no que empiece por él.
 > 2. Meto el dominio objetivo en el query string de mi URL atacante, y fuerzo que el `Referer` completo se envíe.
@@ -175,7 +175,7 @@ Sin defensa → fallos de validación del token (método, presencia, no atado a 
 ## Qué me llevo
 
 - [ ] Validar → variantes de [[MOC - CSRF]] (`probado:` → fecha, `contexto: portswigger-academy`)
-- [ ] Plantillas de PoC (auto-submit, double-submit, meta referrer) → [[CSRF - matriz de referencia]]
+- [ ] Plantillas de PoC (auto-submit, double-submit, meta referrer) → [[MOC - CSRF]]
 
 ## Notas
 

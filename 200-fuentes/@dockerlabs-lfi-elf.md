@@ -24,7 +24,7 @@ Máquina **LFI Elf** de DockerLabs (Linux, Media). Cadena **web → root**: un *
 
 ## Foothold — LFI → PHP filter chain
 
-> **Técnica:** [[MOC - File inclusion]] · [[Path traversal - matriz de referencia]] · [[LFI a RCE - PHP filter chain]]
+> **Técnica:** [[MOC - File inclusion]] · [[Path traversal - matriz de referencia]] · [[LFI - de lectura a RCE]]
 >
 > 1. `gobuster` → `/secret.txt`. `wfuzz` sobre parámetros → `index.php?search=` es **LFI**; `?search=/etc/passwd` revela `lin`.
 > 2. **php filter chain** (sin necesidad de subir archivo): el generador de synacktiv arma una cadena de `php://filter/...` que materializa un payload PHP arbitrario:
@@ -48,7 +48,7 @@ Máquina **LFI Elf** de DockerLabs (Linux, Media). Cadena **web → root**: un *
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[LFI a RCE - PHP filter chain]] · [[Sudo - abuso de binario permitido (GTFOBins)]] (`probado:` → fecha real **solo si lo corrí**, `contexto: dockerlabs-lfi-elf`)
+- [ ] Técnicas que alimenta este box → [[LFI - de lectura a RCE]] · [[Sudo - abuso de binario permitido (GTFOBins)]] (`probado:` → fecha real **solo si lo corrí**, `contexto: dockerlabs-lfi-elf`)
 - [ ] Candidato a zettel: **PHP filter chain** — LFI→RCE sin subir archivo, encadenando `php://filter`. Enlace naranja arriba.
 - [ ] Candidato a fila de matriz (`[[Enumeración de privesc Linux - matriz de referencia]]`): **alias que oculta `sudo`** (usar ruta absoluta `/usr/bin/sudo`).
 

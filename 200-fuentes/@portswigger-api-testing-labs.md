@@ -49,7 +49,7 @@ Descubrir y leer docs de la API → endpoint/método oculto → mass assignment 
 ### Exploiting a mass assignment vulnerability
 
 > [!example]- Solución
-> **Aísla:** mass assignment → [[API - mass assignment]]
+> **Aísla:** mass assignment → [[Control de acceso - mass assignment]]
 >
 > 1. El `GET` del pedido (`GET /api/checkout`) revela el modelo completo, con campos que la UI no muestra: `chosen_discount`.
 > 2. El `POST` de checkout probablemente bindea el cuerpo al mismo modelo sin filtrar.
@@ -87,7 +87,7 @@ Descubrir y leer docs de la API → endpoint/método oculto → mass assignment 
 
 ## Qué me llevo
 
-- [ ] Validar → [[API - descubrimiento y documentación]] · [[API - mass assignment]] · [[API - server-side parameter pollution]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Validar → [[API - descubrimiento y documentación]] · [[Control de acceso - mass assignment]] · [[API - server-side parameter pollution]] (`probado:` → fecha, `contexto: portswigger-academy`)
 - [ ] Rutas de docs y métodos a probar → [[API - reconocimiento - matriz de referencia]]
 
 ## Notas

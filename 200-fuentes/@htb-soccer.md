@@ -34,7 +34,7 @@ Máquina **Soccer** de HackTheBox (Linux, Fácil, retirada). Cadena **web → ro
 
 ## Lateral — SQLi sobre WebSocket
 
-> **Técnica:** [[MOC - SQL injection]] · [[SQLi sobre WebSocket]] · [[SQLi - canal ciego booleano]] · [[sqlmap]]
+> **Técnica:** [[MOC - SQL injection]] · [[WebSocket - confianza del canal]] · [[SQLi - canal booleano ciego]] · [[sqlmap]]
 >
 > 1. `/etc/nginx/sites-available/soc-player.htb` revela el vhost `soc-player.soccer.htb`. Su login usa **WebSocket** (9091); el campo `id` es **SQLi boolean-based**.
 > 2. `sqlmap -u "ws://soc-player.soccer.htb:9091" --data '{"id":"1"}' --technique B -D soccer_db -T accounts --dump` → `player:PlayerOftheMatch2022`.
@@ -58,7 +58,7 @@ Máquina **Soccer** de HackTheBox (Linux, Fácil, retirada). Cadena **web → ro
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[SQLi sobre WebSocket]] · [[dstat - carga de plugin arbitrario]] · [[Credenciales por defecto - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-soccer`)
+- [ ] Técnicas que alimenta este box → [[WebSocket - confianza del canal]] · [[dstat - carga de plugin arbitrario]] · [[Credenciales por defecto - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-soccer`)
 - [ ] Candidato a zettel: **SQLi sobre WebSocket** (sqlmap soporta `ws://`; el payload va en el JSON). Enlace naranja arriba.
 - [ ] Candidato a fila de matriz: **`doas`/`sudo` sobre binario con carga de plugins** (dstat, igual que GTFOBins: Python path del plugin es escribible). Comparte familia con [[@htb-pandora]] (PATH hijack).
 

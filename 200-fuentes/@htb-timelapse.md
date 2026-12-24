@@ -24,7 +24,7 @@ SMB anónimo → share `Shares` → `winrm_backup.zip` (`zip2john` → `supremel
 
 ## Foothold — PFX desde SMB → WinRM cert auth
 
-> **Técnica:** [[MOC - SMB]] · [[Cracking de hashes - matriz de referencia]] (zip2john/pfx2john) · [[Autenticación por certificado - WinRM sobre SSL]]
+> **Técnica:** [[SMB - matriz de referencia]] · [[Cracking offline - matriz de referencia]] (zip2john/pfx2john) · [[Autenticación por certificado - WinRM sobre SSL]]
 >
 > 1. `smbclient -L` → share `Shares` anónimo; en `Dev` hay `winrm_backup.zip`. `zip2john` + rockyou → `supremelegacy`.
 > 2. Dentro, `legacyy_dev_auth.pfx` (protegido). `pfx2john` + rockyou → `thuglegacy`. Extraigo con `openssl pkcs12`: `key.pem` + `cert.pem`.

@@ -24,7 +24,7 @@ FTP anónimo → `backup.zip` (`zip2john` → `741852963`) → `index.php` con h
 
 ## Foothold — FTP, hashes y SQLi
 
-> **Técnica:** [[MOC - Servicios de red]] · [[FTP - matriz de referencia]] · [[Cracking de hashes - matriz de referencia]] · [[MOC - SQL injection]] · [[sqlmap]]
+> **Técnica:** [[MOC - Servicios de red]] · [[FTP - matriz de referencia]] · [[Cracking offline - matriz de referencia]] · [[MOC - SQL injection]] · [[sqlmap]]
 >
 > 1. FTP anónimo → `backup.zip`. `zip2john` + rockyou → `741852963`. Dentro, `index.php` tiene `admin` + hash **MD5** → `hashcat -m 0`/`john raw-md5` → `qwerty789`.
 > 2. Login → panel de búsqueda. `dashboard.php?search=` es **SQLi**; `sqlmap -u ... --cookie=... --os-shell` da ejecución.

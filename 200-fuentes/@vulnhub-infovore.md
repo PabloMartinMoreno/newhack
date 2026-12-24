@@ -24,7 +24,7 @@ Máquina **Infovore** de VulnHub (Linux, Media). Cadena **web → root** con dos
 
 ## Foothold — LFI2RCE phpinfo + race
 
-> **Técnica:** [[MOC - File inclusion]] · [[LFI a RCE - phpinfo + race condition]] · [[MOC - Race conditions]]
+> **Técnica:** [[MOC - File inclusion]] · [[LFI - de lectura a RCE]] · [[MOC - Race conditions]]
 >
 > 1. `info.php` confirma `file_uploads=On`. El param `filename` es LFI pero sin wrappers ni logs accesibles.
 > 2. **phpinfo + race:** PHP guarda el upload en un temporal que borra al terminar el request; phpinfo filtra su `tmp_name`. El exploit sube un POST multipart y corre contra el reloj para incluir `/tmp/php...` antes del borrado (`phpinfolfi.py`).
@@ -34,7 +34,7 @@ Máquina **Infovore** de VulnHub (Linux, Media). Cadena **web → root** con dos
 
 ## Lateral — salida del contenedor
 
-> **Técnica:** [[Docker - enumeración desde dentro del contenedor]] · [[Cracking de claves SSH - ssh2john]] · [[Reutilización de contraseñas]]
+> **Técnica:** [[Docker - enumeración desde dentro del contenedor]] · [[Cracking offline - matriz de referencia]] · [[Reutilización de contraseñas]]
 >
 > 1. `hostname -I` / `ls -la /` → estoy en un contenedor; `.oldkeys.tgz` tiene una clave DSA. `ssh2john` + rockyou → `choclate93`.
 > 2. Root del contenedor; en `/root/.ssh` una `id_rsa` con la **misma pass** → `ssh -i id_rsa admin@192.168.150.1` (host).
@@ -59,7 +59,7 @@ Máquina **Infovore** de VulnHub (Linux, Media). Cadena **web → root** con dos
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[LFI a RCE - phpinfo + race condition]] · [[Grupo docker - escape a root]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-infovore`)
+- [ ] Técnicas que alimenta este box → [[LFI - de lectura a RCE]] · [[Grupo docker - escape a root]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-infovore`)
 - [ ] Candidato a zettel: **LFI2RCE phpinfo+race** — cuando no hay wrappers ni logs, phpinfo filtra el `tmp_name` del upload temporal y se incluye en la ventana antes del borrado. Enlace naranja arriba. Cruza con [[MOC - Race conditions]] (subestado oculto / recurso transitorio).
 - [ ] Candidato a zettel: **grupo `docker` = root** — montar `/` del host en un contenedor (equivale a root). Enlace naranja arriba.
 

@@ -94,7 +94,7 @@ Overlay básico (aun con token CSRF) → prefill de formulario por parámetro GE
 ## Qué me llevo
 
 - [ ] Validar → variantes de [[MOC - Clickjacking]] (`probado:` → fecha, `contexto: portswigger-academy`)
-- [ ] Plantilla de overlay (CSS iframe + opacity + sandbox) → [[Clickjacking - matriz de referencia]]
+- [ ] Plantilla de overlay (CSS iframe + opacity + sandbox) → [[MOC - Clickjacking]]
 
 ## Notas
 

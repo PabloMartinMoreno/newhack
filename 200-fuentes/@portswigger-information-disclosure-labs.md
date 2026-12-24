@@ -25,7 +25,7 @@ Error verboso → página de debug → backups con fuente → bypass de auth por
 ### Information disclosure in error messages
 
 > [!example]- Solución
-> **Aísla:** error verboso → [[Information disclosure - mensajes de error]]
+> **Aísla:** error verboso → [[CWE-200 - Exposure of Sensitive Information to an Unauthorized Actor]]
 >
 > 1. El `productId` de la URL se usa sin validar el tipo. Le mando un valor no numérico para romper el parseo.
 > 2. **Payload:** `GET /product?productId=example`.
@@ -37,7 +37,7 @@ Error verboso → página de debug → backups con fuente → bypass de auth por
 ### Information disclosure on debug page
 
 > [!example]- Solución
-> **Aísla:** [[Information disclosure - mensajes de error]]
+> **Aísla:** [[CWE-200 - Exposure of Sensitive Information to an Unauthorized Actor]]
 >
 > 1. Reviso el fuente HTML: un **comentario** menciona una página de debug (o un script la referencia).
 > 2. Encuentro la página (tipo `phpinfo`/entorno), que vuelca variables de entorno.
@@ -49,7 +49,7 @@ Error verboso → página de debug → backups con fuente → bypass de auth por
 ### Source code disclosure via backup files
 
 > [!example]- Solución
-> **Aísla:** backups → [[Information disclosure - archivos expuestos]]
+> **Aísla:** backups → [[CWE-200 - Exposure of Sensitive Information to an Unauthorized Actor]]
 >
 > 1. `GET /robots.txt` lista un directorio `/backup`.
 > 2. En `/backup` hay `ProductTemplate.java.bak`: el servidor lo sirve como **texto** (no lo compila), exponiendo el fuente.
@@ -61,7 +61,7 @@ Error verboso → página de debug → backups con fuente → bypass de auth por
 ### Authentication bypass via information disclosure
 
 > [!example]- Solución
-> **Aísla:** header filtrado → [[Broken access control - bypass de control]]
+> **Aísla:** header filtrado → [[MOC - Broken access control]]
 >
 > 1. `/admin` dice que solo se accede desde IP interna. Quiero ver **cómo** decide eso.
 > 2. Uso `TRACE /admin` (método que refleja los headers que el server recibe): la respuesta muestra que el front agrega `X-Custom-IP-Authorization: <mi IP>`.
@@ -73,7 +73,7 @@ Error verboso → página de debug → backups con fuente → bypass de auth por
 ### Information disclosure in version control history
 
 > [!example]- Solución
-> **Aísla:** `.git` expuesto → [[Information disclosure - archivos expuestos]]
+> **Aísla:** `.git` expuesto → [[CWE-200 - Exposure of Sensitive Information to an Unauthorized Actor]]
 >
 > 1. El directorio `/.git` está servido. Lo descargo completo (git-dumper o wget recursivo).
 > 2. Reconstruyo el repo y reviso la historia: `git log`, `git show <commit>`.
@@ -84,8 +84,8 @@ Error verboso → página de debug → backups con fuente → bypass de auth por
 
 ## Qué me llevo
 
-- [ ] Validar → [[Information disclosure - mensajes de error]] · [[Information disclosure - archivos expuestos]] (`probado:` → fecha, `contexto: portswigger-academy`)
-- [ ] Rutas y archivos a probar (robots.txt, backups, .git, debug) → [[Information disclosure - fuentes - matriz de referencia]]
+- [ ] Validar → [[CWE-200 - Exposure of Sensitive Information to an Unauthorized Actor]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Rutas y archivos a probar (robots.txt, backups, .git, debug) → [[CWE-200 - Exposure of Sensitive Information to an Unauthorized Actor]]
 
 ## Notas
 

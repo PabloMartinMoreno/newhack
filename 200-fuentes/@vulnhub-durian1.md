@@ -24,7 +24,7 @@ Máquina **Durian 1** de VulnHub (Linux, Fácil). Cadena **web → root**: un **
 
 ## Foothold — LFI → /proc/self/fd
 
-> **Técnica:** [[MOC - File inclusion]] · [[Path traversal - matriz de referencia]] · [[LFI a RCE - /proc/self/fd]] · [[Enumeración por /proc (net/tcp, fd)]]
+> **Técnica:** [[MOC - File inclusion]] · [[Path traversal - matriz de referencia]] · [[LFI - de lectura a RCE]] · [[Enumeración por /proc (net/tcp, fd)]]
 >
 > 1. `getImage.php?file=/etc/passwd` → **LFI**. `/proc/net/tcp` lista puertos internos (hex→dec).
 > 2. Los logs no son legibles directo, pero **`/proc/self/fd/N`** sí: con Burp Intruder barro `fd` 1–30 e inyecto `<?php system($_GET['cmd']); ?>` en el **User-Agent**; el `fd` que apunta al log ejecuta.
@@ -34,7 +34,7 @@ Máquina **Durian 1** de VulnHub (Linux, Fácil). Cadena **web → root**: un **
 
 ## Root — capability cap_setuid en gdb
 
-> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (capabilities) · [[Linux capabilities - cap_setuid]]
+> **Técnica:** [[Enumeración de privesc Linux - matriz de referencia]] (capabilities) · [[Python SUID y setuid capability - matriz de referencia]]
 >
 > 1. `getcap -r / 2>/dev/null` → `gdb` con `cap_setuid+ep`.
 > 2. ```bash
@@ -46,7 +46,7 @@ Máquina **Durian 1** de VulnHub (Linux, Fácil). Cadena **web → root**: un **
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[LFI a RCE - /proc/self/fd]] · [[Linux capabilities - cap_setuid]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-durian1`)
+- [ ] Técnicas que alimenta este box → [[LFI - de lectura a RCE]] · [[Python SUID y setuid capability - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-durian1`)
 - [ ] Candidato a zettel: **LFI RCE vía `/proc/self/fd`** cuando no podés leer/escribir el log por ruta directa — inyectás en el request y buscás el fd. Enlace naranja arriba.
 - [ ] Candidato a fila de matriz (`[[Enumeración de privesc Linux - matriz de referencia]]`): **capabilities** (`getcap`); `cap_setuid` sobre `gdb`/`python`/`perl` = root (GTFOBins).
 
