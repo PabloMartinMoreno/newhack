@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Buff"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Buff
   - Buff
@@ -72,7 +72,7 @@ Máquina **Buff** de HackTheBox (Windows, Fácil, retirada). Cadena **web → SY
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[File upload - bypass de validación]] · [[Webshell]] · [[Payload generado con msfvenom]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-buff`)
+- [ ] Técnicas que alimenta este box → [[File upload - bypass de validación]] · [[Webshell]] · [[Payload generado con msfvenom]]
 - [ ] Fuera del scope actual del vault: **buffer overflow de stack** (exploit dev) y **pivoting/port forwarding con chisel** no están modelados todavía. Si se abre ese dominio, Buff es el caso de referencia del BOF-sobre-loopback.
 
 ## Notas

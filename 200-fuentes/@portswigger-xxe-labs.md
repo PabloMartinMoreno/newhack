@@ -3,7 +3,7 @@ tipo: fuente
 autor: "PortSwigger"
 url: "https://portswigger.net/web-security/xxe"
 formato: curso
-leido: 
+leido:
 aliases:
   - PortSwigger XXE
 tags:
@@ -163,7 +163,7 @@ Entidad externa → lectura de `/etc/passwd` → SSRF → ciego (OOB directo, lu
 
 ## Qué me llevo
 
-- [ ] Validar → [[XXE - canal directo]] · [[XXE - canal fuera de banda]] · [[MOC - XXE]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Validar → [[XXE - canal directo]] · [[XXE - canal fuera de banda]] · [[MOC - XXE]]
 - [ ] DTD de exfil y por error → [[XXE formatos - matriz de referencia]]
 
 ## Notas

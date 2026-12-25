@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Busqueda"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Busqueda
   - Busqueda
@@ -93,10 +93,10 @@ Máquina **Busqueda** de HackTheBox (Linux, Fácil, retirada). Cadena **web → 
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[MOC - Command injection]] · [[Búsqueda de credenciales en Linux - matriz de referencia]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-busqueda`)
-- [ ] Candidato a zettel: **Python eval injection** — entrada concatenada dentro de `eval()`; `')+__import__('os').system(…)#` para romper la cadena y ejecutar. Recurre (ver también `[[@htb-bountyhunter]]`). Enlace naranja arriba.
-- [ ] Candidato a zettel: **PATH hijacking** — binario/script privilegiado que invoca otro por nombre relativo; se gana poniendo un homónimo primero en `$PATH`. Recurre (ver `[[@htb-oopsie]]`).
-- [ ] Candidato a zettel: **reúso de contraseña** y **repositorio .git expuesto** — ambos recurren en varias máquinas; valen zettel propio.
+- [ ] Técnicas que alimenta este box → [[MOC - Command injection]] · [[Búsqueda de credenciales en Linux - matriz de referencia]] · [[Enumeración de privesc Linux - matriz de referencia]]
+- [ ] **Python eval injection** — entrada concatenada dentro de `eval()`; `')+__import__('os').system(…)#` para romper la cadena y ejecutar. Recurre (ver también `[[@htb-bountyhunter]]`).
+- [ ] **PATH hijacking** — binario/script privilegiado que invoca otro por nombre relativo; se gana poniendo un homónimo primero en `$PATH`. Recurre (ver `[[@htb-oopsie]]`).
+- [ ] **reúso de contraseña** y **repositorio .git expuesto** — ambos recurren en varias máquinas; valen zettel propio.
 
 ## Notas
 

@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/LinkVortex"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB LinkVortex
   - LinkVortex
@@ -65,9 +65,9 @@ Máquina **LinkVortex** de HackTheBox (Linux, Fácil, retirada). Cadena **web �
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Rutas web sensibles - matriz de referencia]] · [[Búsqueda de credenciales en Linux - matriz de referencia]] · [[MOC - Race conditions]] (TOCTOU) · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-linkvortex`)
-- [ ] Candidato a zettel: **CVE-2023-40028** — Ghost sigue symlinks al importar contenido → lectura arbitraria autenticada. Enlace naranja arriba.
-- [ ] Candidato a fila de matriz (`[[Race - superficies y sub-estados]]`): **TOCTOU de symlink en script privilegiado** — check sobre el target, use tras resolver; se gana con doble symlink o swap en la ventana.
+- [ ] Técnicas que alimenta este box → [[Rutas web sensibles - matriz de referencia]] · [[Búsqueda de credenciales en Linux - matriz de referencia]] · [[MOC - Race conditions]] (TOCTOU) · [[Enumeración de privesc Linux - matriz de referencia]]
+- [ ] **CVE-2023-40028** — Ghost sigue symlinks al importar contenido → lectura arbitraria autenticada.
+- [ ] **TOCTOU de symlink en script privilegiado** — check sobre el target, use tras resolver; se gana con doble symlink o swap en la ventana → [[Race - superficies y sub-estados]]
 
 ## Notas
 

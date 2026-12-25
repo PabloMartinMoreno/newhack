@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/starting-point"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Oopsie
   - Oopsie
@@ -66,7 +66,7 @@ Máquina **Oopsie** de HackTheBox (Linux, Starting Point, dificultad Fácil, ret
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Control de acceso - IDOR]] · [[MOC - File upload]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-oopsie`)
+- [ ] Técnicas que alimenta este box → [[Control de acceso - IDOR]] · [[MOC - File upload]] · [[Enumeración de privesc Linux - matriz de referencia]]
 - [ ] Nada nuevo: todas las técnicas ya tienen nota. Buen caso de validación para IDOR, file upload y PATH hijacking a la vez.
 
 ## Notas

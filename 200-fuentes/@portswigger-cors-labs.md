@@ -3,7 +3,7 @@ tipo: fuente
 autor: "PortSwigger"
 url: "https://portswigger.net/web-security/cors"
 formato: curso
-leido: 
+leido:
 aliases:
   - PortSwigger CORS
 tags:
@@ -67,7 +67,7 @@ Reflejo del origen con credenciales → confianza en `Origin: null` → confianz
 
 ## Qué me llevo
 
-- [ ] Validar → [[CORS - reflejo del origen con credenciales]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Validar → [[CORS - reflejo del origen con credenciales]]
 - [ ] Hueco de detección (`Origin` no registrado por defecto) ya documentado en [[MOC - CORS]]
 
 ## Notas

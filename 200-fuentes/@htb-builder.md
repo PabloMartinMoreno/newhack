@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Builder"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Builder
   - Builder
@@ -67,9 +67,9 @@ Máquina **Builder** de HackTheBox (Linux, Media, retirada). Cadena **web → ro
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Cracking offline - matriz de referencia]] (bcrypt, modo `john`) · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-builder`)
-- [ ] Candidato a zettel: **CVE-2024-23897** — el parser `args4j` de la CLI de Jenkins expande `@ruta` a contenido de archivo → lectura arbitraria no autenticada cuando hay lectura anónima. Enlace naranja arriba.
-- [ ] Candidato a fila de matriz: **replicar el servicio en Docker local** para mapear rutas/estructura cuando la lectura arbitraria es ciega — paso transferible del credential hunting.
+- [ ] Técnicas que alimenta este box → [[Cracking offline - matriz de referencia]] (bcrypt, modo `john`) · [[Enumeración de privesc Linux - matriz de referencia]]
+- [ ] **CVE-2024-23897** — el parser `args4j` de la CLI de Jenkins expande `@ruta` a contenido de archivo → lectura arbitraria no autenticada cuando hay lectura anónima.
+- [ ] **replicar el servicio en Docker local** para mapear rutas/estructura cuando la lectura arbitraria es ciega — paso transferible del credential hunting.
 
 ## Notas
 

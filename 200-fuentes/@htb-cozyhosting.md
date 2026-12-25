@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/CozyHosting"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB CozyHosting
   - CozyHosting
@@ -70,9 +70,9 @@ Máquina **CozyHosting** de HackTheBox (Linux, Fácil, retirada). Cadena **web �
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Sesión - robo de token]] · [[Command injection - canal directo]] · [[Cracking offline - matriz de referencia]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-cozyhosting`)
-- [ ] Candidato a fila de matriz (`[[Rutas web sensibles - matriz de referencia]]`): **endpoints de `/actuator` de Spring Boot** (`/sessions`, `/env`, `/heapdump`) como superficie fija de info disclosure.
-- [ ] Candidato a zettel: **abuso de binario permitido por sudo** (`ssh -o LocalCommand`, estilo GTFOBins); recurre con nginx/bee en otras máquinas. Enlace naranja arriba.
+- [ ] Técnicas que alimenta este box → [[Sesión - robo de token]] · [[Command injection - canal directo]] · [[Cracking offline - matriz de referencia]] · [[Enumeración de privesc Linux - matriz de referencia]]
+- [ ] **endpoints de `/actuator` de Spring Boot** (`/sessions`, `/env`, `/heapdump`) como superficie fija de info disclosure → [[Rutas web sensibles - matriz de referencia]]
+- [ ] **abuso de binario permitido por sudo** (`ssh -o LocalCommand`, estilo GTFOBins); recurre con nginx/bee en otras máquinas.
 
 ## Notas
 

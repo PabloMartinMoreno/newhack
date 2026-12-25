@@ -3,7 +3,7 @@ tipo: fuente
 autor: "VulnHub"
 url: "https://www.vulnhub.com/entry/cereal-1,703/"
 formato: máquina
-leido: 
+leido:
 aliases:
   - VulnHub Cereal
   - Cereal
@@ -50,9 +50,9 @@ enum de vhost en `:44441` → `secure.cereal.ctf` con un "ping" que recibe un ob
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Deserialización - cadena de gadgets]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-cereal`)
-- [ ] Candidato a zettel: **cron `chown -R` + symlink** — apuntar un symlink a `/etc/passwd` desde el dir que el cron chownea → te vuelve dueño/escribible el archivo sensible. Enlace naranja arriba.
-- [ ] Candidato a fila de matriz: **`.bak` de PHP** como fuga de código fuente que habilita el gadget de deserialización.
+- [ ] Técnicas que alimenta este box → [[Deserialización - cadena de gadgets]] · [[Enumeración de privesc Linux - matriz de referencia]]
+- [ ] **cron `chown -R` + symlink** — apuntar un symlink a `/etc/passwd` desde el dir que el cron chownea → te vuelve dueño/escribible el archivo sensible.
+- [ ] **`.bak` de PHP** como fuga de código fuente que habilita el gadget de deserialización.
 
 ## Notas
 

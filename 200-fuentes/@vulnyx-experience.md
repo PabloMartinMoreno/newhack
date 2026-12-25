@@ -3,7 +3,7 @@ tipo: fuente
 autor: "VulNyx"
 url: "https://vulnyx.com/"
 formato: máquina
-leido: 
+leido:
 aliases:
   - VulNyx Experience
   - Experience
@@ -34,8 +34,8 @@ Máquina **Experience** de VulNyx (Windows XP, Fácil). Cadena **SMB → SYSTEM*
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[EternalBlue - MS17-010]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnyx-experience`)
-- [ ] Candidato a fila de matriz: **CVEs de SMB legacy** (MS17-010 EternalBlue, MS08-067, CVE-2009-3103) por versión de Windows — todos aparecen juntos en `--script vuln` sobre XP/2003/2008.
+- [ ] Técnicas que alimenta este box → [[EternalBlue - MS17-010]]
+- [ ] **CVEs de SMB legacy** (MS17-010 EternalBlue, MS08-067, CVE-2009-3103) por versión de Windows — todos aparecen juntos en `--script vuln` sobre XP/2003/2008.
 
 ## Notas
 

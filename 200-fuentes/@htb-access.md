@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Access"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Access
   - Access
@@ -72,9 +72,9 @@ Máquina **Access** de HackTheBox (Windows, dificultad Media, retirada). Cadena 
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Credential Manager de Windows - matriz de referencia]] · [[MOC - Servicios de red]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-access`)
-- [ ] Candidato a zettel: **reuso de contraseña** como técnica propia — recurre (acá abre el ZIP, en [[@htb-twomillion]] abre el SSH). Mismo mecanismo, merece una nota de criterio.
-- [ ] Candidato a matriz: **Enumeración de privesc en Windows** — equivalente a [[Enumeración de privesc Linux - matriz de referencia]], que no tiene gemela Windows. `cmdkey /list`, stored creds y `.lnk` con `runas` son el primer barrido.
+- [ ] Técnicas que alimenta este box → [[Credential Manager de Windows - matriz de referencia]] · [[MOC - Servicios de red]]
+- [ ] **reuso de contraseña** como técnica propia — recurre (acá abre el ZIP, en [[@htb-twomillion]] abre el SSH). Mismo mecanismo, merece una nota de criterio.
+- [ ] **Enumeración de privesc en Windows** — equivalente a [[Enumeración de privesc Linux - matriz de referencia]], que no tiene gemela Windows. `cmdkey /list`, stored creds y `.lnk` con `runas` son el primer barrido.
 
 ## Notas
 

@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/GoodGames"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB GoodGames
   - GoodGames
@@ -55,9 +55,9 @@ Máquina **GoodGames** de HackTheBox (Linux, Fácil, retirada). Cadena **web →
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[MOC - SQL injection]] · [[SSTI - ejecución directa]] · [[MOC - Ataques de contraseña]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-goodgames`)
-- [ ] Candidato a zettel: **escape de contenedor por bind mount `rw` del host** — ser root en el contenedor + mount compartido = `chown`/SUID que se reflejan en el host por el inode común.
-- [ ] Candidato a fila de matriz: **validación de formato que no sanea** (bypass interceptando el request post-validación) como nota recurrente de login bypass.
+- [ ] Técnicas que alimenta este box → [[MOC - SQL injection]] · [[SSTI - ejecución directa]] · [[MOC - Ataques de contraseña]] · [[Enumeración de privesc Linux - matriz de referencia]]
+- [ ] **escape de contenedor por bind mount `rw` del host** — ser root en el contenedor + mount compartido = `chown`/SUID que se reflejan en el host por el inode común.
+- [ ] **validación de formato que no sanea** (bypass interceptando el request post-validación) como nota recurrente de login bypass.
 
 ## Notas
 

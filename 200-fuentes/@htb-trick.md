@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Trick"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Trick
   - Trick
@@ -59,9 +59,9 @@ Máquina **Trick** de HackTheBox (Linux, Media, retirada). Cadena **DNS → root
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[DNS - matriz de referencia]] · [[LFI - de lectura a RCE]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-trick`)
-- [ ] Candidato a fila de matriz (`[[Path traversal - matriz de referencia]]`): **bypass `....//`** (duplicar los `../` para sobrevivir al reemplazo single-pass).
-- [ ] Candidato a zettel: **fail2ban actionban escribible + sudo restart** — el grupo con write en `action.d` ejecuta como root al disparar un ban. Enlace naranja arriba.
+- [ ] Técnicas que alimenta este box → [[DNS - matriz de referencia]] · [[LFI - de lectura a RCE]] · [[Enumeración de privesc Linux - matriz de referencia]]
+- [ ] **bypass `....//`** (duplicar los `../` para sobrevivir al reemplazo single-pass) → [[Path traversal - matriz de referencia]]
+- [ ] **fail2ban actionban escribible + sudo restart** — el grupo con write en `action.d` ejecuta como root al disparar un ban.
 
 ## Notas
 

@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/sherlocks/Crown%20Jewel-1"
 formato: sherlock
-leido: 
+leido:
 aliases:
   - HTB Crown Jewel 1
   - Crown Jewel 1
@@ -49,9 +49,9 @@ alerta de `vssadmin` fuera de ventana en `DC01.forela.local` → hipótesis: **s
 
 ## Qué me llevo
 
-- [ ] **Detección** a escribir en `650-detecciones/` → regla Sigma/evtx para **vssadmin → shadow copy → acceso a NTDS.dit** (`forma:` y `ventana:` según corresponda). Enlace naranja arriba.
+- [ ] **Detección** a escribir en `650-detecciones/` → regla Sigma/evtx para **vssadmin → shadow copy → acceso a NTDS.dit** (`forma:` y `ventana:` según corresponda).
 - [ ] **Telemetría** a escribir en `550-telemetria/` → artefactos: `vssadmin` en 4688/Sysmon 1, acceso al objeto `NTDS.dit` (4663), tareas programadas 4698/4699. Es la **bisagra**: el mismo artefacto que emite el rojo lo consume el azul.
-- [ ] Candidato a zettel rojo: **NTDS.dit vía vssadmin/Shadow Copy** (complementa [[DCSync]] como vector de volcado de dominio). Enlace naranja arriba.
+- [ ] **NTDS.dit vía vssadmin/Shadow Copy** (complementa [[DCSync]] como vector de volcado de dominio).
 
 ## Notas
 

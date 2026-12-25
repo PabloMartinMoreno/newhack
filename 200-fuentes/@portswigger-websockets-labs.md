@@ -3,7 +3,7 @@ tipo: fuente
 autor: "PortSwigger"
 url: "https://portswigger.net/web-security/websockets"
 formato: curso
-leido: 
+leido:
 aliases:
   - PortSwigger WebSockets
 tags:
@@ -65,7 +65,7 @@ Inyectar en el mensaje → manipular el handshake (y evadir filtro con XFF) → 
 
 ## Qué me llevo
 
-- [ ] Validar → [[WebSocket - confianza del canal]] · [[WebSocket - secuestro entre sitios]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Validar → [[WebSocket - confianza del canal]] · [[WebSocket - secuestro entre sitios]]
 - [ ] Hueco azul: el canal WS no lo inspecciona ninguna fuente (documentado en [[MOC - WebSocket]])
 
 ## Notas

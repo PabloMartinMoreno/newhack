@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Querier"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Querier
   - Querier
@@ -60,9 +60,9 @@ Máquina **Querier** de HackTheBox (Windows, Media, retirada). Cadena **SMB → 
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[MSSQL - matriz de referencia]] · [[Coerción de autenticación - robo de NetNTLM]] · [[Contraseña GPP - cpassword (MS14-025)]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-querier`)
-- [ ] Candidato a zettel: **robo de NetNTLMv2 desde MSSQL** (`xp_dirtree`/`xp_fileexist` a UNC) incluso sin sysadmin. Vale para la matriz de coerción.
-- [ ] Candidato a zettel: **GPP cpassword / MS14-025** (clave AES pública, `Groups.xml` cacheado). Enlace naranja arriba.
+- [ ] Técnicas que alimenta este box → [[MSSQL - matriz de referencia]] · [[Coerción de autenticación - robo de NetNTLM]] · [[Contraseña GPP - cpassword (MS14-025)]]
+- [ ] **robo de NetNTLMv2 desde MSSQL** (`xp_dirtree`/`xp_fileexist` a UNC) incluso sin sysadmin. Vale para la matriz de coerción.
+- [ ] **GPP cpassword / MS14-025** (clave AES pública, `Groups.xml` cacheado).
 
 ## Notas
 

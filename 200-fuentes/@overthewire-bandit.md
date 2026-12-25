@@ -3,7 +3,7 @@ tipo: fuente
 autor: "OverTheWire"
 url: "https://overthewire.org/wargames/bandit/"
 formato: wargame
-leido: 
+leido:
 aliases:
   - OverTheWire Bandit
   - Bandit

@@ -3,7 +3,7 @@ tipo: fuente
 autor: "VulNyx"
 url: "https://vulnyx.com/"
 formato: máquina
-leido: 
+leido:
 aliases:
   - VulNyx Swamp
   - Swamp
@@ -45,8 +45,8 @@ Máquina **Swamp** de VulNyx (Linux, Fácil). Cadena **web → root**: una **tra
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[DNS - matriz de referencia]] · [[JavaScript deobfuscation - matriz de referencia]] · [[MOC - Command injection]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnyx-swamp`)
-- [ ] Candidato a fila de matriz (`[[Enumeración de privesc Linux - matriz de referencia]]`): **binario de sudo escribible por el usuario** → borrarlo y reemplazarlo (dueño del directorio). Variante del command injection.
+- [ ] Técnicas que alimenta este box → [[DNS - matriz de referencia]] · [[JavaScript deobfuscation - matriz de referencia]] · [[MOC - Command injection]]
+- [ ] **binario de sudo escribible por el usuario** → borrarlo y reemplazarlo (dueño del directorio). Variante del command injection → [[Enumeración de privesc Linux - matriz de referencia]]
 
 ## Notas
 

@@ -3,7 +3,7 @@ tipo: fuente
 autor: "PortSwigger"
 url: "https://portswigger.net/web-security/nosql-injection"
 formato: curso
-leido: 
+leido:
 aliases:
   - PortSwigger NoSQL
 tags:
@@ -71,7 +71,7 @@ Detección (romper sintaxis) → extracción de datos → inyección de operador
 
 ## Qué me llevo
 
-- [ ] Validar → [[NoSQL - inyección de operador]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Validar → [[NoSQL - inyección de operador]]
 - [ ] Operadores MongoDB (`$ne`, `$regex`, `$where`, `$gt`) → [[NoSQL operadores - matriz de referencia]]
 
 ## Notas

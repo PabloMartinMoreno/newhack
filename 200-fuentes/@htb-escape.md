@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Escape"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Escape
   - Escape
@@ -70,8 +70,8 @@ Máquina **Escape** de HackTheBox (Windows, AD, Media, retirada). Cadena **guest
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[MSSQL - matriz de referencia]] · [[ADCS - certificado con SAN arbitrario]] · [[ADCS - matriz de referencia]] · [[Pass-the-hash]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-escape`)
-- [ ] Candidato a fila de matriz (`[[MSSQL - matriz de referencia]]`): **`xp_dirtree` / `xp_subdirs` como coerción de autenticación** del servicio SQL — paso fijo cuando se tiene acceso MSSQL sin ser `sa`.
+- [ ] Técnicas que alimenta este box → [[MSSQL - matriz de referencia]] · [[ADCS - certificado con SAN arbitrario]] · [[ADCS - matriz de referencia]] · [[Pass-the-hash]]
+- [ ] **`xp_dirtree` / `xp_subdirs` como coerción de autenticación** del servicio SQL — paso fijo cuando se tiene acceso MSSQL sin ser `sa` → [[MSSQL - matriz de referencia]]
 
 ## Notas
 

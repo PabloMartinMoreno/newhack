@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Usage"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Usage
   - Usage
@@ -60,9 +60,9 @@ Máquina **Usage** de HackTheBox (Linux, Fácil, retirada). Cadena **web → roo
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[SQLi - canal booleano ciego]] · [[MOC - Ataques de contraseña]] · [[7-Zip - listfile y symlink para lectura privilegiada]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-usage`)
-- [ ] Candidato a zettel: **7-Zip `@listfile` + symlink** — un `7za` privilegiado sobre `*` lee un archivo sensible porque `@id_rsa` (symlink) se interpreta como listfile y su contenido sale por el error. Enlace naranja arriba.
-- [ ] Candidato a fila de matriz (`[[File upload bypass - matriz de referencia]]`): **doble extensión `.jpg.php`** en el `filename` (CVE-2023-24249 laravel-admin).
+- [ ] Técnicas que alimenta este box → [[SQLi - canal booleano ciego]] · [[MOC - Ataques de contraseña]] · [[7-Zip - listfile y symlink para lectura privilegiada]]
+- [ ] **7-Zip `@listfile` + symlink** — un `7za` privilegiado sobre `*` lee un archivo sensible porque `@id_rsa` (symlink) se interpreta como listfile y su contenido sale por el error.
+- [ ] **doble extensión `.jpg.php`** en el `filename` (CVE-2023-24249 laravel-admin) → [[File upload bypass - matriz de referencia]]
 
 ## Notas
 

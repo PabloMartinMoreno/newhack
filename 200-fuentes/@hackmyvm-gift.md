@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackMyVM"
 url: "https://hackmyvm.eu/machines/machine.php?vm=gift"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HackMyVM Gift
   - Gift
@@ -35,8 +35,8 @@ shell en `Blog` (pivot) → `shell_to_meterpreter` → `autoroute` agrega la red
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Metasploit - matriz de referencia]] · [[MOC - Ataques de contraseña]] (`probado:` → fecha real **solo si lo corrí**, `contexto: hackmyvm-gift`)
-- [ ] Candidato a zettel: **autoroute vs portfwd** — `autoroute` enruta el tráfico de **módulos MSF** a la red interna; `portfwd` trae un puerto a tu máquina para herramientas externas. Dos capas distintas de pivoting. Enlace naranja arriba.
+- [ ] Técnicas que alimenta este box → [[Metasploit - matriz de referencia]] · [[MOC - Ataques de contraseña]]
+- [ ] **autoroute vs portfwd** — `autoroute` enruta el tráfico de **módulos MSF** a la red interna; `portfwd` trae un puerto a tu máquina para herramientas externas. Dos capas distintas de pivoting.
 
 ## Notas
 

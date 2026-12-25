@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Chatterbox"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Chatterbox
   - Chatterbox
@@ -67,9 +67,9 @@ Máquina **Chatterbox** de HackTheBox (Windows, Media, retirada). Cadena **servi
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Payload generado con msfvenom]] · [[Windows - almacenamiento de credenciales]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-chatterbox`)
-- [ ] Candidato a zettel: **Autologon — credenciales en el registro** — `DefaultPassword` en `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon` en claro; store distinto al Credential Manager. Enlace naranja arriba.
-- [ ] Candidato a matriz: **enumeración de privesc Windows** (PowerUp / winPEAS) — hoy no hay equivalente Windows de `[[Enumeración de privesc Linux - matriz de referencia]]`.
+- [ ] Técnicas que alimenta este box → [[Payload generado con msfvenom]] · [[Windows - almacenamiento de credenciales]]
+- [ ] **Autologon — credenciales en el registro** — `DefaultPassword` en `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon` en claro; store distinto al Credential Manager.
+- [ ] **enumeración de privesc Windows** (PowerUp / winPEAS) — hoy no hay equivalente Windows de `[[Enumeración de privesc Linux - matriz de referencia]]`.
 - [ ] Fuera de scope actual: el **BOF remoto** (exploit dev) no está modelado.
 
 ## Notas

@@ -3,7 +3,7 @@ tipo: fuente
 autor: "PortSwigger"
 url: "https://portswigger.net/web-security/file-path-traversal"
 formato: curso
-leido: 
+leido:
 aliases:
   - PortSwigger path traversal
 tags:
@@ -99,7 +99,7 @@ Sin filtro → se bloquean secuencias (ruta absoluta) → se quitan secuencias n
 - [x] Destilar → [[Path traversal]]
 - [x] Destilar → [[LFI - inclusión local]]
 - [x] Destilar → [[LFI - de lectura a RCE]]
-- [ ] Validar en lab los seis bypass (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Validar en lab los seis bypass
 
 ## Notas
 

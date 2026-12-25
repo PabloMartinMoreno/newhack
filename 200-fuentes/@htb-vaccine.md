@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/starting-point"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Vaccine
   - Vaccine
@@ -45,8 +45,8 @@ FTP anónimo → `backup.zip` (`zip2john` → `741852963`) → `index.php` con h
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Enumeración de privesc Linux - matriz de referencia]] · [[MOC - Ataques de contraseña]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-vaccine`)
-- [ ] Candidato a fila de matriz (`[[Enumeración de privesc Linux - matriz de referencia]]`): **`sudo vi`/editor → `:!bash`** (GTFOBins editores). Recurre en todo el set fácil.
+- [ ] Técnicas que alimenta este box → [[Enumeración de privesc Linux - matriz de referencia]] · [[MOC - Ataques de contraseña]]
+- [ ] **`sudo vi`/editor → `:!bash`** (GTFOBins editores). Recurre en todo el set fácil → [[Enumeración de privesc Linux - matriz de referencia]]
 
 ## Notas
 

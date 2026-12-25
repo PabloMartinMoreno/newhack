@@ -3,7 +3,7 @@ tipo: fuente
 autor: "VulnHub"
 url: "https://www.vulnhub.com/entry/darkhole-2,740/"
 formato: máquina
-leido: 
+leido:
 aliases:
   - VulnHub DarkHole 2
   - DarkHole 2
@@ -55,9 +55,9 @@ Máquina **DarkHole 2** de VulnHub (Linux, Fácil). Cadena **web → root**: un 
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Rutas web sensibles - matriz de referencia]] · [[sqlmap]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-darkhole2`)
-- [ ] Candidato a fila de matriz (`[[Rutas web sensibles - matriz de referencia]]`): **creds hardcodeadas en el historial de commits** (`git log`/`git show`, no solo en HEAD).
-- [ ] Candidato a fila de matriz (`[[Búsqueda de credenciales en Linux - matriz de referencia]]`): **`.bash_history`** como fuente de comandos y passwords.
+- [ ] Técnicas que alimenta este box → [[Rutas web sensibles - matriz de referencia]] · [[sqlmap]] · [[Enumeración de privesc Linux - matriz de referencia]]
+- [ ] **creds hardcodeadas en el historial de commits** (`git log`/`git show`, no solo en HEAD) → [[Rutas web sensibles - matriz de referencia]]
+- [ ] **`.bash_history`** como fuente de comandos y passwords → [[Búsqueda de credenciales en Linux - matriz de referencia]]
 
 ## Notas
 

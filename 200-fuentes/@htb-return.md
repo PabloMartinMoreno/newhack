@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Return"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Return
   - Return
@@ -49,10 +49,10 @@ panel web de impresora → config **LDAP** con `svc-printer` → cambio el *Serv
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Credenciales por passback - paneles de dispositivos]] · [[Abuso de grupo Server Operators]] · [[Secuestro de binario de servicio]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-return`)
-- [ ] Candidato a zettel: **LDAP passback** — forzar a un panel (impresora, NAS, cámara) a autenticarse contra tu servidor para filtrar sus creds. Enlace naranja arriba.
-- [ ] Candidato a zettel: **Server Operators → service binpath hijack** (grupo privilegiado que puede reconfigurar servicios que corren como SYSTEM).
-- [ ] Candidato a fila de matriz: **wrapper `cmd /c` para desacoplar reverse shell del SCM** (evita el timeout de 30 s).
+- [ ] Técnicas que alimenta este box → [[Credenciales por passback - paneles de dispositivos]] · [[Abuso de grupo Server Operators]] · [[Secuestro de binario de servicio]]
+- [ ] **LDAP passback** — forzar a un panel (impresora, NAS, cámara) a autenticarse contra tu servidor para filtrar sus creds.
+- [ ] **Server Operators → service binpath hijack** (grupo privilegiado que puede reconfigurar servicios que corren como SYSTEM).
+- [ ] **wrapper `cmd /c` para desacoplar reverse shell del SCM** (evita el timeout de 30 s).
 
 ## Notas
 

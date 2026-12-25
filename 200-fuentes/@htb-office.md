@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Office"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Office
   - Office
@@ -57,10 +57,10 @@ Joomla → **CVE-2023-23752** (info disclosure, pass de BD `H0lOgrams...`) → `
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Autenticación - password spraying]] · [[MOC - Ataques de contraseña]] · [[DPAPI - descifrado de credenciales]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-office`)
-- [ ] Candidato a zettel: **hash Kerberos pre-auth desde un PCAP** (AS-REQ etype 18 → hashcat 19900); vector de credenciales poco usado.
-- [ ] Candidato a zettel: **DPAPI master key vía MS-BKRP** (`dpapi::masterkey /rpc` fuerza al DC a descifrar). Enlace naranja arriba.
-- [ ] Candidato a zettel: **abuso de Registry Editors** para bajar políticas en HKLM (acá, macro security de LibreOffice).
+- [ ] Técnicas que alimenta este box → [[Autenticación - password spraying]] · [[MOC - Ataques de contraseña]] · [[DPAPI - descifrado de credenciales]]
+- [ ] **hash Kerberos pre-auth desde un PCAP** (AS-REQ etype 18 → hashcat 19900); vector de credenciales poco usado.
+- [ ] **DPAPI master key vía MS-BKRP** (`dpapi::masterkey /rpc` fuerza al DC a descifrar).
+- [ ] **abuso de Registry Editors** para bajar políticas en HKLM (acá, macro security de LibreOffice).
 
 ## Notas
 

@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Broker"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Broker
   - Broker
@@ -74,9 +74,9 @@ Máquina **Broker** de HackTheBox (Linux, Fácil, retirada). Cadena **servicio �
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[MOC - Deserialización]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-broker`)
-- [ ] Candidato a zettel: **CVE-2023-46604** — ActiveMQ OpenWire carga un `ClassPathXmlApplicationContext` desde URL remota → RCE no autenticado. Enlace naranja arriba.
-- [ ] Candidato a zettel: **sudo sobre un binario que acepta config/archivo propio** (nginx, pero el patrón es general: `tcpdump -z`, `apache2 -f`, cualquier servicio que corra como root con config controlada). Hoy no hay nota de abuso de sudo por binario permitido.
+- [ ] Técnicas que alimenta este box → [[MOC - Deserialización]] · [[Enumeración de privesc Linux - matriz de referencia]]
+- [ ] **CVE-2023-46604** — ActiveMQ OpenWire carga un `ClassPathXmlApplicationContext` desde URL remota → RCE no autenticado.
+- [ ] **sudo sobre un binario que acepta config/archivo propio** (nginx, pero el patrón es general: `tcpdump -z`, `apache2 -f`, cualquier servicio que corra como root con config controlada). Hoy no hay nota de abuso de sudo por binario permitido.
 
 ## Notas
 

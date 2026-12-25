@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Driver"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Driver
   - Driver
@@ -61,10 +61,10 @@ Máquina **Driver** de HackTheBox (Windows, Fácil, retirada). Cadena **web → 
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Cracking offline - matriz de referencia]] (NetNTLMv2, modo 5600) · [[WinRM - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-driver`)
-- [ ] Candidato a zettel: **coerción de autenticación por archivo** (SCF, `.lnk`, `.url`, `desktop.ini`) plantado en un share escribible → NTLM capturable; recurre en `[[@htb-flight]]`. Hoy sólo existe el relay, no la coerción como técnica.
-- [ ] Candidato a zettel: **CVE-2021-1675 / PrintNightmare** — LPE/RCE por el Print Spooler cargando un driver desde ruta controlada. Enlace naranja arriba.
-- [ ] Candidato a matriz: **enumeración de privesc Windows** (winPEAS/PowerUp) — no existe el equivalente de `[[Enumeración de privesc Linux - matriz de referencia]]`.
+- [ ] Técnicas que alimenta este box → [[Cracking offline - matriz de referencia]] (NetNTLMv2, modo 5600) · [[WinRM - matriz de referencia]]
+- [ ] **coerción de autenticación por archivo** (SCF, `.lnk`, `.url`, `desktop.ini`) plantado en un share escribible → NTLM capturable; recurre en `[[@htb-flight]]`. Hoy sólo existe el relay, no la coerción como técnica.
+- [ ] **CVE-2021-1675 / PrintNightmare** — LPE/RCE por el Print Spooler cargando un driver desde ruta controlada.
+- [ ] **enumeración de privesc Windows** (winPEAS/PowerUp) — no existe el equivalente de `[[Enumeración de privesc Linux - matriz de referencia]]`.
 
 ## Notas
 

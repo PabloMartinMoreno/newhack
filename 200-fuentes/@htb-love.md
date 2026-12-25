@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Love"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Love
   - Love
@@ -63,9 +63,9 @@ Máquina **Love** de HackTheBox (Windows, Fácil, retirada). Cadena **web → SY
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[MOC - SSRF]] · [[SSRF - escaneo de la red interna]] · [[Payload generado con msfvenom]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-love`)
-- [ ] Candidato a zettel: **AlwaysInstallElevated** — política que instala cualquier `.msi` como SYSTEM cuando está en HKLM+HKCU; privesc de Windows muy recurrente.
-- [ ] Candidato a nota: **evasión de AppLocker por directorio permitido** — leer la política efectiva y colocar el artefacto en la ruta que la regla autoriza.
+- [ ] Técnicas que alimenta este box → [[MOC - SSRF]] · [[SSRF - escaneo de la red interna]] · [[Payload generado con msfvenom]]
+- [ ] **AlwaysInstallElevated** — política que instala cualquier `.msi` como SYSTEM cuando está en HKLM+HKCU; privesc de Windows muy recurrente.
+- [ ] **evasión de AppLocker por directorio permitido** — leer la política efectiva y colocar el artefacto en la ruta que la regla autoriza.
 
 ## Notas
 

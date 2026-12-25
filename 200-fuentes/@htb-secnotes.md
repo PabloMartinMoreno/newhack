@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/SecNotes"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB SecNotes
   - SecNotes
@@ -45,9 +45,9 @@ app PHP → **CSRF** en cambio de pass (sin pass actual, vía formulario de cont
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[MOC - CSRF]] · [[SQLi - inyección de segundo orden]] · [[WSL - abuso del subsistema Linux]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-secnotes`)
-- [ ] Candidato a zettel: **SQLi de segundo orden** — el payload se almacena en el registro y se dispara al loguear (distinto de la SQLi directa). Enlace naranja arriba.
-- [ ] Candidato a zettel: **WSL como superficie de privesc** (`bash.exe` entra como root del subsistema; revisar `history`). Enlace naranja arriba.
+- [ ] Técnicas que alimenta este box → [[MOC - CSRF]] · [[SQLi - inyección de segundo orden]] · [[WSL - abuso del subsistema Linux]]
+- [ ] **SQLi de segundo orden** — el payload se almacena en el registro y se dispara al loguear (distinto de la SQLi directa).
+- [ ] **WSL como superficie de privesc** (`bash.exe` entra como root del subsistema; revisar `history`).
 
 ## Notas
 

@@ -3,7 +3,7 @@ tipo: fuente
 autor: "VulnHub"
 url: "https://www.vulnhub.com/entry/durian-1,553/"
 formato: máquina
-leido: 
+leido:
 aliases:
   - VulnHub Durian 1
   - Durian 1
@@ -46,9 +46,9 @@ Máquina **Durian 1** de VulnHub (Linux, Fácil). Cadena **web → root**: un **
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[LFI - de lectura a RCE]] · [[Python SUID y setuid capability - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-durian1`)
-- [ ] Candidato a zettel: **LFI RCE vía `/proc/self/fd`** cuando no podés leer/escribir el log por ruta directa — inyectás en el request y buscás el fd. Enlace naranja arriba.
-- [ ] Candidato a fila de matriz (`[[Enumeración de privesc Linux - matriz de referencia]]`): **capabilities** (`getcap`); `cap_setuid` sobre `gdb`/`python`/`perl` = root (GTFOBins).
+- [ ] Técnicas que alimenta este box → [[LFI - de lectura a RCE]] · [[Python SUID y setuid capability - matriz de referencia]]
+- [ ] **LFI RCE vía `/proc/self/fd`** cuando no podés leer/escribir el log por ruta directa — inyectás en el request y buscás el fd.
+- [ ] **capabilities** (`getcap`); `cap_setuid` sobre `gdb`/`python`/`perl` = root (GTFOBins) → [[Enumeración de privesc Linux - matriz de referencia]]
 
 ## Notas
 

@@ -3,7 +3,7 @@ tipo: fuente
 autor: "PortSwigger"
 url: "https://portswigger.net/web-security/graphql"
 formato: curso
-leido: 
+leido:
 aliases:
   - PortSwigger GraphQL
 tags:
@@ -94,7 +94,7 @@ Query de post privado por ID → campos sensibles en la respuesta de mutación �
 
 ## Qué me llevo
 
-- [ ] Validar → [[GraphQL - autorización rota en resolvers]] · [[GraphQL - introspección del esquema]] · [[GraphQL - lotes y alias]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Validar → [[GraphQL - autorización rota en resolvers]] · [[GraphQL - introspección del esquema]] · [[GraphQL - lotes y alias]]
 - [ ] Queries de introspección y bypass → [[GraphQL - matriz de reconocimiento]]
 
 ## Notas

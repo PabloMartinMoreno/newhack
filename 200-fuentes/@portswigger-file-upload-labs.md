@@ -3,7 +3,7 @@ tipo: fuente
 autor: "PortSwigger"
 url: "https://portswigger.net/web-security/file-upload"
 formato: curso
-leido: 
+leido:
 aliases:
   - PortSwigger file upload
 tags:

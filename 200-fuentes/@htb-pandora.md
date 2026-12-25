@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Pandora"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Pandora
   - Pandora
@@ -51,9 +51,9 @@ escaneo **UDP** → **161 (SNMP)** community `public` filtra `daniel:HotelBabylo
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[SNMP - matriz de referencia]] · [[Enumeración de privesc Linux - matriz de referencia]] · [[Escape de shell restringida]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-pandora`)
-- [ ] Candidato a fila de matriz (`[[SNMP - matriz de referencia]]`): **SNMP como fuente de credenciales** (comparte con [[@htb-monitored]]).
-- [ ] Candidato a zettel: **SUID que llama binario por ruta relativa → PATH hijacking** (recurre con [[@htb-magic]]). Enlace naranja arriba.
+- [ ] Técnicas que alimenta este box → [[SNMP - matriz de referencia]] · [[Enumeración de privesc Linux - matriz de referencia]] · [[Escape de shell restringida]]
+- [ ] **SNMP como fuente de credenciales** (comparte con [[@htb-monitored]]) → [[SNMP - matriz de referencia]]
+- [ ] **SUID que llama binario por ruta relativa → PATH hijacking** (recurre con [[@htb-magic]]).
 
 ## Notas
 

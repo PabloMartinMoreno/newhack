@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Forest"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Forest
   - Forest
@@ -94,8 +94,8 @@ Máquina **Forest** de HackTheBox (Windows, Controlador de Dominio, dificultad M
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Enumeración LDAP del directorio]] · [[AS-REP roasting]] · [[DCSync]] · [[Pass-the-hash]] · [[Cracking offline - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-forest`)
-- [ ] Candidato a zettel: **abuso de ACL `WriteDacl` vía Account Operators** → concederse DCSync (la cadena Account Operators → Exchange Windows Permissions → `Add-DomainObjectAcl -Rights DCSync`). No hay nota dedicada; es un privesc de AD muy reutilizable y encaja en [[MOC - AD movimiento lateral]] o un MOC de abuso de ACL.
+- [ ] Técnicas que alimenta este box → [[Enumeración LDAP del directorio]] · [[AS-REP roasting]] · [[DCSync]] · [[Pass-the-hash]] · [[Cracking offline - matriz de referencia]]
+- [ ] **abuso de ACL `WriteDacl` vía Account Operators** → concederse DCSync (la cadena Account Operators → Exchange Windows Permissions → `Add-DomainObjectAcl -Rights DCSync`). No hay nota dedicada; es un privesc de AD muy reutilizable y encaja en [[MOC - AD movimiento lateral]] o un MOC de abuso de ACL.
 
 ## Notas
 

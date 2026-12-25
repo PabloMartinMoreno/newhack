@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Networked"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Networked
   - Networked
@@ -57,9 +57,9 @@ Máquina **Networked** de HackTheBox (Linux, Media, retirada). Cadena **web → 
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[File upload bypass - matriz de referencia]] · [[MOC - Command injection]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-networked`)
-- [ ] Candidato a fila de matriz (`[[MOC - Command injection]]`): **nombre de archivo como vector de inyección** (archivo cuyo nombre entra sin sanear a `exec`/`system`).
-- [ ] Candidato a zettel: **ifcfg/network-scripts source injection** (archivo que `ifup` incluye como shell). Enlace naranja arriba.
+- [ ] Técnicas que alimenta este box → [[File upload bypass - matriz de referencia]] · [[MOC - Command injection]] · [[Enumeración de privesc Linux - matriz de referencia]]
+- [ ] **nombre de archivo como vector de inyección** (archivo cuyo nombre entra sin sanear a `exec`/`system`) → [[MOC - Command injection]]
+- [ ] **ifcfg/network-scripts source injection** (archivo que `ifup` incluye como shell).
 
 ## Notas
 

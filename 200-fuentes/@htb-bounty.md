@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Bounty"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Bounty
   - Bounty
@@ -57,8 +57,8 @@ Máquina **Bounty** de HackTheBox (Windows, dificultad Fácil, retirada). IIS cl
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[MOC - File upload]] · [[File upload - archivos maliciosos - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-bounty`)
-- [ ] Candidato a zettel (reincidente en Windows): **abuso de `SeImpersonatePrivilege`** (familia Potato: Juicy/Rogue/Godzilla/Print) — el privesc Windows más común desde un servicio. Encaja en la futura *Enumeración de privesc Windows - matriz*.
+- [ ] Técnicas que alimenta este box → [[MOC - File upload]] · [[File upload - archivos maliciosos - matriz de referencia]]
+- [ ] **abuso de `SeImpersonatePrivilege`** (familia Potato: Juicy/Rogue/Godzilla/Print) — el privesc Windows más común desde un servicio. Encaja en la futura *Enumeración de privesc Windows - matriz*.
 - [ ] Candidato: **IIS shortname (tilde 8.3)** como técnica de recon, y **web.config ASP RCE** como fila de la matriz de archivos maliciosos.
 
 ## Notas

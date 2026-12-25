@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Heist"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Heist
   - Heist
@@ -56,9 +56,9 @@ Máquina **Heist** de HackTheBox (Windows, Fácil, retirada). Cadena **web → A
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Cracking offline - matriz de referencia]] · [[Autenticación - password spraying]] · [[AD enumeración - matriz de referencia]] (RID brute) (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-heist`)
-- [ ] Candidato a zettel: **volcado de memoria de proceso para credenciales** — `procdump -ma` de un navegador/app logueada + `strings | grep`; generaliza `[[LSASS - volcado vía comsvcs.dll MiniDump]]` a procesos de usuario.
-- [ ] Candidato a fila de matriz: **contraseñas Cisco tipo 7 (reversibles) y tipo 5 (md5crypt)** en configs filtradas.
+- [ ] Técnicas que alimenta este box → [[Cracking offline - matriz de referencia]] · [[Autenticación - password spraying]] · [[AD enumeración - matriz de referencia]] (RID brute)
+- [ ] **volcado de memoria de proceso para credenciales** — `procdump -ma` de un navegador/app logueada + `strings | grep`; generaliza `[[LSASS - volcado vía comsvcs.dll MiniDump]]` a procesos de usuario.
+- [ ] **contraseñas Cisco tipo 7 (reversibles) y tipo 5 (md5crypt)** en configs filtradas.
 
 ## Notas
 

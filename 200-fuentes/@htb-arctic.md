@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Arctic"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Arctic
   - Arctic
@@ -56,9 +56,9 @@ Máquina **Arctic** de HackTheBox (Windows, dificultad Fácil, retirada). Box vi
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → explotación de app vieja + kernel exploit Windows (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-arctic`)
-- [ ] Candidato a zettel: **ColdFusion 8 RCE** (traversal al hash del admin / upload `.jsp`) como ejemplo de explotación de app conocida.
-- [ ] Candidato a matriz: **Enumeración de privesc Windows** (hueco conocido) — `systeminfo` + exploit-suggester + kernel exploit como rama "sin parches".
+- [ ] Técnicas que alimenta este box → explotación de app vieja + kernel exploit Windows
+- [ ] **ColdFusion 8 RCE** (traversal al hash del admin / upload `.jsp`) como ejemplo de explotación de app conocida.
+- [ ] **Enumeración de privesc Windows** (hueco conocido) — `systeminfo` + exploit-suggester + kernel exploit como rama "sin parches".
 
 ## Notas
 

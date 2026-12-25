@@ -3,7 +3,7 @@ tipo: fuente
 autor: "VulNyx"
 url: "https://vulnyx.com/"
 formato: máquina
-leido: 
+leido:
 aliases:
   - VulNyx Gattaca
   - Gattaca
@@ -59,9 +59,9 @@ Máquina **Gattaca** de VulNyx (Linux, Difícil; autor original suraxddq). Caden
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[LFI - inclusión local]] · [[Generación de diccionarios - cupp]] · [[chisel]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnyx-gattaca`)
-- [ ] Candidato a fila de matriz (`[[MOC - File inclusion]]`): **blacklist de LFI aplicada solo a un método** → cambiar GET/POST (comparte idea con el verb tampering de [[@vulnyx-express]]).
-- [ ] Candidato a zettel: **binario que ejecuta un Makefile como root** (`acr -r`) — familia de "sudo-binario que interpreta un archivo que controlás". Enlace naranja arriba.
+- [ ] Técnicas que alimenta este box → [[LFI - inclusión local]] · [[Generación de diccionarios - cupp]] · [[chisel]]
+- [ ] **blacklist de LFI aplicada solo a un método** → cambiar GET/POST (comparte idea con el verb tampering de [[@vulnyx-express]]) → [[MOC - File inclusion]]
+- [ ] **binario que ejecuta un Makefile como root** (`acr -r`) — familia de "sudo-binario que interpreta un archivo que controlás".
 
 ## Notas
 

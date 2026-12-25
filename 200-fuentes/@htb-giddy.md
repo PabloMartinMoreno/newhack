@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Giddy"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Giddy
   - Giddy
@@ -57,9 +57,9 @@ Máquina **Giddy** de HackTheBox (Windows, Media, retirada). Cadena **web → SY
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[MOC - SQL injection]] · [[MSSQL - matriz de referencia]] (`xp_dirtree`) · [[Cracking offline - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-giddy`)
-- [ ] Candidato a zettel: **secuestro de binario por ruta escribible** — servicio privilegiado que ejecuta un binario desde un directorio con escritura para usuarios; reemplazarlo = ejecución como el servicio. Recurre (patrón de *unquoted path*, DLL hijack, etc.).
-- [ ] Candidato a zettel/nota: **enumeración bajo ConstrainedLanguage/AppLocker** — consultar el registro cuando los cmdlets están bloqueados.
+- [ ] Técnicas que alimenta este box → [[MOC - SQL injection]] · [[MSSQL - matriz de referencia]] (`xp_dirtree`) · [[Cracking offline - matriz de referencia]]
+- [ ] **secuestro de binario por ruta escribible** — servicio privilegiado que ejecuta un binario desde un directorio con escritura para usuarios; reemplazarlo = ejecución como el servicio. Recurre (patrón de *unquoted path*, DLL hijack, etc.).
+- [ ] **enumeración bajo ConstrainedLanguage/AppLocker** — consultar el registro cuando los cmdlets están bloqueados.
 
 ## Notas
 

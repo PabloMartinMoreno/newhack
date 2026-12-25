@@ -3,7 +3,7 @@ tipo: fuente
 autor: "PortSwigger"
 url: "https://portswigger.net/web-security/server-side-template-injection"
 formato: curso
-leido: 
+leido:
 aliases:
   - PortSwigger SSTI
 tags:
@@ -109,7 +109,7 @@ ERB básico (texto) → contexto de código (Tornado) → motor desconocido vía
 
 ## Qué me llevo
 
-- [ ] Validar → [[SSTI - ejecución directa]] · [[SSTI - matriz de identificación]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Validar → [[SSTI - ejecución directa]] · [[SSTI - matriz de identificación]]
 - [ ] Payloads por motor (ERB, Tornado, Freemarker, Jinja, Django, Handlebars) → [[SSTI payloads - matriz de referencia]]
 
 ## Notas

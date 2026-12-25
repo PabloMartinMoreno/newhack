@@ -3,7 +3,7 @@ tipo: fuente
 autor: "VulnHub"
 url: "https://www.vulnhub.com/entry/corrosion-2,745/"
 formato: máquina
-leido: 
+leido:
 aliases:
   - VulnHub Corrosion 2
   - Corrosion 2
@@ -55,9 +55,9 @@ Tomcat 8080 → `dirb` halla `backup.zip` → `zip2john` → `@administrator_hi5
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Apache Tomcat - deploy de WAR malicioso]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-corrosion2`)
-- [ ] Candidato a zettel: **hijacking de módulo Python** — un `sudo python script.py` que importa un módulo cuyo `.py` es escribible → RCE root. Enlace naranja arriba.
-- [ ] Candidato a fila de matriz (`[[Enumeración de privesc Linux - matriz de referencia]]`): **`look`/`sort`/`head` SUID** para leer `/etc/shadow` (GTFOBins de lectura).
+- [ ] Técnicas que alimenta este box → [[Apache Tomcat - deploy de WAR malicioso]] · [[Enumeración de privesc Linux - matriz de referencia]]
+- [ ] **hijacking de módulo Python** — un `sudo python script.py` que importa un módulo cuyo `.py` es escribible → RCE root.
+- [ ] **`look`/`sort`/`head` SUID** para leer `/etc/shadow` (GTFOBins de lectura) → [[Enumeración de privesc Linux - matriz de referencia]]
 
 ## Notas
 

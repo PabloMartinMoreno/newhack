@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/BountyHunter"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB BountyHunter
   - BountyHunter
@@ -73,8 +73,8 @@ Máquina **BountyHunter** de HackTheBox (Linux, dificultad Fácil, retirada). Ca
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[MOC - XXE]] · [[XXE - canal directo]] · [[XXE payloads - matriz de referencia]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-bountyhunter`)
-- [ ] Candidato a zettel/fila: **inyección en `eval()`/`exec()` de Python** en scripts corribles por sudo — patrón de privesc recurrente, sin nota propia.
+- [ ] Técnicas que alimenta este box → [[MOC - XXE]] · [[XXE - canal directo]] · [[XXE payloads - matriz de referencia]] · [[Enumeración de privesc Linux - matriz de referencia]]
+- [ ] **inyección en `eval()`/`exec()` de Python** en scripts corribles por sudo — patrón de privesc recurrente, sin nota propia.
 
 ## Notas
 

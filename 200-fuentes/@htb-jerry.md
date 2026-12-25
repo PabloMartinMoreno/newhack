@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Jerry"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Jerry
   - Jerry
@@ -37,8 +37,8 @@ Máquina **Jerry** de HackTheBox (Windows, Muy fácil, retirada). Un solo paso: 
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Payload generado con msfvenom]] (`war`) · [[Webshell]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-jerry`)
-- [ ] Candidato a fila de matriz (`[[Webshells - matriz de referencia]]`): **WAR de reverse shell desplegado en Tomcat Manager** como webshell "nativa" del contenedor de aplicaciones.
+- [ ] Técnicas que alimenta este box → [[Payload generado con msfvenom]] (`war`) · [[Webshell]]
+- [ ] **WAR de reverse shell desplegado en Tomcat Manager** como webshell "nativa" del contenedor de aplicaciones → [[Webshells - matriz de referencia]]
 
 ## Notas
 

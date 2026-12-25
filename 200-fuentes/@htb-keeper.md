@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Keeper"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Keeper
   - Keeper
@@ -49,9 +49,9 @@ Máquina **Keeper** de HackTheBox (Linux, Fácil, retirada). Cadena **web → ro
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Búsqueda de credenciales en Linux - matriz de referencia]] (default creds + campos de comentario) · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-keeper`)
-- [ ] Candidato a zettel: **CVE-2023-32784** — recuperación de la master password de KeePass ≤2.53 desde un dump de memoria por cadenas residuales. Enlace naranja arriba.
-- [ ] Candidato a fila de matriz: **conversión de clave PuTTY (`.ppk`) a OpenSSH** con `puttygen -O private-openssh` como paso de uso de loot.
+- [ ] Técnicas que alimenta este box → [[Búsqueda de credenciales en Linux - matriz de referencia]] (default creds + campos de comentario) · [[Enumeración de privesc Linux - matriz de referencia]]
+- [ ] **CVE-2023-32784** — recuperación de la master password de KeePass ≤2.53 desde un dump de memoria por cadenas residuales.
+- [ ] **conversión de clave PuTTY (`.ppk`) a OpenSSH** con `puttygen -O private-openssh` como paso de uso de loot.
 
 ## Notas
 

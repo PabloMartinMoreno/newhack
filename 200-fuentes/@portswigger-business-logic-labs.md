@@ -3,7 +3,7 @@ tipo: fuente
 autor: "PortSwigger"
 url: "https://portswigger.net/web-security/logic-flaws"
 formato: curso
-leido: 
+leido:
 aliases:
   - PortSwigger business logic
 tags:
@@ -155,7 +155,7 @@ Controles de cliente (precio, cantidad) → reglas de negocio mal impuestas (cup
 
 ## Qué me llevo
 
-- [ ] Validar → [[Business logic - confianza en el cliente]] · [[Business logic - reglas mal impuestas]] · [[Business logic - validación de flujo]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Validar → [[Business logic - confianza en el cliente]] · [[Business logic - reglas mal impuestas]] · [[Business logic - validación de flujo]]
 - [ ] Patrón de pensamiento (qué supuso el dev) → [[Business logic - checklist de supuestos]]
 
 ## Notas

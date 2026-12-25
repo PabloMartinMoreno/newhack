@@ -3,7 +3,7 @@ tipo: fuente
 autor: "VulnHub"
 url: "https://www.vulnhub.com/entry/shuriken-node-1,757/"
 formato: máquina
-leido: 
+leido:
 aliases:
   - VulnHub Shuriken 1
   - Shuriken 1
@@ -59,9 +59,9 @@ Máquina **Shuriken 1** de VulnHub (Linux, Media). Cadena **web → root** con c
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Enumeración de privesc Linux - matriz de referencia]] · [[ClipBucket - upload autenticado a RCE]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-shuriken1`)
-- [ ] Candidato a zettel: **wildcard injection en `tar`** — `tar ... *` sobre un dir que controlás → `--checkpoint-action=exec=` ejecuta tu script. Enlace naranja arriba. Hermano de `chown`/`rsync` wildcard.
-- [ ] Candidato a fila de matriz (`[[Enumeración de privesc Linux - matriz de referencia]]`): **`npm run-script`** como vector de sudo.
+- [ ] Técnicas que alimenta este box → [[Enumeración de privesc Linux - matriz de referencia]] · [[ClipBucket - upload autenticado a RCE]]
+- [ ] **wildcard injection en `tar`** — `tar ... *` sobre un dir que controlás → `--checkpoint-action=exec=` ejecuta tu script. Hermano de `chown`/`rsync` wildcard.
+- [ ] **`npm run-script`** como vector de sudo → [[Enumeración de privesc Linux - matriz de referencia]]
 
 ## Notas
 

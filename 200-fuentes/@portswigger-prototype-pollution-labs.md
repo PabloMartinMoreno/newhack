@@ -3,7 +3,7 @@ tipo: fuente
 autor: "PortSwigger"
 url: "https://portswigger.net/web-security/prototype-pollution"
 formato: curso
-leido: 
+leido:
 aliases:
   - PortSwigger prototype pollution
 tags:
@@ -134,7 +134,7 @@ Cliente: XSS DOM por contaminación → vector alternativo → vía browser APIs
 
 ## Qué me llevo
 
-- [ ] Validar → [[Prototype pollution - gadget del lado del cliente]] · [[Prototype pollution - gadget del lado del servidor]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Validar → [[Prototype pollution - gadget del lado del cliente]] · [[Prototype pollution - gadget del lado del servidor]]
 - [ ] Claves (`__proto__` vs `constructor.prototype`), gadgets y sinks → [[Prototype pollution gadgets - matriz de referencia]]
 - [ ] Herramienta DOM Invader → entidad [[Burp Suite]], no inline
 

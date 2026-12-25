@@ -3,7 +3,7 @@ tipo: fuente
 autor: "PortSwigger"
 url: "https://portswigger.net/web-security/web-cache-poisoning"
 formato: curso
-leido: 
+leido:
 aliases:
   - PortSwigger web cache poisoning
 tags:
@@ -157,10 +157,10 @@ Header no-keyed → cookie no-keyed → múltiples headers → header desconocid
 
 ## Qué me llevo
 
-- [ ] Validar → [[Web cache - envenenamiento por entrada sin clave]] · [[Web cache - manipulación de la clave]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Validar → [[Web cache - envenenamiento por entrada sin clave]] · [[Web cache - manipulación de la clave]]
 - [ ] Headers no-keyed típicos (`X-Forwarded-Host/Scheme`, `X-Host`) → [[Web cache entradas sin clave - matriz de referencia]]
 - [ ] Herramienta Param Miner → entidad [[Burp Suite]], no inline
 
 ## Notas
 
-Solo el primer lab (unkeyed header clásico) es alta confianza; el resto marcado. Distinto de web cache **deception** → [[@portswigger-web-cache-deception-labs]]. Candidato a detección propia (respuesta `Set-Cookie`/`Cache-Control: private` igual cacheada) anotado en [[MOC - Web cache]].
+Solo el primer lab (unkeyed header clásico) es alta confianza; el resto marcado. Distinto de web cache **deception** → [[@portswigger-web-cache-deception-labs]]. Una respuesta `Set-Cookie`/`Cache-Control: private` igual cacheada es señal de detección → [[MOC - Web cache]].

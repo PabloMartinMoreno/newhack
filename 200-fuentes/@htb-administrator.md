@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Administrator"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Administrator
   - Administrator
@@ -55,8 +55,8 @@ Cred inicial `olivia:ichliebedich` → BloodHound → `olivia` **GenericAll** so
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Kerberoasting]] · [[DCSync]] · [[Pass-the-hash]] · [[Autenticación - password spraying]] · [[Cracking offline - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-administrator`)
-- [ ] Candidato a zettel (reincidente): **[[AD - abuso de ACL de objeto]]** — `GenericAll`, `ForceChangePassword`, `GenericWrite` (→ targeted kerberoast) como primitivas de movimiento lateral. Mismo hueco que destapó [[@htb-forest]] con `WriteDacl`. Este box lo pide a gritos.
+- [ ] Técnicas que alimenta este box → [[Kerberoasting]] · [[DCSync]] · [[Pass-the-hash]] · [[Autenticación - password spraying]] · [[Cracking offline - matriz de referencia]]
+- [ ] **[[AD - abuso de ACL de objeto]]** — `GenericAll`, `ForceChangePassword`, `GenericWrite` (→ targeted kerberoast) como primitivas de movimiento lateral. Mismo hueco que destapó [[@htb-forest]] con `WriteDacl`. Este box lo pide a gritos.
 
 ## Notas
 

@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Sau"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Sau
   - Sau
@@ -47,9 +47,9 @@ Máquina **Sau** de HackTheBox (Linux, Fácil, retirada). Cadena **web → root*
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[MOC - SSRF]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-sau`)
-- [ ] Candidato a zettel: **SSRF como pivot a servicio filtrado** — el SSRF no es el objetivo, es el túnel para alcanzar `localhost:80` (Maltrail). Patrón recurrente.
-- [ ] Candidato a fila de matriz (`[[Enumeración de privesc Linux - matriz de referencia]]`): **`sudo <cmd> | pager` → `!sh`** (GTFOBins: `systemctl`, `journalctl`, `git`, `man`, etc.). Enlace naranja arriba.
+- [ ] Técnicas que alimenta este box → [[MOC - SSRF]] · [[Enumeración de privesc Linux - matriz de referencia]]
+- [ ] **SSRF como pivot a servicio filtrado** — el SSRF no es el objetivo, es el túnel para alcanzar `localhost:80` (Maltrail). Patrón recurrente.
+- [ ] **`sudo <cmd> | pager` → `!sh`** (GTFOBins: `systemctl`, `journalctl`, `git`, `man`, etc.) → [[Enumeración de privesc Linux - matriz de referencia]]
 
 ## Notas
 

@@ -3,7 +3,7 @@ tipo: fuente
 autor: "VulnHub"
 url: "https://www.vulnhub.com/entry/devguru-1,620/"
 formato: máquina
-leido: 
+leido:
 aliases:
   - VulnHub Dev Guru 1
   - Dev Guru 1
@@ -57,10 +57,10 @@ Máquina **Dev Guru 1** de VulnHub (Linux, Media). Cadena **web → root**: un *
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[October CMS - RCE autenticado]] · [[Gitea - RCE por git hooks]] · [[CVE-2019-14287 - sudo runas bypass]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-devguru1`)
-- [ ] Candidato a zettel: **CVE-2019-14287** — `sudo -u#-1` evade `(ALL, !root)` porque `-1`/`4294967295` se resuelve a uid 0. Enlace naranja arriba.
-- [ ] Candidato a zettel: **Gitea RCE por git hooks** (pre-receive) — comparte familia con [[@htb-opensource]] (hooks de git como RCE). Enlace naranja arriba.
-- [ ] Candidato a fila de matriz (`[[Rutas web sensibles - matriz de referencia]]`): **GitHack** cuando el `.git` no tiene listing.
+- [ ] Técnicas que alimenta este box → [[October CMS - RCE autenticado]] · [[Gitea - RCE por git hooks]] · [[CVE-2019-14287 - sudo runas bypass]]
+- [ ] **CVE-2019-14287** — `sudo -u#-1` evade `(ALL, !root)` porque `-1`/`4294967295` se resuelve a uid 0.
+- [ ] **Gitea RCE por git hooks** (pre-receive) — comparte familia con [[@htb-opensource]] (hooks de git como RCE).
+- [ ] **GitHack** cuando el `.git` no tiene listing → [[Rutas web sensibles - matriz de referencia]]
 
 ## Notas
 

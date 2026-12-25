@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Soccer"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Soccer
   - Soccer
@@ -58,9 +58,9 @@ Máquina **Soccer** de HackTheBox (Linux, Fácil, retirada). Cadena **web → ro
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[WebSocket - confianza del canal]] · [[Enumeración de privesc Linux - matriz de referencia]] · [[Credenciales por defecto - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-soccer`)
-- [ ] Candidato a zettel: **SQLi sobre WebSocket** (sqlmap soporta `ws://`; el payload va en el JSON). Enlace naranja arriba.
-- [ ] Candidato a fila de matriz: **`doas`/`sudo` sobre binario con carga de plugins** (dstat, igual que GTFOBins: Python path del plugin es escribible). Comparte familia con [[@htb-pandora]] (PATH hijack).
+- [ ] Técnicas que alimenta este box → [[WebSocket - confianza del canal]] · [[Enumeración de privesc Linux - matriz de referencia]] · [[Credenciales por defecto - matriz de referencia]]
+- [ ] **SQLi sobre WebSocket** (sqlmap soporta `ws://`; el payload va en el JSON).
+- [ ] **`doas`/`sudo` sobre binario con carga de plugins** (dstat, igual que GTFOBins: Python path del plugin es escribible). Comparte familia con [[@htb-pandora]] (PATH hijack).
 
 ## Notas
 

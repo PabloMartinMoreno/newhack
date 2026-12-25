@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/TwoMillion"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB TwoMillion
   - TwoMillion
@@ -138,9 +138,9 @@ Máquina **TwoMillion** de HackTheBox (Linux, dificultad Easy, retirada). Clon d
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Control de acceso - mass assignment]] · [[MOC - Command injection]] · [[Búsqueda de credenciales en Linux - matriz de referencia]] (`probado:` → fecha, `contexto: htb-twomillion`)
-- [ ] Candidato a zettel propio: **CVE-2023-0386 — OverlayFS/FUSE privesc** (todavía sin nota; marcado como `[[CVE-2023-0386 - OverlayFS privesc]]`).
-- [ ] Candidato a matriz: descubrimiento de API encadenado por capas de codificación (ROT13 → base64) como patrón de recon.
+- [ ] Técnicas que alimenta este box → [[Control de acceso - mass assignment]] · [[MOC - Command injection]] · [[Búsqueda de credenciales en Linux - matriz de referencia]]
+- [ ] **CVE-2023-0386 — OverlayFS/FUSE privesc** (todavía sin nota; marcado como `[[CVE-2023-0386 - OverlayFS privesc]]`).
+- [ ] descubrimiento de API encadenado por capas de codificación (ROT13 → base64) como patrón de recon.
 
 ## Notas
 

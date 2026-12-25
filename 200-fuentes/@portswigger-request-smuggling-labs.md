@@ -3,7 +3,7 @@ tipo: fuente
 autor: "PortSwigger"
 url: "https://portswigger.net/web-security/request-smuggling"
 formato: curso
-leido: 
+leido:
 aliases:
   - PortSwigger request smuggling
 tags:
@@ -189,7 +189,7 @@ Confirmar la técnica (CL.TE, TE.CL, TE.TE) → explotarla (bypass de control fr
 
 ## Qué me llevo
 
-- [ ] Validar → [[Request smuggling - CL.TE y TE.CL]] · [[Request smuggling - degradación de HTTP2]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Validar → [[Request smuggling - CL.TE y TE.CL]] · [[Request smuggling - degradación de HTTP2]]
 - [ ] Ofuscaciones de `Transfer-Encoding` y formas CL.TE/TE.CL → [[Request smuggling - matriz de sondeo]]
 - [ ] Teoría de delimitación → [[HTTP - delimitación del cuerpo]]
 - [ ] Hueco de detección (correlación front/back por conexión no cabe en una fuente) anotado en [[MOC - Request smuggling]]

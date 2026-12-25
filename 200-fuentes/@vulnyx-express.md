@@ -3,7 +3,7 @@ tipo: fuente
 autor: "VulNyx"
 url: "https://vulnyx.com/"
 formato: máquina
-leido: 
+leido:
 aliases:
   - VulNyx Express
   - Express
@@ -38,9 +38,9 @@ Máquina **Express** de VulNyx (Linux, Media, CBBH). Cadena **web → root** de 
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Control de acceso bypass - matriz de referencia]] · [[MOC - SSRF]] · [[MOC - SSTI]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnyx-express`)
-- [ ] Candidato a zettel: **HTTP Verb Tampering** — una restricción aplicada solo a un método (GET) se evade cambiando el verbo (POST). Enlace naranja arriba.
-- [ ] Candidato a fila de matriz (`[[MOC - SSRF]]`): **SSRF para port-scan interno con `ffuf`** (`http://127.0.0.1:FUZZ`, filtrar por `-fw`).
+- [ ] Técnicas que alimenta este box → [[Control de acceso bypass - matriz de referencia]] · [[MOC - SSRF]] · [[MOC - SSTI]]
+- [ ] **HTTP Verb Tampering** — una restricción aplicada solo a un método (GET) se evade cambiando el verbo (POST).
+- [ ] **SSRF para port-scan interno con `ffuf`** (`http://127.0.0.1:FUZZ`, filtrar por `-fw`) → [[MOC - SSRF]]
 
 ## Notas
 

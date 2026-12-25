@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackMyVM"
 url: "https://hackmyvm.eu/machines/machine.php?vm=Doc"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HackMyVM Doc
   - Doc
@@ -53,9 +53,9 @@ web (Traffic Offense Management) → `/admin/login.php` **SQLi** (`sqlmap`, bool
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[sqlmap]] · [[chisel]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: hackmyvm-doc`)
-- [ ] Candidato a zettel: **`pydoc -p` como RCE** — un `sudo` que lanza un servidor pydoc deja ejecutar módulos Python arbitrarios como root. Enlace naranja arriba.
-- [ ] Candidato a fila de matriz: **servidor local privilegiado alcanzado por túnel reverso** (chisel `R:`) — comparte patrón con [[@htb-servmon]].
+- [ ] Técnicas que alimenta este box → [[sqlmap]] · [[chisel]] · [[Enumeración de privesc Linux - matriz de referencia]]
+- [ ] **`pydoc -p` como RCE** — un `sudo` que lanza un servidor pydoc deja ejecutar módulos Python arbitrarios como root.
+- [ ] **servidor local privilegiado alcanzado por túnel reverso** (chisel `R:`) — comparte patrón con [[@htb-servmon]].
 
 ## Notas
 

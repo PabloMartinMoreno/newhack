@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Monteverde"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Monteverde
   - Monteverde
@@ -50,9 +50,9 @@ Máquina **Monteverde** de HackTheBox (Windows, AD, Media, retirada). Cadena **a
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Enumeración LDAP del directorio]] · [[Autenticación - password spraying]] · [[MOC - Ataques de contraseña]] · [[AD volcado de credenciales - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-monteverde`)
-- [ ] Candidato a zettel: **Azure AD Connect — extracción de credenciales de sync** (base `ADSync` + `mcrypt.dll`); crítico porque la cuenta de sync suele tener derechos altos. Enlace naranja arriba.
-- [ ] Candidato a fila de matriz (`[[AD enumeración - matriz de referencia]]`): **lockout deshabilitado** como habilitador de spraying (verificar con `enum4linux`/`--pass-pol`).
+- [ ] Técnicas que alimenta este box → [[Enumeración LDAP del directorio]] · [[Autenticación - password spraying]] · [[MOC - Ataques de contraseña]] · [[AD volcado de credenciales - matriz de referencia]]
+- [ ] **Azure AD Connect — extracción de credenciales de sync** (base `ADSync` + `mcrypt.dll`); crítico porque la cuenta de sync suele tener derechos altos.
+- [ ] **lockout deshabilitado** como habilitador de spraying (verificar con `enum4linux`/`--pass-pol`) → [[AD enumeración - matriz de referencia]]
 
 ## Notas
 

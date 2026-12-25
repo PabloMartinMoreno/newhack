@@ -3,7 +3,7 @@ tipo: fuente
 autor: "PortSwigger"
 url: "https://portswigger.net/web-security/ssrf"
 formato: curso
-leido: 
+leido:
 aliases:
   - PortSwigger SSRF
 tags:
@@ -113,7 +113,7 @@ SSRF a localhost → a otro host interno → ciego (OOB) → bypass de lista neg
 
 ## Qué me llevo
 
-- [ ] Validar → [[SSRF - canal ciego]] · [[SSRF evasión - matriz de referencia]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Validar → [[SSRF - canal ciego]] · [[SSRF evasión - matriz de referencia]]
 - [ ] Destinos internos típicos (metadata cloud 169.254.169.254) → [[SSRF destinos - matriz de referencia]]
 
 ## Notas

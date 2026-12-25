@@ -3,7 +3,7 @@ tipo: fuente
 autor: "PortSwigger"
 url: "https://portswigger.net/web-security/cross-site-scripting"
 formato: curso
-leido: 
+leido:
 aliases:
   - PortSwigger XSS
 tags:
@@ -347,7 +347,7 @@ Contexto sin codificar (reflejado, almacenado) → DOM por sink (document.write,
 
 ## Qué me llevo
 
-- [ ] Validar → [[XSS - reflejado]] · [[XSS - almacenado]] · [[XSS - DOM-based]] · [[XSS - CSP]] · [[XSS - dangling markup injection]] · [[XSS evasión - matriz de referencia]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Validar → [[XSS - reflejado]] · [[XSS - almacenado]] · [[XSS - DOM-based]] · [[XSS - CSP]] · [[XSS - dangling markup injection]] · [[XSS evasión - matriz de referencia]]
 - [ ] Payloads por contexto y por filtro → [[XSS contextos - matriz de referencia]]
 
 ## Notas

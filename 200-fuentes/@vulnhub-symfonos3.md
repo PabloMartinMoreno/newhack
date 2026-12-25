@@ -3,7 +3,7 @@ tipo: fuente
 autor: "VulnHub"
 url: "https://www.vulnhub.com/entry/symfonos-3,332/"
 formato: máquina
-leido: 
+leido:
 aliases:
   - VulnHub Symfonos 3
   - Symfonos 3
@@ -59,8 +59,8 @@ Máquina **Symfonos 3** de VulnHub (Linux, Fácil). Cadena **web → root**: **S
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Shellshock - CVE-2014-6271]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-symfonos3`)
-- [ ] Candidato a zettel: **sniff con sudo tcpdump** — protocolos en claro (FTP, HTTP) en loopback → capturás creds de servicios internos. Enlace naranja arriba.
+- [ ] Técnicas que alimenta este box → [[Shellshock - CVE-2014-6271]] · [[Enumeración de privesc Linux - matriz de referencia]]
+- [ ] **sniff con sudo tcpdump** — protocolos en claro (FTP, HTTP) en loopback → capturás creds de servicios internos.
 - [ ] Segundo box con **module hijacking de Python** (cruza con [[@vulnhub-corrosion2]]): acá el vector es **permiso de grupo** sobre el `.py` del stdlib, no sudo directo.
 
 ## Notas

@@ -3,7 +3,7 @@ tipo: fuente
 autor: "PortSwigger"
 url: "https://portswigger.net/web-security/information-disclosure"
 formato: curso
-leido: 
+leido:
 aliases:
   - PortSwigger information disclosure
 tags:
@@ -84,7 +84,7 @@ Error verboso → página de debug → backups con fuente → bypass de auth por
 
 ## Qué me llevo
 
-- [ ] Validar → [[CWE-200 - Exposure of Sensitive Information to an Unauthorized Actor]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Validar → [[CWE-200 - Exposure of Sensitive Information to an Unauthorized Actor]]
 - [ ] Rutas y archivos a probar (robots.txt, backups, .git, debug) → [[CWE-200 - Exposure of Sensitive Information to an Unauthorized Actor]]
 
 ## Notas

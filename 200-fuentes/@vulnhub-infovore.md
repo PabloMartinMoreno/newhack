@@ -3,7 +3,7 @@ tipo: fuente
 autor: "VulnHub"
 url: "https://www.vulnhub.com/entry/infovore-1,504/"
 formato: máquina
-leido: 
+leido:
 aliases:
   - VulnHub Infovore
   - Infovore
@@ -59,9 +59,9 @@ Máquina **Infovore** de VulnHub (Linux, Media). Cadena **web → root** con dos
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[LFI - de lectura a RCE]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-infovore`)
-- [ ] Candidato a zettel: **LFI2RCE phpinfo+race** — cuando no hay wrappers ni logs, phpinfo filtra el `tmp_name` del upload temporal y se incluye en la ventana antes del borrado. Enlace naranja arriba. Cruza con [[MOC - Race conditions]] (subestado oculto / recurso transitorio).
-- [ ] Candidato a zettel: **grupo `docker` = root** — montar `/` del host en un contenedor (equivale a root). Enlace naranja arriba.
+- [ ] Técnicas que alimenta este box → [[LFI - de lectura a RCE]] · [[Enumeración de privesc Linux - matriz de referencia]]
+- [ ] **LFI2RCE phpinfo+race** — cuando no hay wrappers ni logs, phpinfo filtra el `tmp_name` del upload temporal y se incluye en la ventana antes del borrado. Cruza con [[MOC - Race conditions]] (subestado oculto / recurso transitorio).
+- [ ] **grupo `docker` = root** — montar `/` del host en un contenedor (equivale a root).
 
 ## Notas
 

@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Sauna"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Sauna
   - Sauna
@@ -53,9 +53,9 @@ Máquina **Sauna** de HackTheBox (Windows, AD, Fácil, retirada). Cadena **web �
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[AS-REP Roasting]] · [[DCSync]] · [[Pass-the-Hash]] · [[Credenciales de autologon en registro]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-sauna`)
-- [ ] Candidato a fila de matriz: **nombres públicos → `username-anarchy` → AS-REP Roast** (cadena de enumeración sin creds).
-- [ ] Candidato a zettel: **autologon en registro** (`DefaultPassword` en Winlogon) como fuente de creds. Enlace naranja arriba.
+- [ ] Técnicas que alimenta este box → [[AS-REP Roasting]] · [[DCSync]] · [[Pass-the-Hash]] · [[Credenciales de autologon en registro]]
+- [ ] **nombres públicos → `username-anarchy` → AS-REP Roast** (cadena de enumeración sin creds).
+- [ ] **autologon en registro** (`DefaultPassword` en Winlogon) como fuente de creds.
 
 ## Notas
 

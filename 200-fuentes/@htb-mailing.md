@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Mailing"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Mailing
   - Mailing
@@ -67,9 +67,9 @@ Máquina **Mailing** de HackTheBox (Windows, Media, retirada). Cadena **web → 
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Path traversal]] · [[Cracking offline - matriz de referencia]] · [[MOC - AD envenenamiento y relay]] (coerción) (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-mailing`)
-- [ ] Candidato a zettel: **CVE-2024-21413** — link UNC en un mail de Outlook → forced authentication / NTLM leak. Coerción por correo. Enlace naranja arriba.
-- [ ] Candidato a zettel: **CVE-2023-2255** — ejecución al abrir un documento de LibreOffice; se combina con **plantar el archivo en una carpeta que alguien abre** (vector social/scheduled).
+- [ ] Técnicas que alimenta este box → [[Path traversal]] · [[Cracking offline - matriz de referencia]] · [[MOC - AD envenenamiento y relay]] (coerción)
+- [ ] **CVE-2024-21413** — link UNC en un mail de Outlook → forced authentication / NTLM leak. Coerción por correo.
+- [ ] **CVE-2023-2255** — ejecución al abrir un documento de LibreOffice; se combina con **plantar el archivo en una carpeta que alguien abre** (vector social/scheduled).
 
 ## Notas
 

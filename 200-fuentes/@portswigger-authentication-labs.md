@@ -3,7 +3,7 @@ tipo: fuente
 autor: "PortSwigger"
 url: "https://portswigger.net/web-security/authentication"
 formato: curso
-leido: 
+leido:
 aliases:
   - PortSwigger authentication
 tags:
@@ -196,7 +196,7 @@ Enumeración de usuario (respuesta distinta, sutil, por timing, por bloqueo de c
 
 ## Qué me llevo
 
-- [ ] Validar → [[Autenticación - enumeración de usuarios]] · [[Bypass de MFA]] · [[Autenticación - abuso de recuperación de contraseña]] · [[Sesión - token predecible]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Validar → [[Autenticación - enumeración de usuarios]] · [[Bypass de MFA]] · [[Autenticación - abuso de recuperación de contraseña]] · [[Sesión - token predecible]]
 - [ ] Cruza con [[MOC - Gestión de sesión]] y [[MOC - Host header]] (reset poisoning)
 
 ## Notas

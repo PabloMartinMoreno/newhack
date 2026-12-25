@@ -3,7 +3,7 @@ tipo: fuente
 autor: "VulnHub"
 url: "https://www.vulnhub.com/entry/symfonos-1,322/"
 formato: máquina
-leido: 
+leido:
 aliases:
   - VulnHub Symfonos 1
   - Symfonos 1
@@ -45,9 +45,9 @@ SMB `anonymous` da pistas de pass → `smbclient` como `helios:qwerty` → `todo
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[LFI - de lectura a RCE]] (vía `/var/mail`) · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-symfonos1`)
-- [ ] Candidato a fila de matriz (`[[LFI - de lectura a RCE]]`): **envenenamiento vía SMTP/`/var/mail`** — inyectás PHP en el cuerpo del mail por telnet:25 y lo incluís desde el buzón del usuario. Variante poco vista frente a `access.log`.
-- [ ] Candidato a fila de matriz (`[[WordPress - plugins vulnerables]]`): **mail-masta** LFI.
+- [ ] Técnicas que alimenta este box → [[LFI - de lectura a RCE]] (vía `/var/mail`) · [[Enumeración de privesc Linux - matriz de referencia]]
+- [ ] **envenenamiento vía SMTP/`/var/mail`** — inyectás PHP en el cuerpo del mail por telnet:25 y lo incluís desde el buzón del usuario. Variante poco vista frente a `access.log` → [[LFI - de lectura a RCE]]
+- [ ] **mail-masta** LFI
 
 ## Notas
 

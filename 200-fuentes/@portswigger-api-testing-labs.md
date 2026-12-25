@@ -3,7 +3,7 @@ tipo: fuente
 autor: "PortSwigger"
 url: "https://portswigger.net/web-security/api-testing"
 formato: curso
-leido: 
+leido:
 aliases:
   - PortSwigger API testing
 tags:
@@ -87,7 +87,7 @@ Descubrir y leer docs de la API → endpoint/método oculto → mass assignment 
 
 ## Qué me llevo
 
-- [ ] Validar → [[API - descubrimiento y documentación]] · [[Control de acceso - mass assignment]] · [[API - server-side parameter pollution]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Validar → [[API - descubrimiento y documentación]] · [[Control de acceso - mass assignment]] · [[API - server-side parameter pollution]]
 - [ ] Rutas de docs y métodos a probar → [[API - reconocimiento - matriz de referencia]]
 
 ## Notas

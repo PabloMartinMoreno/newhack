@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Remote"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Remote
   - Remote
@@ -45,9 +45,9 @@ Máquina **Remote** de HackTheBox (Windows, Fácil, retirada). Cadena **NFS → 
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[NFS - matriz de referencia]] · [[SeImpersonate - familia Potato]] · [[TeamViewer - descifrado de contraseña (CVE-2019-18988)]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-remote`)
-- [ ] Candidato a fila de matriz (`[[Enumeración de privesc Windows - matriz de referencia]]`): **SeImpersonate → PrintSpoofer/Potato** (recurre con [[@htb-jerry]] y otros IIS/MSSQL).
-- [ ] Candidato a zettel: **TeamViewer 7 password decrypt** (CVE-2019-18988, K/IV estáticos en registro). Enlace naranja arriba.
+- [ ] Técnicas que alimenta este box → [[NFS - matriz de referencia]] · [[SeImpersonate - familia Potato]] · [[TeamViewer - descifrado de contraseña (CVE-2019-18988)]]
+- [ ] **SeImpersonate → PrintSpoofer/Potato** (recurre con [[@htb-jerry]] y otros IIS/MSSQL) → [[Enumeración de privesc Windows - matriz de referencia]]
+- [ ] **TeamViewer 7 password decrypt** (CVE-2019-18988, K/IV estáticos en registro).
 
 ## Notas
 

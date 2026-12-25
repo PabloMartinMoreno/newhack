@@ -3,7 +3,7 @@ tipo: fuente
 autor: "VulNyx"
 url: "https://vulnyx.com/"
 formato: máquina
-leido: 
+leido:
 aliases:
   - VulNyx Bola
   - Bola
@@ -49,9 +49,9 @@ Máquina **Bola** de VulNyx (Linux, Media, orientada a CBBH). Cadena **web → r
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[rsync - matriz de referencia]] · [[Control de acceso - IDOR]] · [[Control de acceso bypass - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnyx-bola`)
-- [ ] Candidato a zettel: **SOAP Action Spoofing** — si el servicio enruta por el header `SOAPAction` y no por el body, invocás una operación restringida desde otra permitida. Enlace naranja arriba.
-- [ ] Candidato a zettel: **IDOR con identificador hasheado** (`md5(username)`) — probar hashear otros usuarios enumerados. Enlace naranja arriba.
+- [ ] Técnicas que alimenta este box → [[rsync - matriz de referencia]] · [[Control de acceso - IDOR]] · [[Control de acceso bypass - matriz de referencia]]
+- [ ] **SOAP Action Spoofing** — si el servicio enruta por el header `SOAPAction` y no por el body, invocás una operación restringida desde otra permitida.
+- [ ] **IDOR con identificador hasheado** (`md5(username)`) — probar hashear otros usuarios enumerados.
 
 ## Notas
 

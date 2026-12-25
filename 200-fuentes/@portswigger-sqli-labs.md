@@ -3,7 +3,7 @@ tipo: fuente
 autor: "PortSwigger"
 url: "https://portswigger.net/web-security/sql-injection"
 formato: curso
-leido: 
+leido:
 aliases:
   - PortSwigger SQLi
 tags:
@@ -258,7 +258,7 @@ Datos ocultos y login bypass (inyección básica) → UNION (columnas, tipo, otr
 
 ## Qué me llevo
 
-- [ ] Validar canales en lab → [[SQLi - canal UNION]] · [[SQLi - canal booleano ciego]] · [[SQLi - canal temporal ciego]] · [[SQLi - canal fuera de banda]] · [[SQLi - canal basado en errores]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Validar canales en lab → [[SQLi - canal UNION]] · [[SQLi - canal booleano ciego]] · [[SQLi - canal temporal ciego]] · [[SQLi - canal fuera de banda]] · [[SQLi - canal basado en errores]]
 - [ ] Sintaxis por motor nueva → [[Dialectos SQL - matriz de referencia]]
 - [ ] Evasión (XML encoding, Hackvertor) → [[SQLi evasión - matriz de referencia]]
 

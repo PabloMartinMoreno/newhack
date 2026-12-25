@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/UpDown"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB UpDown
   - UpDown
@@ -60,10 +60,10 @@ fuzz de vhost → `dev.siteisup.htb` (403) → `/dev/.git` expuesto → `git-dum
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Rutas web sensibles - matriz de referencia]] · [[File upload bypass - matriz de referencia]] · [[PHP disable_functions - bypass]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-updown`)
-- [ ] Candidato a fila de matriz (`[[Path traversal - matriz de referencia]]`): **wrapper `phar://` para ejecutar un archivo subido vía LFI** (evade blacklist de extensión y filtro de rutas).
-- [ ] Candidato a zettel: **`input()` de Python 2 = eval** (SUID/script privilegiado que lo usa → RCE). Enlace naranja arriba.
-- [ ] Candidato a zettel: **bypass de `disable_functions`** (`dfunc-bypasser` → `proc_open`/`popen`). Enlace naranja arriba.
+- [ ] Técnicas que alimenta este box → [[Rutas web sensibles - matriz de referencia]] · [[File upload bypass - matriz de referencia]] · [[PHP disable_functions - bypass]] · [[Enumeración de privesc Linux - matriz de referencia]]
+- [ ] **wrapper `phar://` para ejecutar un archivo subido vía LFI** (evade blacklist de extensión y filtro de rutas) → [[Path traversal - matriz de referencia]]
+- [ ] **`input()` de Python 2 = eval** (SUID/script privilegiado que lo usa → RCE).
+- [ ] **bypass de `disable_functions`** (`dfunc-bypasser` → `proc_open`/`popen`).
 
 ## Notas
 

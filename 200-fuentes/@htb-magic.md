@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Magic"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Magic
   - Magic
@@ -64,9 +64,9 @@ Máquina **Magic** de HackTheBox (Linux, Media, retirada). Cadena **web → root
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[MOC - SQL injection]] · [[File upload - bypass de validación]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-magic`)
-- [ ] Candidato a zettel: **PATH hijacking** sobre binario SUID que llama comandos por nombre relativo (recurre con `[[@htb-busqueda]]`, `[[@htb-oopsie]]`). Enlace naranja arriba.
-- [ ] Candidato a fila de matriz (`[[File upload bypass - matriz de referencia]]`): **doble extensión + magic bytes** como combinación cuando hay dos validaciones.
+- [ ] Técnicas que alimenta este box → [[MOC - SQL injection]] · [[File upload - bypass de validación]] · [[Enumeración de privesc Linux - matriz de referencia]]
+- [ ] **PATH hijacking** sobre binario SUID que llama comandos por nombre relativo (recurre con `[[@htb-busqueda]]`, `[[@htb-oopsie]]`).
+- [ ] **doble extensión + magic bytes** como combinación cuando hay dos validaciones → [[File upload bypass - matriz de referencia]]
 
 ## Notas
 

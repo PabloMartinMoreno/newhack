@@ -3,7 +3,7 @@ tipo: fuente
 autor: "PortSwigger"
 url: "https://portswigger.net/web-security/clickjacking"
 formato: curso
-leido: 
+leido:
 aliases:
   - PortSwigger clickjacking
 tags:
@@ -93,7 +93,7 @@ Overlay básico (aun con token CSRF) → prefill de formulario por parámetro GE
 
 ## Qué me llevo
 
-- [ ] Validar → variantes de [[MOC - Clickjacking]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Validar → variantes de [[MOC - Clickjacking]]
 - [ ] Plantilla de overlay (CSS iframe + opacity + sandbox) → [[MOC - Clickjacking]]
 
 ## Notas

@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Netmon"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Netmon
   - Netmon
@@ -54,9 +54,9 @@ Máquina **Netmon** de HackTheBox (Windows, Fácil, retirada). Cadena **FTP anó
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[FTP - matriz de referencia]] · [[Traer herramientas al objetivo]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-netmon`)
-- [ ] Candidato a zettel: **CVE-2018-9276** — RCE autenticado en PRTG por el campo *Execute Program* de notificaciones; crítico porque el servicio es SYSTEM. Enlace naranja arriba.
-- [ ] Candidato a fila de matriz (`[[Command injection evasión - matriz de referencia]]`): **`powershell -enc` con UTF-16LE+base64** para evadir HTML-encoding de un campo web.
+- [ ] Técnicas que alimenta este box → [[FTP - matriz de referencia]] · [[Traer herramientas al objetivo]]
+- [ ] **CVE-2018-9276** — RCE autenticado en PRTG por el campo *Execute Program* de notificaciones; crítico porque el servicio es SYSTEM.
+- [ ] **`powershell -enc` con UTF-16LE+base64** para evadir HTML-encoding de un campo web → [[Command injection evasión - matriz de referencia]]
 
 ## Notas
 

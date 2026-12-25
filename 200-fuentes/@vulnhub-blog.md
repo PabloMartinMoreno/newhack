@@ -3,7 +3,7 @@ tipo: fuente
 autor: "VulnHub"
 url: "https://www.vulnhub.com/entry/blog-1,678/"
 formato: máquina
-leido: 
+leido:
 aliases:
   - VulnHub Blog
   - Blog
@@ -44,8 +44,8 @@ Máquina **Blog** de VulnHub (Linux, Fácil). Cadena **web → root** de dos sal
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Nibbleblog - CVE-2015-6967]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-blog`)
-- [ ] Candidato a fila de matriz (`[[Enumeración de privesc Linux - matriz de referencia]]`): **`sudo git` y `sudo mcedit`** como escapes GTFOBins (git vía pager `!sh`, mcedit vía *Invoke Shell*).
+- [ ] Técnicas que alimenta este box → [[Nibbleblog - CVE-2015-6967]] · [[Enumeración de privesc Linux - matriz de referencia]]
+- [ ] **`sudo git` y `sudo mcedit`** como escapes GTFOBins (git vía pager `!sh`, mcedit vía *Invoke Shell*) → [[Enumeración de privesc Linux - matriz de referencia]]
 
 ## Notas
 

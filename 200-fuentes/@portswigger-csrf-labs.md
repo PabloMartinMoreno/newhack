@@ -3,7 +3,7 @@ tipo: fuente
 autor: "PortSwigger"
 url: "https://portswigger.net/web-security/csrf"
 formato: curso
-leido: 
+leido:
 aliases:
   - PortSwigger CSRF
 tags:
@@ -174,7 +174,7 @@ Sin defensa → fallos de validación del token (método, presencia, no atado a 
 
 ## Qué me llevo
 
-- [ ] Validar → variantes de [[MOC - CSRF]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Validar → variantes de [[MOC - CSRF]]
 - [ ] Plantillas de PoC (auto-submit, double-submit, meta referrer) → [[MOC - CSRF]]
 
 ## Notas

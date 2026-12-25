@@ -3,7 +3,7 @@ tipo: fuente
 autor: "VulnHub"
 url: "https://www.vulnhub.com/entry/aragog-102,201/"
 formato: máquina
-leido: 
+leido:
 aliases:
   - VulnHub Aragog
   - Aragog
@@ -53,8 +53,8 @@ Máquina **Aragog** de VulnHub (Linux, Fácil, temática Harry Potter). Cadena *
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[WordPress - plugin vulnerable]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-aragog`)
-- [ ] Candidato a fila de matriz (`[[Enumeración de privesc Linux - matriz de referencia]]`): **cron script escribible** (indicio: un archivo que "mío" produce salida propiedad de root → corre elevado).
+- [ ] Técnicas que alimenta este box → [[WordPress - plugin vulnerable]] · [[Enumeración de privesc Linux - matriz de referencia]]
+- [ ] **cron script escribible** (indicio: un archivo que "mío" produce salida propiedad de root → corre elevado) → [[Enumeración de privesc Linux - matriz de referencia]]
 
 ## Notas
 

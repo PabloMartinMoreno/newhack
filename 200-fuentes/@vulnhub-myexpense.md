@@ -3,7 +3,7 @@ tipo: fuente
 autor: "VulnHub"
 url: "https://www.vulnhub.com/entry/myexpense-1,405/"
 formato: máquina
-leido: 
+leido:
 aliases:
   - VulnHub My Expense
   - My Expense
@@ -65,9 +65,9 @@ Login (`samuel` inactivo) → `/admin/admin.php` panel de usuarios → "Sign up"
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[XSS - almacenado]] · [[SQLi - canal UNION]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-myexpense`)
-- [ ] Candidato a zettel: **cuando el session hijack falla (sesión única), usar el XSS para forzar la acción** en el navegador de la víctima en vez de robar la cookie. Enlace naranja arriba.
-- [ ] Candidato a fila de matriz (`[[MOC - Cross-site scripting]]`): **bypass de `disabled`/`hidden`** del lado cliente (DevTools) para habilitar funcionalidad.
+- [ ] Técnicas que alimenta este box → [[XSS - almacenado]] · [[SQLi - canal UNION]]
+- [ ] **cuando el session hijack falla (sesión única), usar el XSS para forzar la acción** en el navegador de la víctima en vez de robar la cookie.
+- [ ] **bypass de `disabled`/`hidden`** del lado cliente (DevTools) para habilitar funcionalidad → [[MOC - Cross-site scripting]]
 
 ## Notas
 

@@ -3,7 +3,7 @@ tipo: fuente
 autor: "PortSwigger"
 url: "https://portswigger.net/web-security/access-control"
 formato: curso
-leido: 
+leido:
 aliases:
   - PortSwigger access control
   - PortSwigger IDOR
@@ -178,7 +178,7 @@ Admin sin proteger (predecible, URL en JS) → rol por parámetro/perfil → byp
 
 ## Qué me llevo
 
-- [ ] Validar → [[Control de acceso - IDOR]] · [[Control de acceso - escalada vertical]] · [[MOC - Broken access control]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Validar → [[Control de acceso - IDOR]] · [[Control de acceso - escalada vertical]] · [[MOC - Broken access control]]
 - [ ] Cabeceras de bypass (`X-Original-URL`, `X-Rewrite-URL`, Referer) → [[Control de acceso bypass - matriz de referencia]]
 
 ## Notas

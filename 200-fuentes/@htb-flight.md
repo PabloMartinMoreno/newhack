@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Flight"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Flight
   - Flight
@@ -68,10 +68,10 @@ Máquina **Flight** de HackTheBox (Windows, AD, Difícil, retirada). Cadena larg
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[LFI - inclusión local]] · [[Autenticación - password spraying]] · [[DCSync]] · [[Pass-the-hash]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-flight`)
-- [ ] Candidato a zettel: **LFI → coerción UNC** (incluir `\\atacante\x` para forzar NTLM). Y **coerción por archivo plantado en share** (ntlm_theft: `desktop.ini`/`.url`/`.lnk`). Recurre con `[[@htb-driver]]`.
-- [ ] Candidato a zettel: **cuenta virtual de IIS → autenticación como cuenta de máquina** → DCSync en un DC. Patrón potente y transferible.
-- [ ] Candidato a zettel: **SeImpersonate → familia Potato** (SYSTEM desde una cuenta de servicio); recurre con `[[@htb-bounty]]`.
+- [ ] Técnicas que alimenta este box → [[LFI - inclusión local]] · [[Autenticación - password spraying]] · [[DCSync]] · [[Pass-the-hash]]
+- [ ] **LFI → coerción UNC** (incluir `\\atacante\x` para forzar NTLM). Y **coerción por archivo plantado en share** (ntlm_theft: `desktop.ini`/`.url`/`.lnk`). Recurre con `[[@htb-driver]]`.
+- [ ] **cuenta virtual de IIS → autenticación como cuenta de máquina** → DCSync en un DC. Patrón potente y transferible.
+- [ ] **SeImpersonate → familia Potato** (SYSTEM desde una cuenta de servicio); recurre con `[[@htb-bounty]]`.
 
 ## Notas
 

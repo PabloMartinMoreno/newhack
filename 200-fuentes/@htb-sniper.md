@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Sniper"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Sniper
   - Sniper
@@ -55,9 +55,9 @@ parámetro `lang` → **LFI** con ruta absoluta (`/blog?lang=/windows/win.ini`) 
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[LFI - de lectura a RCE]] · [[MOC - Ataques de contraseña]] · [[Archivo CHM malicioso - coerción de NetNTLM]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-sniper`)
-- [ ] Candidato a zettel: **PHP session poisoning** — payload en dato guardado en `sess_<id>`, disparado por LFI. Enlace naranja arriba.
-- [ ] Candidato a zettel: **CHM malicioso** para coaccionar NetNTLMv2 de un usuario que lo abre (comparte familia con [[@htb-querier]] `xp_dirtree`). Enlace naranja arriba.
+- [ ] Técnicas que alimenta este box → [[LFI - de lectura a RCE]] · [[MOC - Ataques de contraseña]] · [[Archivo CHM malicioso - coerción de NetNTLM]]
+- [ ] **PHP session poisoning** — payload en dato guardado en `sess_<id>`, disparado por LFI.
+- [ ] **CHM malicioso** para coaccionar NetNTLMv2 de un usuario que lo abre (comparte familia con [[@htb-querier]] `xp_dirtree`).
 
 ## Notas
 

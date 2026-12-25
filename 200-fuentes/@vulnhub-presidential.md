@@ -3,7 +3,7 @@ tipo: fuente
 autor: "VulnHub"
 url: "https://www.vulnhub.com/entry/presidential-1,500/"
 formato: máquina
-leido: 
+leido:
 aliases:
   - VulnHub Presidential
   - Presidential
@@ -50,9 +50,9 @@ Máquina **Presidential** de VulnHub (Linux, Fácil). Cadena **web → root**: u
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Enumeración de privesc Linux - matriz de referencia]] · [[phpMyAdmin]] (CVE-2018-12613) (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-presidential`)
-- [ ] Candidato a zettel: **`cap_dac_read_search` en `tar`/`openssl`/etc** — no da root directo pero **lee cualquier archivo** (ignora permisos de lectura) → robás `/root/.ssh/id_rsa` o `/etc/shadow`. Distinto de `cap_setuid`. Enlace naranja arriba.
-- [ ] Candidato a fila de matriz: **CVE-2018-12613** (phpMyAdmin 4.8.1 LFI → RCE vía archivo de sesión).
+- [ ] Técnicas que alimenta este box → [[Enumeración de privesc Linux - matriz de referencia]] · [[phpMyAdmin]] (CVE-2018-12613)
+- [ ] **`cap_dac_read_search` en `tar`/`openssl`/etc** — no da root directo pero **lee cualquier archivo** (ignora permisos de lectura) → robás `/root/.ssh/id_rsa` o `/etc/shadow`. Distinto de `cap_setuid`.
+- [ ] **CVE-2018-12613** (phpMyAdmin 4.8.1 LFI → RCE vía archivo de sesión).
 
 ## Notas
 

@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Active"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Active
   - Active
@@ -54,8 +54,8 @@ Máquina **Active** de HackTheBox (Windows, Controlador de Dominio, dificultad F
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[SMB - sesión nula e IPC$]] · [[Kerberoasting]] · [[AD roasting - matriz de referencia]] · [[Cracking offline - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-active`)
-- [ ] Candidato a zettel: **GPP `cpassword`** — credenciales en `Groups.xml` dentro de SYSVOL/Replication, descifrables con la clave pública de Microsoft (`gpp-decrypt`). Patrón AD clásico, sin nota propia.
+- [ ] Técnicas que alimenta este box → [[SMB - sesión nula e IPC$]] · [[Kerberoasting]] · [[AD roasting - matriz de referencia]] · [[Cracking offline - matriz de referencia]]
+- [ ] **GPP `cpassword`** — credenciales en `Groups.xml` dentro de SYSVOL/Replication, descifrables con la clave pública de Microsoft (`gpp-decrypt`). Patrón AD clásico, sin nota propia.
 
 ## Notas
 

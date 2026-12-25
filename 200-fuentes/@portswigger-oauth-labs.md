@@ -3,7 +3,7 @@ tipo: fuente
 autor: "PortSwigger"
 url: "https://portswigger.net/web-security/oauth"
 formato: curso
-leido: 
+leido:
 aliases:
   - PortSwigger OAuth
 tags:
@@ -97,7 +97,7 @@ Implicit flow (confianza en datos del cliente) → CSRF de vinculación (sin `st
 
 ## Qué me llevo
 
-- [ ] Validar → [[OAuth - flujo implícito y token no verificable]] · [[OAuth - redirect_uri mal validado]] · [[OAuth - falta de state]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Validar → [[OAuth - flujo implícito y token no verificable]] · [[OAuth - redirect_uri mal validado]] · [[OAuth - falta de state]]
 - [ ] Parámetros clave (`redirect_uri`, `state`, `response_type`, `scope`) → [[MOC - OAuth]]
 
 ## Notas

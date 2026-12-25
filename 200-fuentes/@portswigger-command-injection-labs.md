@@ -3,7 +3,7 @@ tipo: fuente
 autor: "PortSwigger"
 url: "https://portswigger.net/web-security/os-command-injection"
 formato: curso
-leido: 
+leido:
 aliases:
   - PortSwigger command injection
 tags:
@@ -85,7 +85,7 @@ Salida visible → ciego por retardo → ciego con salida redirigida a archivo s
 
 ## Qué me llevo
 
-- [ ] Validar en lab → variantes de [[MOC - Command injection]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Validar en lab → variantes de [[MOC - Command injection]]
 - [ ] Separadores y comandos por SO → [[MOC - Command injection]]
 
 ## Notas

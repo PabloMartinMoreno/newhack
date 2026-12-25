@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/ServMon"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB ServMon
   - ServMon
@@ -50,9 +50,9 @@ FTP anónimo → notas de `Nadine`/`Nathan` (hay un `Passwords.txt` en el escrit
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Path traversal - matriz de referencia]] · [[Reenvío de puertos local y remoto]] · [[NSClient++ - external scripts RCE]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-servmon`)
-- [ ] Candidato a zettel: **NSClient++ external scripts** como RCE SYSTEM (requiere pass del panel + poder reiniciar el servicio). Enlace naranja arriba.
-- [ ] Candidato a fila de matriz: **`allowed_hosts=127.0.0.1` evadido por túnel SSH local-forward** (patrón para cualquier panel ligado a localhost).
+- [ ] Técnicas que alimenta este box → [[Path traversal - matriz de referencia]] · [[Reenvío de puertos local y remoto]] · [[NSClient++ - external scripts RCE]]
+- [ ] **NSClient++ external scripts** como RCE SYSTEM (requiere pass del panel + poder reiniciar el servicio).
+- [ ] **`allowed_hosts=127.0.0.1` evadido por túnel SSH local-forward** (patrón para cualquier panel ligado a localhost).
 
 ## Notas
 

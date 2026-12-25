@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Cicada"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Cicada
   - Cicada
@@ -61,9 +61,9 @@ Máquina **Cicada** de HackTheBox (Windows, AD, Fácil, retirada). Cadena **gues
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Autenticación - password spraying]] · [[AD enumeración - matriz de referencia]] · [[Pass-the-hash]] · [[AD volcado de credenciales - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-cicada`)
-- [ ] Candidato a zettel: **`SeBackupPrivilege` → lectura de SAM/SYSTEM** — el privilegio de backup ignora ACL; `reg save` de los hives + `secretsdump` offline. Enlace naranja arriba.
-- [ ] Candidato a fila de matriz (`[[AD enumeración - matriz de referencia]]`): **credenciales en el campo `description` de usuarios de AD** y **en scripts de shares** como pasos fijos de la enumeración autenticada.
+- [ ] Técnicas que alimenta este box → [[Autenticación - password spraying]] · [[AD enumeración - matriz de referencia]] · [[Pass-the-hash]] · [[AD volcado de credenciales - matriz de referencia]]
+- [ ] **`SeBackupPrivilege` → lectura de SAM/SYSTEM** — el privilegio de backup ignora ACL; `reg save` de los hives + `secretsdump` offline.
+- [ ] **credenciales en el campo `description` de usuarios de AD** y **en scripts de shares** como pasos fijos de la enumeración autenticada → [[AD enumeración - matriz de referencia]]
 
 ## Notas
 

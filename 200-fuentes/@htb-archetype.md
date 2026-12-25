@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/starting-point"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Archetype
   - Archetype
@@ -55,8 +55,8 @@ Máquina **Archetype** de HackTheBox (Windows, Starting Point, dificultad Fácil
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[MSSQL - matriz de referencia]] · [[SMB - sesión nula e IPC$]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-archetype`)
-- [ ] Candidato a fila de matriz: **historial de PowerShell** (`ConsoleHost_history.txt`) como paso fijo del credential hunting en Windows — encaja en la futura *Enumeración de privesc Windows - matriz* (hueco conocido).
+- [ ] Técnicas que alimenta este box → [[MSSQL - matriz de referencia]] · [[SMB - sesión nula e IPC$]]
+- [ ] **historial de PowerShell** (`ConsoleHost_history.txt`) como paso fijo del credential hunting en Windows — encaja en la futura *Enumeración de privesc Windows - matriz* (hueco conocido).
 
 ## Notas
 

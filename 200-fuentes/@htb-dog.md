@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Dog"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Dog
   - Dog
@@ -68,10 +68,10 @@ Máquina **Dog** de HackTheBox (Linux, Fácil, retirada). Cadena **web → root*
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Rutas web sensibles - matriz de referencia]] · [[Autenticación - enumeración de usuarios]] · [[MOC - Ataques de contraseña]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-dog`)
-- [ ] Candidato a zettel: **repositorio `.git` expuesto** — `git-dumper` + `git restore` reconstruye el código; luego loot de creds en config e historial. Recurre (ver `[[@htb-busqueda]]`, `[[@htb-editorial]]`). Enlace naranja arriba.
-- [ ] Candidato a zettel: **reúso de contraseña** — patrón que aparece en casi todas las máquinas; vale zettel propio con el criterio de "probar cada pass en cada servicio y usuario".
-- [ ] Candidato a zettel: **abuso de binario permitido por sudo** — `bee eval` acá, `ssh -o LocalCommand` y `nginx` en otras.
+- [ ] Técnicas que alimenta este box → [[Rutas web sensibles - matriz de referencia]] · [[Autenticación - enumeración de usuarios]] · [[MOC - Ataques de contraseña]] · [[Enumeración de privesc Linux - matriz de referencia]]
+- [ ] **repositorio `.git` expuesto** — `git-dumper` + `git restore` reconstruye el código; luego loot de creds en config e historial. Recurre (ver `[[@htb-busqueda]]`, `[[@htb-editorial]]`).
+- [ ] **reúso de contraseña** — patrón que aparece en casi todas las máquinas; vale zettel propio con el criterio de "probar cada pass en cada servicio y usuario".
+- [ ] **abuso de binario permitido por sudo** — `bee eval` acá, `ssh -o LocalCommand` y `nginx` en otras.
 
 ## Notas
 

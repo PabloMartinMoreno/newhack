@@ -3,7 +3,7 @@ tipo: fuente
 autor: "PortSwigger"
 url: "https://portswigger.net/web-security/race-conditions"
 formato: curso
-leido: 
+leido:
 aliases:
   - PortSwigger race conditions
 tags:
@@ -97,7 +97,7 @@ Limit overrun (cupón) → bypass de rate limit → multi-endpoint (carrito vs p
 
 ## Qué me llevo
 
-- [ ] Validar → [[Race - superación de límite]] · [[Race - colisión entre endpoints]] · [[Race - subestado oculto]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Validar → [[Race - superación de límite]] · [[Race - colisión entre endpoints]] · [[Race - subestado oculto]]
 - [ ] Técnica single-packet attack (HTTP/2) → entidad [[Burp Suite]], no inline
 
 ## Notas

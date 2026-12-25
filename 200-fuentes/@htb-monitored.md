@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Monitored"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Monitored
   - Monitored
@@ -64,9 +64,9 @@ Máquina **Monitored** de HackTheBox (Linux, Media, retirada). Cadena **web → 
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[SNMP - matriz de referencia]] · [[SQLi - canal basado en errores]] · [[SQLi error-based - matriz de referencia]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-monitored`)
-- [ ] Candidato a fila de matriz (`[[SNMP - matriz de referencia]]`): **SNMP como fuente de credenciales** (`snmpbulkwalk` vuelca argumentos de procesos con passwords).
-- [ ] Candidato a zettel: **script privilegiado que lee un archivo de ruta controlada → symlink a archivo sensible** (recurre con `[[@htb-linkvortex]]`).
+- [ ] Técnicas que alimenta este box → [[SNMP - matriz de referencia]] · [[SQLi - canal basado en errores]] · [[SQLi error-based - matriz de referencia]] · [[Enumeración de privesc Linux - matriz de referencia]]
+- [ ] **SNMP como fuente de credenciales** (`snmpbulkwalk` vuelca argumentos de procesos con passwords) → [[SNMP - matriz de referencia]]
+- [ ] **script privilegiado que lee un archivo de ruta controlada → symlink a archivo sensible** (recurre con `[[@htb-linkvortex]]`).
 
 ## Notas
 

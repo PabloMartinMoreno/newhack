@@ -3,7 +3,7 @@ tipo: fuente
 autor: "DockerLabs"
 url: "https://dockerlabs.es/"
 formato: máquina
-leido: 
+leido:
 aliases:
   - DockerLabs LFI Elf
   - LFI Elf
@@ -48,9 +48,9 @@ Máquina **LFI Elf** de DockerLabs (Linux, Media). Cadena **web → root**: un *
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[LFI - de lectura a RCE]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: dockerlabs-lfi-elf`)
-- [ ] Candidato a zettel: **PHP filter chain** — LFI→RCE sin subir archivo, encadenando `php://filter`. Enlace naranja arriba.
-- [ ] Candidato a fila de matriz (`[[Enumeración de privesc Linux - matriz de referencia]]`): **alias que oculta `sudo`** (usar ruta absoluta `/usr/bin/sudo`).
+- [ ] Técnicas que alimenta este box → [[LFI - de lectura a RCE]] · [[Enumeración de privesc Linux - matriz de referencia]]
+- [ ] **PHP filter chain** — LFI→RCE sin subir archivo, encadenando `php://filter`.
+- [ ] **alias que oculta `sudo`** (usar ruta absoluta `/usr/bin/sudo`) → [[Enumeración de privesc Linux - matriz de referencia]]
 
 ## Notas
 

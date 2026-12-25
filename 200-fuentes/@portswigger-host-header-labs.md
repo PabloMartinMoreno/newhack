@@ -3,7 +3,7 @@ tipo: fuente
 autor: "PortSwigger"
 url: "https://portswigger.net/web-security/host-header"
 formato: curso
-leido: 
+leido:
 aliases:
   - PortSwigger Host header
 tags:
@@ -108,7 +108,7 @@ Reset poisoning básico → bypass de auth (Host confiado) → cache poisoning p
 
 ## Qué me llevo
 
-- [ ] Validar → [[Host header - envenenamiento del restablecimiento]] · [[Host header - bypass de acceso por confianza]] · [[Host header - SSRF por enrutamiento]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Validar → [[Host header - envenenamiento del restablecimiento]] · [[Host header - bypass de acceso por confianza]] · [[Host header - SSRF por enrutamiento]]
 - [ ] Cabeceras de override (`X-Forwarded-Host`, `X-Host`, Host duplicado) → [[Host header cabeceras de confianza - matriz de referencia]]
 
 ## Notas

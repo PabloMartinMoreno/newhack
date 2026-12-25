@@ -3,7 +3,7 @@ tipo: fuente
 autor: "VulnHub"
 url: "https://www.vulnhub.com/entry/darkhole-1,724/"
 formato: máquina
-leido: 
+leido:
 aliases:
   - VulnHub DarkHole 1
   - DarkHole 1
@@ -54,9 +54,9 @@ Máquina **DarkHole 1** de VulnHub (Linux, Fácil). Cadena **web → root**: un 
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Control de acceso - IDOR]] · [[Enumeración de privesc Linux - matriz de referencia]] · [[File upload bypass - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-darkhole1`)
-- [ ] Candidato a fila de matriz (`[[File upload bypass - matriz de referencia]]`): **`.phtml`** como extensión ejecutable alterna cuando `.php` está bloqueado.
-- [ ] Candidato a fila de matriz (`[[Enumeración de privesc Linux - matriz de referencia]]`): **sudo sobre script editable** (patrón recurrente, comparte con [[@vulnhub-corrosion2]] module hijack).
+- [ ] Técnicas que alimenta este box → [[Control de acceso - IDOR]] · [[Enumeración de privesc Linux - matriz de referencia]] · [[File upload bypass - matriz de referencia]]
+- [ ] **`.phtml`** como extensión ejecutable alterna cuando `.php` está bloqueado → [[File upload bypass - matriz de referencia]]
+- [ ] **sudo sobre script editable** (patrón recurrente, comparte con [[@vulnhub-corrosion2]] module hijack) → [[Enumeración de privesc Linux - matriz de referencia]]
 
 ## Notas
 

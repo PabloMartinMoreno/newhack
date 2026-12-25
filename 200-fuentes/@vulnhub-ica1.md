@@ -3,7 +3,7 @@ tipo: fuente
 autor: "VulnHub"
 url: "https://www.vulnhub.com/entry/ica-1,748/"
 formato: máquina
-leido: 
+leido:
 aliases:
   - VulnHub ICA 1
   - ICA 1
@@ -48,8 +48,8 @@ Máquina **ICA 1** de VulnHub (Linux, Fácil). Cadena **web → root**: **qdPM**
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[qdPM - disclosure de databases.yml]] · [[Enumeración de privesc Linux - matriz de referencia]] · [[MOC - Ataques de contraseña]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-ica1`)
-- [ ] Candidato a fila de matriz (`[[Enumeración de privesc Linux - matriz de referencia]]`): **SUID que llama binario por ruta relativa → PATH hijack** (recurre con [[@htb-magic]], [[@htb-pandora]], [[@vulnhub-darkhole1]]).
+- [ ] Técnicas que alimenta este box → [[qdPM - disclosure de databases.yml]] · [[Enumeración de privesc Linux - matriz de referencia]] · [[MOC - Ataques de contraseña]]
+- [ ] **SUID que llama binario por ruta relativa → PATH hijack** (recurre con [[@htb-magic]], [[@htb-pandora]], [[@vulnhub-darkhole1]]) → [[Enumeración de privesc Linux - matriz de referencia]]
 
 ## Notas
 

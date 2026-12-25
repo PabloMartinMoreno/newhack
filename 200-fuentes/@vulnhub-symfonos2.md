@@ -3,7 +3,7 @@ tipo: fuente
 autor: "VulnHub"
 url: "https://www.vulnhub.com/entry/symfonos-2,331/"
 formato: máquina
-leido: 
+leido:
 aliases:
   - VulnHub Symfonos 2
   - Symfonos 2
@@ -55,9 +55,9 @@ SMB `anonymous` → `log.txt` (user `aeolus`, backup `shadow.bak`) → **ProFTPd
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[ProFTPd mod_copy - copia sin autenticación]] · [[Command injection - canal directo]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnhub-symfonos2`)
-- [ ] Candidato a zettel: **ProFTPd mod_copy (CVE-2015-3306)** — `site cpfr`/`cpto` copia archivos **sin autenticación**; sirve para exfiltrar `/etc/shadow` o escribir webshells. Enlace naranja arriba.
-- [ ] Candidato a fila de matriz (`[[Enumeración de privesc Linux - matriz de referencia]]`): **`mysql -e '\! sh'`** como escape de sudo.
+- [ ] Técnicas que alimenta este box → [[ProFTPd mod_copy - copia sin autenticación]] · [[Command injection - canal directo]] · [[Enumeración de privesc Linux - matriz de referencia]]
+- [ ] **ProFTPd mod_copy (CVE-2015-3306)** — `site cpfr`/`cpto` copia archivos **sin autenticación**; sirve para exfiltrar `/etc/shadow` o escribir webshells.
+- [ ] **`mysql -e '\! sh'`** como escape de sudo → [[Enumeración de privesc Linux - matriz de referencia]]
 
 ## Notas
 

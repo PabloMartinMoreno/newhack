@@ -3,7 +3,7 @@ tipo: fuente
 autor: "PortSwigger"
 url: "https://portswigger.net/web-security/jwt"
 formato: curso
-leido: 
+leido:
 aliases:
   - PortSwigger JWT
 tags:
@@ -120,7 +120,7 @@ Firma no verificada → `alg:none` → clave simétrica débil (crackeo) → iny
 
 ## Qué me llevo
 
-- [ ] Validar → [[Sesión - falsificación de JWT]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Validar → [[Sesión - falsificación de JWT]]
 - [ ] Headers y ataques (`alg`, `jwk`, `jku`, `kid`, `x5u`) → [[JWT - matriz de referencia]]
 
 ## Notas

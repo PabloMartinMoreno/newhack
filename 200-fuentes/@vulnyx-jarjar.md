@@ -3,7 +3,7 @@ tipo: fuente
 autor: "VulNyx"
 url: "https://vulnyx.com/"
 formato: máquina
-leido: 
+leido:
 aliases:
   - VulNyx JarJar
   - JarJar
@@ -46,9 +46,9 @@ web → vhost `jarjar.nyx` → **user enumeration** por mensaje de error del log
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[MOC - Broken access control]] · [[Path traversal - matriz de referencia]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: vulnyx-jarjar`)
-- [ ] Candidato a zettel: **EAR (Execution After Redirect)** — contenido protegido en el body de un `302` porque falta `exit;` tras `header(Location)`. Interceptar y cambiar a `200`. Enlace naranja arriba.
-- [ ] Candidato a fila de matriz (`[[MOC - File inclusion]]`): **bypass de approved-path** (`./<path-requerido>/../../..`).
+- [ ] Técnicas que alimenta este box → [[MOC - Broken access control]] · [[Path traversal - matriz de referencia]] · [[Enumeración de privesc Linux - matriz de referencia]]
+- [ ] **EAR (Execution After Redirect)** — contenido protegido en el body de un `302` porque falta `exit;` tras `header(Location)`. Interceptar y cambiar a `200`.
+- [ ] **bypass de approved-path** (`./<path-requerido>/../../..`) → [[MOC - File inclusion]]
 
 ## Notas
 

@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/OpenSource"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB OpenSource
   - OpenSource
@@ -59,9 +59,9 @@ upcloud (Flask/Werkzeug) → descarga de código con **`.git`** → `git log` ra
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Rutas web sensibles - matriz de referencia]] · [[Path traversal - matriz de referencia]] · [[chisel]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-opensource`)
-- [ ] Candidato a zettel: **`os.path.join` con ruta absoluta** — path traversal/sobrescritura en Python (el join descarta prefijos). Candidato a fila de matriz de path traversal.
-- [ ] Candidato a zettel: **git hooks como vector de RCE** cuando un cron/CI de root hace commit en un repo que controlás. Enlace naranja arriba.
+- [ ] Técnicas que alimenta este box → [[Rutas web sensibles - matriz de referencia]] · [[Path traversal - matriz de referencia]] · [[chisel]]
+- [ ] **`os.path.join` con ruta absoluta** — path traversal/sobrescritura en Python (el join descarta prefijos) → [[Path traversal - matriz de referencia]]
+- [ ] **git hooks como vector de RCE** cuando un cron/CI de root hace commit en un repo que controlás.
 
 ## Notas
 

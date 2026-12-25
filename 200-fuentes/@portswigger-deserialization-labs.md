@@ -3,7 +3,7 @@ tipo: fuente
 autor: "PortSwigger"
 url: "https://portswigger.net/web-security/deserialization"
 formato: curso
-leido: 
+leido:
 aliases:
   - PortSwigger deserialization
 tags:
@@ -142,7 +142,7 @@ Modificar objeto/tipo serializado (PHP) → abusar de funcionalidad (gadget simp
 
 ## Qué me llevo
 
-- [ ] Validar → [[Deserialización - manipulación de objeto]] · [[Deserialización - cadena de gadgets]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Validar → [[Deserialización - manipulación de objeto]] · [[Deserialización - cadena de gadgets]]
 - [ ] Gadgets por lenguaje (ysoserial, phpggc) → [[Deserialización gadgets - matriz de referencia]]
 - [ ] Herramientas ysoserial / phpggc → entidades, no inline
 

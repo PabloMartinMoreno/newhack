@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Timelapse"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Timelapse
   - Timelapse
@@ -54,9 +54,9 @@ SMB anónimo → share `Shares` → `winrm_backup.zip` (`zip2john` → `supremel
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Autenticación por certificado - WinRM sobre SSL]] · [[LAPS - lectura de contraseña de admin local]] · [[Búsqueda de credenciales en Windows - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-timelapse`)
-- [ ] Candidato a zettel: **WinRM sobre SSL con auth por certificado** (PFX crackeado → cert.pem/key.pem → `evil-winrm -c -k -S`). Enlace naranja arriba.
-- [ ] Candidato a zettel: **LAPS_Readers → lectura de pass de admin local** (`Get-AdmPwdPassword`). Enlace naranja arriba.
+- [ ] Técnicas que alimenta este box → [[Autenticación por certificado - WinRM sobre SSL]] · [[LAPS - lectura de contraseña de admin local]] · [[Búsqueda de credenciales en Windows - matriz de referencia]]
+- [ ] **WinRM sobre SSL con auth por certificado** (PFX crackeado → cert.pem/key.pem → `evil-winrm -c -k -S`).
+- [ ] **LAPS_Readers → lectura de pass de admin local** (`Get-AdmPwdPassword`).
 
 ## Notas
 

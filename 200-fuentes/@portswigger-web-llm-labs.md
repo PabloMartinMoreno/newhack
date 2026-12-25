@@ -3,7 +3,7 @@ tipo: fuente
 autor: "PortSwigger"
 url: "https://portswigger.net/web-security/llm-attacks"
 formato: curso
-leido: 
+leido:
 aliases:
   - PortSwigger web LLM
 tags:
@@ -76,7 +76,7 @@ Mapear las APIs/herramientas que expone el LLM → abusar de su agencia excesiva
 
 ## Qué me llevo
 
-- [ ] Validar → [[LLM - excessive agency]] · [[LLM - prompt injection indirecto]] · [[LLM - salida insegura]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Validar → [[LLM - excessive agency]] · [[LLM - prompt injection indirecto]] · [[LLM - salida insegura]]
 - [ ] Decisión de estructura pendiente: ¿`MOC - Web LLM attacks` nuevo, o cuelga de [[MOC - Explotación web]]? Modelar ejes antes de escribir las notas (`superpowers:brainstorming`).
 
 ## Notas

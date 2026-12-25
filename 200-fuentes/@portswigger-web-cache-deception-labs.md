@@ -3,7 +3,7 @@ tipo: fuente
 autor: "PortSwigger"
 url: "https://portswigger.net/web-security/web-cache-deception"
 formato: curso
-leido: 
+leido:
 aliases:
   - PortSwigger web cache deception
 tags:
@@ -87,7 +87,7 @@ Path mapping → delimitadores de path → normalización del origen → normali
 
 ## Qué me llevo
 
-- [ ] Validar → [[Web cache - engaño de caché]] (`probado:` → fecha, `contexto: portswigger-academy`)
+- [ ] Validar → [[Web cache - engaño de caché]]
 - [ ] Delimitadores y normalizaciones por cache/origen → [[Web cache - matriz de sondeo]]
 
 ## Notas

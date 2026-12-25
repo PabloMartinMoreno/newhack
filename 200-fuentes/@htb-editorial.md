@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Editorial"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Editorial
   - Editorial
@@ -85,9 +85,9 @@ Máquina **Editorial** de HackTheBox (Linux, dificultad Fácil, retirada). Caden
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[MOC - SSRF]] · [[SSRF - escaneo de la red interna]] · [[Búsqueda de credenciales en Linux - matriz de referencia]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-editorial`)
-- [ ] Candidato a zettel: **CVE-2022-24439** — GitPython `ext::` protocol injection → RCE cuando hay un `clone_from` con URL controlada (acá vía sudo). Enlace naranja arriba.
-- [ ] Candidato a fila de matriz: **secretos en historial de git** (`git log`/`git show` de commits de "downgrade"/"revert") como paso fijo del credential hunting en Linux, si no está ya en la matriz.
+- [ ] Técnicas que alimenta este box → [[MOC - SSRF]] · [[SSRF - escaneo de la red interna]] · [[Búsqueda de credenciales en Linux - matriz de referencia]] · [[Enumeración de privesc Linux - matriz de referencia]]
+- [ ] **CVE-2022-24439** — GitPython `ext::` protocol injection → RCE cuando hay un `clone_from` con URL controlada (acá vía sudo).
+- [ ] **secretos en historial de git** (`git log`/`git show` de commits de "downgrade"/"revert") como paso fijo del credential hunting en Linux, si no está ya en la matriz.
 
 ## Notas
 

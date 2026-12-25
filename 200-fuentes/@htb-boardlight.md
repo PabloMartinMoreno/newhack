@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/BoardLight"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB BoardLight
   - BoardLight
@@ -67,7 +67,7 @@ Máquina **BoardLight** de HackTheBox (Linux, dificultad Fácil, retirada). Cade
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[Búsqueda de credenciales en Linux - matriz de referencia]] · [[Enumeración de privesc Linux - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-boardlight`)
+- [ ] Técnicas que alimenta este box → [[Búsqueda de credenciales en Linux - matriz de referencia]] · [[Enumeración de privesc Linux - matriz de referencia]]
 - [ ] Candidatos a zettel/fila: **credenciales por defecto** como paso fijo (reincide), **CVE-2023-30253** (Dolibarr RCE por case-bypass de PHP) y **CVE-2022-37706** (enlightenment SUID LPE).
 
 ## Notas

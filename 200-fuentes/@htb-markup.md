@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Markup"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Markup
   - Markup
@@ -53,8 +53,8 @@ Máquina **Markup** de HackTheBox (Windows, Fácil, retirada). Cadena **web → 
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[XXE - canal directo]] · [[XXE payloads - matriz de referencia]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-markup`)
-- [ ] Candidato a zettel: **script de tarea programada con ACL débil** — `BUILTIN\Users` con escritura sobre un `.bat`/`.ps1` que corre una tarea privilegiada; sobrescribirlo = ejecución como el dueño de la tarea. `icacls` + `schtasks` son la enumeración.
+- [ ] Técnicas que alimenta este box → [[XXE - canal directo]] · [[XXE payloads - matriz de referencia]]
+- [ ] **script de tarea programada con ACL débil** — `BUILTIN\Users` con escritura sobre un `.bat`/`.ps1` que corre una tarea privilegiada; sobrescribirlo = ejecución como el dueño de la tarea. `icacls` + `schtasks` son la enumeración.
 
 ## Notas
 

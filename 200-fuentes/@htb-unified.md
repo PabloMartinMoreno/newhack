@@ -3,7 +3,7 @@ tipo: fuente
 autor: "HackTheBox"
 url: "https://app.hackthebox.com/machines/Unified"
 formato: máquina
-leido: 
+leido:
 aliases:
   - HTB Unified
   - Unified
@@ -53,9 +53,9 @@ Máquina **Unified** de HackTheBox (Linux, Fácil, retirada). Cadena **web → r
 
 ## Qué me llevo
 
-- [ ] Técnicas que alimenta este box → [[CVE-2021-44228 - Log4Shell]] · [[JNDI injection - rogue-jndi]] · [[MongoDB sin autenticación - manipulación de datos]] (`probado:` → fecha real **solo si lo corrí**, `contexto: htb-unified`)
-- [ ] Candidato a zettel: **Log4Shell** — `${jndi:ldap://...}` en cualquier campo logueado; `rogue-jndi` como servidor. Enlace naranja arriba.
-- [ ] Candidato a zettel: **MongoDB sin auth** — reescribir el `x_shadow`/hash de un usuario del panel para tomar su cuenta. Enlace naranja arriba.
+- [ ] Técnicas que alimenta este box → [[CVE-2021-44228 - Log4Shell]] · [[JNDI injection - rogue-jndi]] · [[MongoDB sin autenticación - manipulación de datos]]
+- [ ] **Log4Shell** — `${jndi:ldap://...}` en cualquier campo logueado; `rogue-jndi` como servidor.
+- [ ] **MongoDB sin auth** — reescribir el `x_shadow`/hash de un usuario del panel para tomar su cuenta.
 
 ## Notas
 
